@@ -5,8 +5,6 @@ import { Check } from 'lucide-react';
 import { useId } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { fieldControlProps, FormField } from '@/components/form-field';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import type { Category, CategoryColor } from '@/lib/api/types';
 import { ApiError } from '@/lib/api/unwrap';
 import { cn } from '@/lib/utils';
@@ -64,11 +62,12 @@ export function CategoryForm({ categories, category, onSubmit, onCancel }: Categ
       data-category-form
       noValidate
       aria-label={category ? `Modifier « ${category.name} »` : 'Nouvelle catégorie'}
-      className="flex flex-col gap-4 rounded-lg border p-3"
+      className="flex flex-col gap-4 rounded-box bg-base-200 p-4"
     >
       <FormField id={`${id}-name`} label="Nom de la catégorie" error={error}>
-        <Input
+        <input
           {...fieldControlProps(`${id}-name`, error)}
+          className="input w-full"
           autoFocus
           autoComplete="off"
           placeholder="Photographe"
@@ -77,9 +76,9 @@ export function CategoryForm({ categories, category, onSubmit, onCancel }: Categ
       </FormField>
 
       <fieldset>
-        <legend className="mb-2 text-sm font-medium">
+        <legend className="mb-2 text-sm font-semibold">
           Couleur{' '}
-          <span className="font-normal text-muted-foreground">
+          <span className="font-normal text-secondary">
             ({CATEGORY_COLORS[selected].label.toLowerCase()})
           </span>
         </legend>
@@ -89,7 +88,7 @@ export function CategoryForm({ categories, category, onSubmit, onCancel }: Categ
               <input type="radio" value={color} className="peer sr-only" {...register('color')} />
               <span
                 className={cn(
-                  'flex size-7 items-center justify-center rounded-full ring-offset-2 peer-checked:ring-2 peer-checked:ring-foreground peer-focus-visible:ring-3 peer-focus-visible:ring-ring',
+                  'flex size-7 items-center justify-center rounded-full outline-offset-2 outline-primary peer-focus-visible:outline-2',
                   CATEGORY_COLORS[color].swatch,
                 )}
               >
@@ -102,12 +101,12 @@ export function CategoryForm({ categories, category, onSubmit, onCancel }: Categ
       </fieldset>
 
       <div className="flex justify-end gap-2">
-        <Button type="button" variant="outline" onClick={onCancel}>
+        <button type="button" className="btn btn-ghost" onClick={onCancel}>
           Annuler
-        </Button>
-        <Button type="submit" disabled={formState.isSubmitting}>
+        </button>
+        <button type="submit" className="btn btn-soft" disabled={formState.isSubmitting}>
           {category ? 'Enregistrer' : 'Ajouter la catégorie'}
-        </Button>
+        </button>
       </div>
     </form>
   );

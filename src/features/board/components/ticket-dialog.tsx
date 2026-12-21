@@ -1,21 +1,10 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Trash2 } from 'lucide-react';
 import { useId, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { fieldControlProps, FormField } from '@/components/form-field';
-import { Button } from '@/components/ui/button';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
+import { Dialog } from '@/components/ui/dialog';
 import { CategoryField } from '@/features/categories/components/category-field';
 import { keepDialogOpenOnEscape } from '@/features/categories/components/category-form';
 import type { Category, Ticket } from '@/lib/api/types';
@@ -35,13 +24,18 @@ interface TicketDialogProps {
 
 export function TicketDialog({ open, onClose, ...form }: TicketDialogProps) {
   return (
-    <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
-      <DialogContent
-        className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-lg"
-        onEscapeKeyDown={keepDialogOpenOnEscape}
-      >
-        <TicketForm onClose={onClose} {...form} />
-      </DialogContent>
+    <Dialog
+      open={open}
+      title={form.ticket ? 'Modifier le ticket' : 'Nouveau ticket'}
+      description={
+        form.ticket
+          ? 'Les changements sont visibles tout de suite.'
+          : 'Il arrivera en bas de « À faire ».'
+      }
+      onClose={onClose}
+      onEscapeKeyDown={keepDialogOpenOnEscape}
+    >
+      <TicketForm onClose={onClose} {...form} />
     </Dialog>
   );
 }
@@ -68,52 +62,47 @@ function TicketForm({
 
   return (
     <>
-      <DialogHeader>
-        <DialogTitle>{ticket ? 'Modifier le ticket' : 'Nouveau ticket'}</DialogTitle>
-        <DialogDescription>
-          {ticket
-            ? 'Les changements sont visibles tout de suite.'
-            : 'Il arrivera en bas de « À faire ».'}
-        </DialogDescription>
-      </DialogHeader>
-
       <form id={id} onSubmit={submit} noValidate className="flex flex-col gap-4">
         <FormField id={`${id}-title`} label="Titre" error={errors.title?.message}>
-          <Input
+          <input
             {...fieldControlProps(`${id}-title`, errors.title?.message)}
+            className="input w-full"
             autoComplete="off"
             placeholder="Réserver la salle"
             {...register('title')}
           />
         </FormField>
         <FormField id={`${id}-description`} label="Description" hint="(facultative)">
-          <Textarea id={`${id}-description`} rows={4} {...register('description')} />
+          <textarea
+            id={`${id}-description`}
+            className="textarea field-sizing-content w-full"
+            {...register('description')}
+          />
         </FormField>
       </form>
 
       <CategoryField id={`${id}-category`} value={category} onChange={setCategory} />
 
-      <DialogFooter>
+      <footer className="modal-action mt-1">
         {ticket && (
-          <Button
-            variant="destructive"
-            className="sm:mr-auto"
+          <button
+            type="button"
+            className="btn mr-auto -ml-4 btn-ghost btn-error"
             onClick={() => {
               onClose();
               onDelete(ticket);
             }}
           >
-            <Trash2 aria-hidden />
             Supprimer
-          </Button>
+          </button>
         )}
-        <Button variant="outline" onClick={onClose}>
+        <button type="button" className="btn btn-ghost" onClick={onClose}>
           Annuler
-        </Button>
-        <Button type="submit" form={id}>
+        </button>
+        <button type="submit" form={id} className="btn btn-primary">
           {ticket ? 'Enregistrer' : 'Créer le ticket'}
-        </Button>
-      </DialogFooter>
+        </button>
+      </footer>
     </>
   );
 }

@@ -2,8 +2,7 @@
 
 import type { ReactNode } from 'react';
 import type { Category } from '@/lib/api/types';
-import { cn } from '@/lib/utils';
-import { CategoryDot } from './category-field';
+import { CategoryDot } from './category-label';
 
 interface CategoryFilterProps {
   readonly categories: Category[];
@@ -17,7 +16,7 @@ export function CategoryFilter({ categories, active, onChange }: CategoryFilterP
     <div
       role="group"
       aria-label="Filtrer par catégorie"
-      className="flex gap-1.5 overflow-x-auto px-4 py-1 sm:flex-wrap sm:px-6"
+      className="flex gap-1 overflow-x-auto px-4 py-1 sm:flex-wrap sm:px-6"
     >
       <FilterButton pressed={active === null} onClick={() => onChange(null)}>
         Toutes
@@ -48,10 +47,7 @@ function FilterButton({ pressed, onClick, children }: FilterButtonProps) {
       type="button"
       aria-pressed={pressed}
       onClick={onClick}
-      className={cn(
-        'flex h-8 shrink-0 items-center gap-2 rounded-full border px-3 text-sm whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-9',
-        pressed ? 'border-primary bg-secondary font-medium' : 'hover:bg-muted',
-      )}
+      className="btn btn-ghost text-sm font-normal btn-sm aria-pressed:border-transparent aria-pressed:bg-primary/10 aria-pressed:text-primary pointer-coarse:h-10"
     >
       {children}
     </button>

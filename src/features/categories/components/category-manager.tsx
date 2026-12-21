@@ -1,19 +1,12 @@
 'use client';
 
-import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { Pencil, Trash2 } from 'lucide-react';
 import { useRef, useState } from 'react';
-import { Button } from '@/components/ui/button';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+import { Dialog, DialogCloseButton } from '@/components/ui/dialog';
 import type { Board, Category } from '@/lib/api/types';
 import { useCategoryActions } from '../hooks/use-category-actions';
-import { CategoryDot } from './category-field';
 import { CategoryForm, keepDialogOpenOnEscape } from './category-form';
+import { CategoryDot } from './category-label';
 
 interface CategoryManagerProps {
   readonly open: boolean;
@@ -25,18 +18,20 @@ interface CategoryManagerProps {
 export function CategoryManager({ open, onClose, ...content }: CategoryManagerProps) {
   return (
     // Not modal: the "Annuler" of a toast must stay reachable, by keyboard too.
-    <Dialog open={open} modal={false} onOpenChange={(next) => !next && onClose()}>
-      {open && <div aria-hidden className="fixed inset-0 z-40 bg-black/10 backdrop-blur-xs" />}
-      <DialogContent
-        className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-md"
-        onEscapeKeyDown={keepDialogOpenOnEscape}
-        onInteractOutside={(event) => {
-          const target = event.target as Element | null;
-          if (target?.closest('[data-sonner-toaster]')) event.preventDefault();
-        }}
-      >
-        <CategoryManagerContent {...content} />
-      </DialogContent>
+    <Dialog
+      open={open}
+      modal={false}
+      title="Catégories"
+      description="Supprimer une catégorie conserve ses tickets, qui restent sans catégorie."
+      onClose={onClose}
+      onEscapeKeyDown={keepDialogOpenOnEscape}
+      onInteractOutside={(event) => {
+        const target = event.target as Element | null;
+        if (target?.closest('[data-sonner-toaster]')) event.preventDefault();
+      }}
+    >
+      <CategoryManagerContent {...content} />
+      <DialogCloseButton />
     </Dialog>
   );
 }
@@ -70,20 +65,13 @@ function CategoryManagerContent({
 
   return (
     <>
-      <DialogHeader>
-        <DialogTitle>Catégories</DialogTitle>
-        <DialogDescription>
-          Supprimer une catégorie conserve ses tickets, qui restent sans catégorie.
-        </DialogDescription>
-      </DialogHeader>
-
       {categories.length === 0 && editing !== NEW && (
-        <p className="rounded-lg border border-dashed border-input px-4 py-6 text-center text-muted-foreground">
+        <p className="text-sm text-secondary">
           Aucune catégorie. Ajoutez-en pour regrouper vos tickets : lieu, traiteur, invités…
         </p>
       )}
 
-      <ul className="flex flex-col">
+      <ul className="flex flex-col text-sm empty:hidden">
         {categories.map((category) => {
           if (editing === category.id) {
             return (
@@ -105,32 +93,30 @@ function CategoryManagerContent({
             <li key={category.id} className="flex items-center gap-3 border-b py-2 last:border-b-0">
               <CategoryDot category={category} />
               <span className="min-w-0 flex-1 wrap-anywhere">{category.name}</span>
-              <span className="text-muted-foreground tabular-nums">
+              <span className="text-secondary tabular-nums">
                 {ticketCount} {ticketCount > 1 ? 'tickets' : 'ticket'}
               </span>
               <span className="flex gap-1">
-                <Button
+                <button
                   id={editButtonId(category.id)}
-                  variant="ghost"
-                  size="icon-sm"
-                  className="pointer-coarse:size-9"
+                  type="button"
+                  className="btn btn-square btn-ghost btn-sm pointer-coarse:size-10"
                   aria-label={`Modifier « ${category.name} »`}
                   onClick={() => setEditing(category.id)}
                 >
-                  <Pencil aria-hidden />
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  className="text-destructive hover:text-destructive pointer-coarse:size-9"
+                  <Pencil className="size-4" aria-hidden />
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-square btn-ghost btn-error btn-sm pointer-coarse:size-10"
                   aria-label={`Supprimer « ${category.name} »`}
                   onClick={() => {
                     actions.remove(category, ticketCount);
                     stopEditing();
                   }}
                 >
-                  <Trash2 aria-hidden />
-                </Button>
+                  <Trash2 className="size-4" aria-hidden />
+                </button>
               </span>
             </li>
           );
@@ -147,10 +133,14 @@ function CategoryManagerContent({
           }}
         />
       ) : (
-        <Button ref={addButtonRef} variant="outline" onClick={() => setEditing(NEW)}>
-          <Plus aria-hidden />
+        <button
+          ref={addButtonRef}
+          type="button"
+          className="btn self-start btn-soft"
+          onClick={() => setEditing(NEW)}
+        >
           Ajouter une catégorie
-        </Button>
+        </button>
       )}
     </>
   );

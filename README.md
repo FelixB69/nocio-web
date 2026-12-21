@@ -1,6 +1,6 @@
 # nocio-web
 
-Interface de Nocio, le tableau de tickets qui aide un couple à organiser son mariage. Next.js (App Router), Tailwind CSS, shadcn/ui, TanStack Query et dnd-kit. L'API est dans le dépôt `nocio-api`.
+Interface de Nocio, le tableau de tickets qui aide un couple à organiser son mariage. Next.js (App Router), Tailwind CSS, daisyUI, TanStack Query et dnd-kit. L'API est dans le dépôt `nocio-api`.
 
 ## Démarrer
 
@@ -28,4 +28,5 @@ Quand l'API change : `pnpm gen:api`, corriger les types, puis commiter `src/lib/
 
 - `src/features/` : `board` (tableau, tickets) et `categories`, avec leurs composants, hooks, schémas de formulaire et logique pure (`lib/`).
 - `src/lib/api/` : client typé et types générés. Les composants n'y accèdent que par les hooks des features (vérifié par ESLint).
-- `src/components/ui/` : composants shadcn/ui.
+- `src/components/ui/` : fenêtre, menu, liste déroulante et notifications, habillés avec daisyUI. Pour le reste (boutons, champs), utiliser directement les classes daisyUI.
+- `src/app/globals.css` : thème et jetons de la charte graphique, résumée dans [DECISIONS.md](DECISIONS.md).

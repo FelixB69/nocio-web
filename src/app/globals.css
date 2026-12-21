@@ -1,69 +1,109 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
-@import 'shadcn/tailwind.css';
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+@plugin 'daisyui' {
+  themes: false;
+  logs: false;
 }
 
-/* Light theme only. Text pairs reach 4.5:1, control outlines and focus rings 3:1 (WCAG AA). */
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.22 0.015 210);
-  --card: oklch(1 0 0);
-  --card-foreground: var(--foreground);
-  --popover: oklch(1 0 0);
-  --popover-foreground: var(--foreground);
-  --primary: oklch(0.38 0.07 210);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.955 0.006 210);
-  --secondary-foreground: var(--foreground);
-  --muted: oklch(0.968 0.004 210);
-  --muted-foreground: oklch(0.47 0.015 210);
-  --accent: oklch(0.955 0.006 210);
-  --accent-foreground: var(--foreground);
-  --destructive: oklch(0.5 0.19 27);
-  --border: oklch(0.905 0.006 210);
-  --input: oklch(0.64 0.012 210);
-  --ring: oklch(0.5 0.1 210);
-  --radius: 0.625rem;
+/* The design charter is summed up in DECISIONS.md. Light theme only. */
+@plugin 'daisyui/theme' {
+  name: 'nocio';
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f8fafc;
+  --color-base-300: #e2e8f0;
+  --color-base-content: #0f172a;
+  --color-primary: #325379;
+  --color-primary-content: #ffffff;
+  /* Secondary text. */
+  --color-secondary: #64748b;
+  --color-secondary-content: #ffffff;
+  /* Fills only, like success: as text, use accent-strong and success-strong. */
+  --color-accent: #dd5471;
+  --color-accent-content: #0f172a;
+  --color-success: #62d3a4;
+  --color-success-content: #0f172a;
+  --color-neutral: #0f172a;
+  --color-neutral-content: #ffffff;
+  --color-info: var(--color-primary);
+  --color-info-content: var(--color-primary-content);
+  --color-warning: var(--color-accent);
+  --color-warning-content: var(--color-accent-content);
+  --color-error: var(--color-accent-strong);
+  --color-error-content: #ffffff;
+  --radius-selector: 0.625rem;
+  --radius-field: 0.625rem;
+  --radius-box: 0.625rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Only the sizes and weights of the charter: any other class does not exist. */
+@theme {
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
+
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: var(--ease-out);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Same hues, darkened to 4.5:1 on white and on their own tint. */
+@theme static {
+  --color-accent-strong: #b73052;
+  --color-success-strong: #027c57;
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-base-300);
   }
-  body {
-    @apply bg-background text-foreground;
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
   }
-  html {
-    @apply font-sans;
+
+  ::placeholder {
+    color: var(--color-secondary);
+  }
+}
+
+/* The field outlines of daisyUI are too light for WCAG AA (3:1). */
+@layer utilities {
+  .input,
+  .textarea,
+  .select {
+    --input-color: #7c8ba1;
+
+    &:focus,
+    &[data-state='open'] {
+      --input-color: var(--color-primary);
+    }
+
+    &[aria-invalid='true'] {
+      --input-color: var(--color-error);
+    }
   }
 }
 

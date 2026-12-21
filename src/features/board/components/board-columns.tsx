@@ -104,7 +104,8 @@ export function BoardColumns({
     >
       <div
         className={cn(
-          'flex gap-4 overflow-x-auto px-4 pb-6 sm:px-6 lg:grid lg:grid-cols-3 lg:overflow-visible',
+          // Relative: the `sr-only` texts would otherwise escape the scroll and widen the page.
+          'relative flex gap-2 overflow-x-auto px-2 pb-8 sm:px-4 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible',
           // Snapping fights with the automatic scroll of a drag.
           !activeTicket && 'snap-x snap-mandatory',
         )}

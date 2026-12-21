@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from 'next';
-import { Instrument_Sans } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { Providers } from './providers';
 import './globals.css';
 
-const instrumentSans = Instrument_Sans({ variable: '--font-instrument-sans', subsets: ['latin'] });
+const inter = Inter({ variable: '--font-inter', subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: 'Nocio',
@@ -15,7 +15,7 @@ export const viewport: Viewport = { themeColor: '#ffffff', colorScheme: 'light' 
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" className={`${instrumentSans.variable} antialiased`}>
+    <html lang="fr" className={`${inter.variable} antialiased`}>
       <body>
         <Providers>{children}</Providers>
       </body>

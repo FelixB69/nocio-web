@@ -1,43 +1,28 @@
 'use client';
 
-import { Toaster as Sonner, type ToasterProps } from 'sonner';
-import {
-  CircleCheckIcon,
-  InfoIcon,
-  TriangleAlertIcon,
-  OctagonXIcon,
-  Loader2Icon,
-} from 'lucide-react';
+import { CircleAlert, CircleCheck } from 'lucide-react';
+import { Toaster as Sonner } from 'sonner';
 
-const Toaster = ({ ...props }: ToasterProps) => {
+export function Toaster() {
   return (
     <Sonner
       theme="light"
       containerAriaLabel="Notifications"
-      className="toaster group"
+      // The styles of Sonner come outside of any layer: only "!" overrides them.
+      className="font-sans!"
       icons={{
-        success: <CircleCheckIcon className="size-4" />,
-        info: <InfoIcon className="size-4" />,
-        warning: <TriangleAlertIcon className="size-4" />,
-        error: <OctagonXIcon className="size-4" />,
-        loading: <Loader2Icon className="size-4 animate-spin" />,
+        success: <CircleCheck className="size-5 text-success-strong" aria-hidden />,
+        error: <CircleAlert className="size-5 text-error" aria-hidden />,
       }}
-      style={
-        {
-          '--normal-bg': 'var(--popover)',
-          '--normal-text': 'var(--popover-foreground)',
-          '--normal-border': 'var(--border)',
-          '--border-radius': 'var(--radius)',
-        } as React.CSSProperties
-      }
       toastOptions={{
+        unstyled: true,
         classNames: {
-          toast: 'cn-toast',
+          toast: 'alert w-full border-base-300 bg-base-100 shadow-sm focus-visible:outline-2!',
+          title: 'font-semibold',
+          description: 'text-secondary',
+          actionButton: 'btn btn-ghost btn-primary btn-sm text-sm',
         },
       }}
-      {...props}
     />
   );
-};
-
-export { Toaster };
+}

@@ -1,9 +1,7 @@
 'use client';
 
-import { Plus } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { Button } from '@/components/ui/button';
 import { CategoryFilter } from '@/features/categories/components/category-filter';
 import { CategoryManager } from '@/features/categories/components/category-manager';
 import { useCategories } from '@/features/categories/hooks/use-categories';
@@ -66,10 +64,10 @@ export function BoardView() {
   return (
     <>
       <BoardHeader onNewTicket={openNew} onManageCategories={() => setManaging(true)} />
-      <main className="flex flex-col gap-3">
+      <main className="flex flex-col gap-4">
         {isError && <StaleBoardNotice {...retry} />}
         <CategoryFilter categories={categories ?? []} active={filter} onChange={setFilterId} />
-        <p role="status" className="px-4 text-sm text-muted-foreground empty:hidden sm:px-6">
+        <p role="status" className="px-4 text-sm text-secondary empty:hidden sm:px-6">
           {filter && 'Pour déplacer des tickets, affichez toutes les catégories.'}
         </p>
 
@@ -86,12 +84,11 @@ export function BoardView() {
                 }
               : {
                   TODO: (
-                    <div className="flex flex-col items-center gap-3">
+                    <div className="flex flex-col items-start gap-3">
                       <p>Rien à faire pour l&apos;instant. Par quoi voulez-vous commencer ?</p>
-                      <Button variant="outline" onClick={openNew}>
-                        <Plus aria-hidden />
+                      <button type="button" className="btn btn-soft" onClick={openNew}>
                         Créer un ticket
-                      </Button>
+                      </button>
                     </div>
                   ),
                   IN_PROGRESS: 'Déplacez ici un ticket dès que vous vous en occupez.',

@@ -1,5 +1,3 @@
-import { Plus, Tags } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { Wordmark } from '@/components/wordmark';
 
 interface BoardHeaderProps {
@@ -15,14 +13,17 @@ export function BoardHeader({ disabled, onNewTicket, onManageCategories }: Board
         <Wordmark />
       </h1>
       <div className="flex gap-2">
-        <Button variant="outline" onClick={onManageCategories} disabled={disabled}>
-          <Tags aria-hidden />
+        <button
+          type="button"
+          className="btn btn-ghost"
+          onClick={onManageCategories}
+          disabled={disabled}
+        >
           Catégories
-        </Button>
-        <Button onClick={onNewTicket} disabled={disabled}>
-          <Plus aria-hidden />
+        </button>
+        <button type="button" className="btn btn-primary" onClick={onNewTicket} disabled={disabled}>
           Nouveau ticket
-        </Button>
+        </button>
       </div>
     </header>
   );

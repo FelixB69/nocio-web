@@ -43,17 +43,17 @@ export function BoardColumn({
       ref={setNodeRef}
       aria-labelledby={columnHeadingId(status)}
       className={cn(
-        'flex w-[85vw] max-w-sm shrink-0 snap-center flex-col gap-3 rounded-xl bg-muted p-3 transition-shadow lg:w-auto lg:max-w-none',
-        highlighted && 'ring-2 ring-ring',
+        'flex w-[85vw] max-w-sm shrink-0 snap-center flex-col gap-3 rounded-box p-2 transition-colors lg:w-auto lg:max-w-none',
+        highlighted && 'bg-primary/10',
       )}
     >
       <h2
         id={columnHeadingId(status)}
         tabIndex={-1}
-        className="flex items-baseline gap-2 px-1 font-semibold outline-none"
+        className="flex items-baseline gap-2 font-semibold outline-none"
       >
         {COLUMN_LABELS[status]}
-        <span className="text-sm font-normal text-muted-foreground tabular-nums">
+        <span className="text-sm font-normal text-secondary tabular-nums">
           {tickets.length === total ? total : `${tickets.length} sur ${total}`}
           <span className="sr-only">{total > 1 ? ' tickets' : ' ticket'}</span>
         </span>
@@ -78,9 +78,7 @@ export function BoardColumn({
             ))}
           </ul>
         ) : (
-          <div className="rounded-lg border border-dashed border-input px-4 py-6 text-center text-sm text-muted-foreground">
-            {emptyState}
-          </div>
+          <div className="text-sm text-secondary">{emptyState}</div>
         )}
       </SortableContext>
     </section>

@@ -2,21 +2,19 @@
 
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { EllipsisVertical, GripVertical, Pencil, Trash2 } from 'lucide-react';
+import { EllipsisVertical, GripVertical } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { CategoryBadge } from '@/features/categories/components/category-badge';
+import { DropdownMenu, DropdownMenuItem } from '@/components/ui/dropdown-menu';
+import { CategoryLabel } from '@/features/categories/components/category-label';
 import type { Ticket } from '@/lib/api/types';
 import { cn } from '@/lib/utils';
 import { ticketButtonId } from '../lib/columns';
 import type { DropData } from '../lib/drag-and-drop';
 import { isTemporary } from '../lib/pending-operations';
+
+/** With a mouse, the controls only show on the ticket under it. */
+const CONTROL_CLASS =
+  'btn relative z-10 -my-1 btn-square btn-ghost btn-xs text-secondary transition-opacity group-hover:opacity-100 focus-visible:opacity-100 aria-expanded:opacity-100 pointer-fine:opacity-0';
 
 interface TicketCardProps {
   readonly ticket: Ticket;
@@ -62,7 +60,7 @@ export function TicketCard({ ticket, draggable, onEdit, onDelete }: TicketCardPr
             type="button"
             disabled={saving}
             onClick={() => onEdit(ticket)}
-            className="cursor-[inherit] text-left outline-none select-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:ring-2 focus-visible:after:ring-ring enabled:cursor-pointer"
+            className="cursor-[inherit] text-left outline-none select-none after:absolute after:inset-0 after:rounded-box after:outline-offset-2 after:outline-primary focus-visible:after:outline-2 enabled:cursor-pointer"
           >
             {ticket.title}
           </button>
@@ -75,35 +73,29 @@ export function TicketCard({ ticket, draggable, onEdit, onDelete }: TicketCardPr
               {...attributes}
               disabled={saving}
               aria-label={`Déplacer « ${ticket.title} »`}
-              className="relative z-10 -ml-1.5 flex h-6 w-6 shrink-0 cursor-grab touch-manipulation items-center justify-center rounded-md text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              className={cn(CONTROL_CLASS, 'cursor-grab pointer-coarse:not-focus-visible:sr-only')}
             >
               <GripVertical className="size-4" aria-hidden />
             </button>
           )
         }
         menu={
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon-xs"
+          <DropdownMenu
+            trigger={
+              <button
+                type="button"
                 disabled={saving}
                 aria-label={`Actions pour « ${ticket.title} »`}
-                className="relative z-10 -mr-1 text-muted-foreground pointer-coarse:-my-1.5 pointer-coarse:size-9"
+                className={cn(CONTROL_CLASS, '-mr-1 pointer-coarse:-my-2.5 pointer-coarse:size-10')}
               >
-                <EllipsisVertical aria-hidden />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem onSelect={() => onEdit(ticket)}>
-                <Pencil aria-hidden />
-                Modifier
-              </DropdownMenuItem>
-              <DropdownMenuItem variant="destructive" onSelect={() => onDelete(ticket)}>
-                <Trash2 aria-hidden />
-                Supprimer
-              </DropdownMenuItem>
-            </DropdownMenuContent>
+                <EllipsisVertical className="size-4" aria-hidden />
+              </button>
+            }
+          >
+            <DropdownMenuItem onSelect={() => onEdit(ticket)}>Modifier</DropdownMenuItem>
+            <DropdownMenuItem className="text-error" onSelect={() => onDelete(ticket)}>
+              Supprimer
+            </DropdownMenuItem>
           </DropdownMenu>
         }
       />
@@ -116,13 +108,8 @@ export function TicketCardOverlay({ ticket }: { ticket: Ticket }) {
   return (
     <TicketCardLayout
       ticket={ticket}
-      className="cursor-grabbing shadow-lg ring-2 ring-ring"
+      className="cursor-grabbing border-primary shadow-md hover:border-primary"
       title={ticket.title}
-      handle={
-        <span className="-ml-1.5 flex h-6 w-6 shrink-0 items-center justify-center text-muted-foreground">
-          <GripVertical className="size-4" aria-hidden />
-        </span>
-      }
     />
   );
 }
@@ -148,21 +135,19 @@ function TicketCardLayout({
     <article
       aria-busy={saving}
       className={cn(
-        'relative flex items-start gap-1 rounded-lg border bg-card p-3 transition-colors hover:border-input',
+        'group relative flex items-start gap-1 rounded-box border bg-base-100 p-4 transition-colors hover:border-secondary',
         saving && 'border-dashed',
         className,
       )}
     >
-      {handle}
-      <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
-        <h3 className="text-[0.9375rem] leading-6 font-medium wrap-anywhere">{title}</h3>
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-2">
+        <h3 className="text-sm font-semibold wrap-anywhere">{title}</h3>
         {ticket.description && (
-          <p className="line-clamp-2 text-sm wrap-anywhere text-muted-foreground">
-            {ticket.description}
-          </p>
+          <p className="line-clamp-2 text-sm wrap-anywhere text-secondary">{ticket.description}</p>
         )}
-        {ticket.category && <CategoryBadge category={ticket.category} />}
+        {ticket.category && <CategoryLabel category={ticket.category} />}
       </div>
+      {handle}
       {menu}
     </article>
   );
