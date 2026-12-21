@@ -30,3 +30,7 @@ Quand l'API change : `pnpm gen:api`, corriger les types, puis commiter `src/lib/
 - `src/lib/api/` : client typé et types générés. Les composants n'y accèdent que par les hooks des features (vérifié par ESLint).
 - `src/components/ui/` : fenêtre, menu, liste déroulante et notifications, habillés avec daisyUI. Pour le reste (boutons, champs), utiliser directement les classes daisyUI.
 - `src/app/globals.css` : thème et jetons de la charte graphique, résumée dans [DECISIONS.md](DECISIONS.md).
+
+## Licence
+
+Tous droits réservés. Le code est public pour consultation uniquement : toute copie, modification, diffusion ou exploitation sans accord écrit est interdite et peut constituer une contrefaçon. Voir [LICENSE](LICENSE).
