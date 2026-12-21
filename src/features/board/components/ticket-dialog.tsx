@@ -17,6 +17,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { CategoryField } from '@/features/categories/components/category-field';
+import { keepDialogOpenOnEscape } from '@/features/categories/components/category-form';
 import type { Category, Ticket } from '@/lib/api/types';
 import type { TicketValues } from '../hooks/use-ticket-actions';
 import { ticketFormSchema, type TicketFormValues } from '../schemas/ticket-form.schema';
@@ -35,7 +36,10 @@ interface TicketDialogProps {
 export function TicketDialog({ open, onClose, ...form }: TicketDialogProps) {
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
-      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-lg">
+      <DialogContent
+        className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-lg"
+        onEscapeKeyDown={keepDialogOpenOnEscape}
+      >
         <TicketForm onClose={onClose} {...form} />
       </DialogContent>
     </Dialog>

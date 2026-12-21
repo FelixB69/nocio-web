@@ -14,6 +14,15 @@ import { firstUnusedColor } from '../lib/categories';
 import { CATEGORY_COLORS } from '../lib/category-colors';
 import { createCategoryFormSchema, type CategoryFormValues } from '../schemas/category-form.schema';
 
+/**
+ * For `onEscapeKeyDown` of the dialog around the form: Escape then closes the form only. Radix
+ * listens on the document before React does, so the form cannot stop the event itself.
+ */
+export function keepDialogOpenOnEscape(event: KeyboardEvent): void {
+  const target = event.target as Element | null;
+  if (target?.closest('[data-category-form]')) event.preventDefault();
+}
+
 interface CategoryFormProps {
   readonly categories: Category[];
   /** Undefined to create one. */
@@ -50,11 +59,9 @@ export function CategoryForm({ categories, category, onSubmit, onCancel }: Categ
     <form
       onSubmit={submit}
       onKeyDown={(event) => {
-        if (event.key !== 'Escape') return;
-        // Closes this form, not the dialog around it.
-        event.stopPropagation();
-        onCancel();
+        if (event.key === 'Escape') onCancel();
       }}
+      data-category-form
       noValidate
       aria-label={category ? `Modifier « ${category.name} »` : 'Nouvelle catégorie'}
       className="flex flex-col gap-4 rounded-lg border p-3"

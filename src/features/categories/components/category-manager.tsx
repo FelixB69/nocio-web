@@ -13,7 +13,7 @@ import {
 import type { Board, Category } from '@/lib/api/types';
 import { useCategoryActions } from '../hooks/use-category-actions';
 import { CategoryDot } from './category-field';
-import { CategoryForm } from './category-form';
+import { CategoryForm, keepDialogOpenOnEscape } from './category-form';
 
 interface CategoryManagerProps {
   readonly open: boolean;
@@ -29,6 +29,7 @@ export function CategoryManager({ open, onClose, ...content }: CategoryManagerPr
       {open && <div aria-hidden className="fixed inset-0 z-40 bg-black/10 backdrop-blur-xs" />}
       <DialogContent
         className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-md"
+        onEscapeKeyDown={keepDialogOpenOnEscape}
         onInteractOutside={(event) => {
           const target = event.target as Element | null;
           if (target?.closest('[data-sonner-toaster]')) event.preventDefault();
