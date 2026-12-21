@@ -3,9 +3,17 @@ import type {
   Category,
   CreateTicketInput,
   MoveTicketInput,
+  UpdateCategoryInput,
   UpdateTicketInput,
 } from '@/lib/api/types';
-import { addTicket, findTicket, moveTicket, removeTickets, updateTicket } from './board-operations';
+import {
+  addTicket,
+  moveTicket,
+  removeCategories,
+  removeTickets,
+  updateCategory,
+  updateTicket,
+} from './board-operations';
 
 /** A write sent to the API, with what the board needs to show its result before the answer. */
 export type BoardOperation =
@@ -23,7 +31,9 @@ export type BoardOperation =
       readonly category?: Category | null;
     }
   | { readonly type: 'move-ticket'; readonly id: string; readonly input: MoveTicketInput }
-  | { readonly type: 'delete-ticket'; readonly id: string };
+  | { readonly type: 'delete-ticket'; readonly id: string }
+  | { readonly type: 'update-category'; readonly id: string; readonly input: UpdateCategoryInput }
+  | { readonly type: 'delete-category'; readonly id: string };
 
 const TEMPORARY_PREFIX = 'temporary-';
 const createdIds = new Map<string, string>();
@@ -56,10 +66,12 @@ export function applyOperation(board: Board, operation: BoardOperation): Board {
       });
     }
     case 'move-ticket':
-      return findTicket(board, operation.id)
-        ? moveTicket(board, operation.id, operation.input)
-        : board;
+      return moveTicket(board, operation.id, operation.input);
     case 'delete-ticket':
       return removeTickets(board, new Set([operation.id]));
+    case 'update-category':
+      return updateCategory(board, operation.id, operation.input);
+    case 'delete-category':
+      return removeCategories(board, new Set([operation.id]));
   }
 }

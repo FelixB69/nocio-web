@@ -19,3 +19,13 @@ Choix faits quand le cahier des charges laissait la question ouverte.
 - **Création ou modification en échec** : le toast propose « Réessayer », pour ne pas perdre la saisie.
 - **`@dnd-kit/core` et `sortable`** : `@dnd-kit/react` est encore en version 0.x.
 - **Clavier** : la poignée d'un ticket le saisit (Espace ou Entrée), les flèches le déplacent, y compris entre colonnes. À la souris et au doigt, toute la carte se saisit ; au doigt, après un appui long, pour laisser défiler la page.
+
+## Phase 8 : catégories et finitions
+
+- **Création d'une catégorie non optimiste** : un ticket ne peut pas s'y rattacher avant que l'API donne son id. Le formulaire attend la réponse et affiche l'erreur sur place.
+- **Réutiliser le nom d'une catégorie qui vient d'être supprimée** : sa suppression en attente part alors tout de suite, sinon l'API refuserait le nom.
+- **Fenêtre des catégories non modale** : le bouton « Annuler » d'un toast reste ainsi accessible, y compris au clavier (Alt+T donne le focus aux notifications).
+- **Filtre** : une seule catégorie à la fois, dans `?categorie=<id>`. Une catégorie inconnue ne filtre rien.
+- **Nouveau ticket sous un filtre** : la catégorie filtrée est présélectionnée. Si l'on en choisit une autre, un toast signale que le filtre masque le ticket.
+- **Compteurs sous un filtre** : « 1 sur 6 », pour ne pas faire croire que la colonne est vide.
+- **Couleurs** : jamais la seule information, chaque pastille est accompagnée d'un nom.

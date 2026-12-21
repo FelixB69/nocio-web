@@ -25,6 +25,15 @@ export async function sendOperation(operation: BoardOperation): Promise<void> {
       );
     case 'delete-ticket':
       return sendTicketDeletion(operation.id);
+    case 'update-category':
+      return unwrap(
+        api.PATCH('/categories/{id}', {
+          params: { path: { id: operation.id } },
+          body: operation.input,
+        }),
+      );
+    case 'delete-category':
+      return sendCategoryDeletion(operation.id);
   }
 }
 
@@ -32,6 +41,12 @@ export async function sendOperation(operation: BoardOperation): Promise<void> {
 export async function sendTicketDeletion(id: string): Promise<void> {
   await ignoreNotFound(
     unwrap(api.DELETE('/tickets/{id}', { params: { path: { id } }, keepalive: true })),
+  );
+}
+
+export async function sendCategoryDeletion(id: string): Promise<void> {
+  await ignoreNotFound(
+    unwrap(api.DELETE('/categories/{id}', { params: { path: { id } }, keepalive: true })),
   );
 }
 

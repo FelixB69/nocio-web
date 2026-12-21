@@ -13,9 +13,10 @@ import {
   type DragOverEvent,
 } from '@dnd-kit/core';
 import { useId, useState, type ReactNode } from 'react';
+import { filterByCategory } from '@/features/categories/lib/categories';
 import type { Board, MoveTicketInput, Ticket, TicketStatus } from '@/lib/api/types';
 import { cn } from '@/lib/utils';
-import { findTicket, moveTicket } from '../lib/board-operations';
+import { findTicket, moveTicket, ticketsOf } from '../lib/board-operations';
 import {
   createAnnouncements,
   detectCollision,
@@ -28,6 +29,8 @@ import { TicketCardOverlay } from './ticket-card';
 
 interface BoardColumnsProps {
   readonly board: Board;
+  /** Shows only this category. The drag and drop must then be off: positions would be wrong. */
+  readonly categoryId: string | null;
   readonly draggable: boolean;
   readonly emptyStates: Record<TicketStatus, ReactNode>;
   readonly onMove: (id: string, target: MoveTicketInput) => void;
@@ -45,6 +48,7 @@ interface Drag {
 
 export function BoardColumns({
   board,
+  categoryId,
   draggable,
   emptyStates,
   onMove,
@@ -105,11 +109,12 @@ export function BoardColumns({
           !activeTicket && 'snap-x snap-mandatory',
         )}
       >
-        {shown.columns.map(({ status, tickets }) => (
+        {filterByCategory(shown, categoryId).columns.map(({ status, tickets }) => (
           <BoardColumn
             key={status}
             status={status}
             tickets={tickets}
+            total={ticketsOf(shown, status).length}
             draggable={draggable}
             highlighted={activeTicket?.status === status}
             emptyState={emptyStates[status]}

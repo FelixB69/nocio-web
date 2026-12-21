@@ -60,6 +60,18 @@ describe('DeferredDeletions', () => {
     expect(second).not.toHaveBeenCalled();
   });
 
+  it('should send at once and only once, given a deletion that cannot wait', () => {
+    const send = vi.fn();
+    const deletions = new DeferredDeletions(5_000);
+    deletions.schedule('a', send);
+
+    deletions.sendNow('a');
+    vi.advanceTimersByTime(10_000);
+
+    expect(send).toHaveBeenCalledOnce();
+    expect(deletions.getSnapshot()).toEqual(new Map([['a', 'sent']]));
+  });
+
   it('should give a new snapshot and notify, given each change only', () => {
     const listener = vi.fn();
     const deletions = new DeferredDeletions(5_000);

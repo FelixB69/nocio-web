@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Trash2 } from 'lucide-react';
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { fieldControlProps, FormField } from '@/components/form-field';
 import { Button } from '@/components/ui/button';
@@ -16,7 +16,8 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import type { Ticket } from '@/lib/api/types';
+import { CategoryField } from '@/features/categories/components/category-field';
+import type { Category, Ticket } from '@/lib/api/types';
 import type { TicketValues } from '../hooks/use-ticket-actions';
 import { ticketFormSchema, type TicketFormValues } from '../schemas/ticket-form.schema';
 
@@ -24,6 +25,8 @@ interface TicketDialogProps {
   readonly open: boolean;
   /** Undefined to create one. */
   readonly ticket?: Ticket;
+  /** Preselected on a new ticket. */
+  readonly defaultCategory: Category | null;
   readonly onClose: () => void;
   readonly onSubmit: (values: TicketValues) => void;
   readonly onDelete: (ticket: Ticket) => void;
@@ -39,16 +42,23 @@ export function TicketDialog({ open, onClose, ...form }: TicketDialogProps) {
   );
 }
 
-function TicketForm({ ticket, onClose, onSubmit, onDelete }: Omit<TicketDialogProps, 'open'>) {
+function TicketForm({
+  ticket,
+  defaultCategory,
+  onClose,
+  onSubmit,
+  onDelete,
+}: Omit<TicketDialogProps, 'open'>) {
   const id = useId();
   const { register, handleSubmit, formState } = useForm<TicketFormValues>({
     resolver: zodResolver(ticketFormSchema),
     defaultValues: { title: ticket?.title ?? '', description: ticket?.description ?? '' },
   });
   const { errors } = formState;
+  const [category, setCategory] = useState(ticket ? ticket.category : defaultCategory);
 
   const submit = handleSubmit(({ title, description }) => {
-    onSubmit({ title, description: description || null, category: ticket?.category ?? null });
+    onSubmit({ title, description: description || null, category });
     onClose();
   });
 
@@ -76,6 +86,8 @@ function TicketForm({ ticket, onClose, onSubmit, onDelete }: Omit<TicketDialogPr
           <Textarea id={`${id}-description`} rows={4} {...register('description')} />
         </FormField>
       </form>
+
+      <CategoryField id={`${id}-category`} value={category} onChange={setCategory} />
 
       <DialogFooter>
         {ticket && (

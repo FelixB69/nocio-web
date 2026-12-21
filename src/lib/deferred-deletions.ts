@@ -8,21 +8,26 @@ export type DeletionState = 'scheduled' | 'sent';
  */
 export class DeferredDeletions {
   private items: ReadonlyMap<string, DeletionState> = new Map();
-  private readonly timers = new Map<string, ReturnType<typeof setTimeout>>();
+  private readonly waiting = new Map<
+    string,
+    { timer: ReturnType<typeof setTimeout>; send: () => void }
+  >();
   private readonly listeners = new Set<() => void>();
 
   constructor(private readonly delay = UNDO_DELAY_MS) {}
 
   schedule(id: string, send: () => void): void {
-    this.clearTimer(id);
-    this.timers.set(
-      id,
-      setTimeout(() => {
-        this.markSent(id);
-        send();
-      }, this.delay),
-    );
+    this.stopWaiting(id);
+    this.waiting.set(id, { timer: setTimeout(() => this.sendNow(id), this.delay), send });
     this.update((items) => items.set(id, 'scheduled'));
+  }
+
+  /** Does not wait for the end of the delay. */
+  sendNow(id: string): void {
+    const send = this.waiting.get(id)?.send;
+    if (!send) return;
+    this.markSent(id);
+    send();
   }
 
   undo(id: string): void {
@@ -31,13 +36,13 @@ export class DeferredDeletions {
 
   /** The API answered: the item is gone from the data, or must show again. */
   settle(id: string): void {
-    this.clearTimer(id);
+    this.stopWaiting(id);
     if (this.items.has(id)) this.update((items) => items.delete(id));
   }
 
   /** Marks what is still waiting as sent and returns it: the caller must send it now. */
   flush(): string[] {
-    const ids = [...this.timers.keys()];
+    const ids = [...this.waiting.keys()];
     ids.forEach((id) => this.markSent(id));
     return ids;
   }
@@ -50,13 +55,13 @@ export class DeferredDeletions {
   readonly getSnapshot = (): ReadonlyMap<string, DeletionState> => this.items;
 
   private markSent(id: string): void {
-    this.clearTimer(id);
+    this.stopWaiting(id);
     this.update((items) => items.set(id, 'sent'));
   }
 
-  private clearTimer(id: string): void {
-    clearTimeout(this.timers.get(id));
-    this.timers.delete(id);
+  private stopWaiting(id: string): void {
+    clearTimeout(this.waiting.get(id)?.timer);
+    this.waiting.delete(id);
   }
 
   private update(change: (items: Map<string, DeletionState>) => void): void {

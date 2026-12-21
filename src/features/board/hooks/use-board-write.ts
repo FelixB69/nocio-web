@@ -1,6 +1,9 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import type { Board } from '@/lib/api/types';
+import { categoryKeys } from '@/features/categories/hooks/category-keys';
+import { applyToCategories } from '@/features/categories/lib/categories';
+import { categoryDeletions } from '@/features/categories/lib/category-deletions';
+import type { Board, Category } from '@/lib/api/types';
 import { applyOperation, type BoardOperation } from '../lib/pending-operations';
 import { sendOperation } from '../lib/send-operation';
 import { ticketDeletions } from '../lib/ticket-deletions';
@@ -11,6 +14,8 @@ const FAILURES: Record<BoardOperation['type'], string> = {
   'update-ticket': "Le ticket n'a pas été modifié",
   'move-ticket': "Le ticket n'a pas été déplacé",
   'delete-ticket': "Le ticket n'a pas été supprimé",
+  'update-category': "La catégorie n'a pas été modifiée",
+  'delete-category': "La catégorie n'a pas été supprimée",
 };
 
 /**
@@ -24,14 +29,21 @@ export function useBoardWrite() {
 
   const mutation = useMutation({
     mutationKey: boardKeys.writes,
-    scope: { id: 'board-writes' },
+    scope: boardKeys.writeScope,
     mutationFn: sendOperation,
     onSuccess: async (_, operation) => {
       // A refetch started before this write would bring the old state back.
-      await queryClient.cancelQueries({ queryKey: boardKeys.all });
+      await Promise.all([
+        queryClient.cancelQueries({ queryKey: boardKeys.all }),
+        queryClient.cancelQueries({ queryKey: categoryKeys.all }),
+      ]);
       queryClient.setQueryData<Board>(
         boardKeys.all,
         (board) => board && applyOperation(board, operation),
+      );
+      queryClient.setQueryData<Category[]>(
+        categoryKeys.all,
+        (categories) => categories && applyToCategories(categories, operation),
       );
     },
     onError: (error, operation) => {
@@ -47,8 +59,12 @@ export function useBoardWrite() {
     },
     onSettled: (_data, _error, operation) => {
       if (operation.type === 'delete-ticket') ticketDeletions.settle(operation.id);
+      if (operation.type === 'delete-category') categoryDeletions.settle(operation.id);
       const isLast = queryClient.isMutating({ mutationKey: boardKeys.writes }) === 1;
-      if (isLast) void queryClient.invalidateQueries({ queryKey: boardKeys.all });
+      if (isLast) {
+        void queryClient.invalidateQueries({ queryKey: boardKeys.all });
+        void queryClient.invalidateQueries({ queryKey: categoryKeys.all });
+      }
     },
   });
 

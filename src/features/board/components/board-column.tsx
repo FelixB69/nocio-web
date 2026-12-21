@@ -12,6 +12,8 @@ import { TicketCard } from './ticket-card';
 interface BoardColumnProps {
   readonly status: TicketStatus;
   readonly tickets: Ticket[];
+  /** Tickets in the column, filter aside. */
+  readonly total: number;
   readonly draggable: boolean;
   /** Whether a dragged ticket would land in this column. */
   readonly highlighted: boolean;
@@ -23,6 +25,7 @@ interface BoardColumnProps {
 export function BoardColumn({
   status,
   tickets,
+  total,
   draggable,
   highlighted,
   emptyState,
@@ -51,8 +54,8 @@ export function BoardColumn({
       >
         {COLUMN_LABELS[status]}
         <span className="text-sm font-normal text-muted-foreground tabular-nums">
-          {tickets.length}
-          <span className="sr-only">{tickets.length > 1 ? ' tickets' : ' ticket'}</span>
+          {tickets.length === total ? total : `${tickets.length} sur ${total}`}
+          <span className="sr-only">{total > 1 ? ' tickets' : ' ticket'}</span>
         </span>
       </h2>
 
