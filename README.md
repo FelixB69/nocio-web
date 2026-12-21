@@ -1,0 +1,31 @@
+# nocio-web
+
+Interface de Nocio, le tableau de tickets qui aide un couple à organiser son mariage. Next.js (App Router), Tailwind CSS, shadcn/ui, TanStack Query et dnd-kit. L'API est dans le dépôt `nocio-api`.
+
+## Démarrer
+
+Prérequis : Node 24 ou 26, pnpm 10, et l'API lancée (`pnpm dev` dans `nocio-api`).
+
+```bash
+pnpm install
+pnpm dev
+```
+
+L'application est sur http://localhost:3000. Pour une API à une autre adresse, copier [.env.example](.env.example) en `.env.local`.
+
+## Commandes
+
+| Commande                                     | Rôle                                   |
+| -------------------------------------------- | -------------------------------------- |
+| `pnpm lint`, `pnpm typecheck`, `pnpm format` | Qualité du code                        |
+| `pnpm test`                                  | Tests unitaires                        |
+| `pnpm build`, `pnpm start`                   | Version de production                  |
+| `pnpm gen:api`                               | Régénère les types depuis l'API lancée |
+
+Quand l'API change : `pnpm gen:api`, corriger les types, puis commiter `src/lib/api/schema.d.ts`.
+
+## Organisation
+
+- `src/features/` : `board` (tableau, tickets) et `categories`, avec leurs composants, hooks, schémas de formulaire et logique pure (`lib/`).
+- `src/lib/api/` : client typé et types générés. Les composants n'y accèdent que par les hooks des features (vérifié par ESLint).
+- `src/components/ui/` : composants shadcn/ui.
