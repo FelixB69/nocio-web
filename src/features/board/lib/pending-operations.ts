@@ -15,11 +15,9 @@ import {
   updateTicket,
 } from './board-operations';
 
-/** A write sent to the API, with what the board needs to show its result before the answer. */
 export type BoardOperation =
   | {
       readonly type: 'create-ticket';
-      /** Stands for the real id until the API gives one. */
       readonly temporaryId: string;
       readonly input: CreateTicketInput;
       readonly category: Category | null;
@@ -39,7 +37,6 @@ const TEMPORARY_PREFIX = 'temporary-';
 const createdIds = new Map<string, string>();
 
 export const newTemporaryId = () => `${TEMPORARY_PREFIX}${crypto.randomUUID()}`;
-/** The API does not know this ticket yet: it cannot be moved, edited or deleted. */
 export const isTemporary = (id: string) => id.startsWith(TEMPORARY_PREFIX);
 
 /** From now on the operation designates the real ticket, so it never shows twice. */

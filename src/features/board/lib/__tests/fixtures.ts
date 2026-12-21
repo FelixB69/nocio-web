@@ -3,7 +3,6 @@ import type { Board, Category, Ticket, TicketStatus } from '@/lib/api/types';
 export const venue: Category = { id: 'venue', name: 'Lieu', color: 'GREEN' };
 export const music: Category = { id: 'music', name: 'Musique', color: 'TEAL' };
 
-/** `{ TODO: ['a', 'b'] }` gives a board whose ticket ids are "a" and "b". */
 export function aBoard(
   ids: Partial<Record<TicketStatus, string[]>>,
   categories: Record<string, Category> = {},

@@ -8,7 +8,6 @@ import { applyToCategories } from '../lib/categories';
 import { categoryDeletions } from '../lib/category-deletions';
 import { categoryKeys } from './category-keys';
 
-/** Sorted by name. Undefined until loaded. */
 export function useCategories() {
   const { data, isError } = useQuery({
     queryKey: categoryKeys.all,

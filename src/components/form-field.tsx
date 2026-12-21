@@ -8,7 +8,6 @@ interface FormFieldProps {
   readonly children: ReactNode;
 }
 
-/** The control must use `fieldControlProps` to be linked to its label and error. */
 export function FormField({ id, label, hint, error, children }: FormFieldProps) {
   return (
     <div className="flex flex-col gap-2 text-sm">

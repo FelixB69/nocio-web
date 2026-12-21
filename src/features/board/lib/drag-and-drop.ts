@@ -22,24 +22,20 @@ const ARROWS: ReadonlySet<string> = new Set([
   KeyboardCode.Right,
 ]);
 
-/** Attached to every ticket and column taking part in the drag and drop. */
 export interface DropData {
   readonly status: TicketStatus;
-  /** Absent on a column. */
   readonly ticket?: Ticket;
 }
 
 const dropData = (entry: { data: { current?: unknown } }) =>
   entry.data.current as DropData | undefined;
 
-/** The tickets of a column, or the column itself when it is empty. */
 function targetsOf(containers: DroppableContainer[], status: TicketStatus): DroppableContainer[] {
   const inColumn = containers.filter((container) => dropData(container)?.status === status);
   const tickets = inColumn.filter((container) => dropData(container)?.ticket);
   return tickets.length > 0 ? tickets : inColumn;
 }
 
-/** First the column under the pointer, then the closest ticket in it. */
 export const detectCollision: CollisionDetection = (args) => {
   const columns = args.droppableContainers.filter((container) => !dropData(container)?.ticket);
   const [column] = args.pointerCoordinates
@@ -54,7 +50,6 @@ export const detectCollision: CollisionDetection = (args) => {
   });
 };
 
-/** Up and down move within the column, left and right to the neighbouring one. */
 export const keyboardCoordinates: KeyboardCoordinateGetter = (event, { context }) => {
   const { active, collisionRect, droppableRects, droppableContainers } = context;
   const status = active && dropData(active)?.status;
@@ -63,7 +58,6 @@ export const keyboardCoordinates: KeyboardCoordinateGetter = (event, { context }
 
   const containers = droppableContainers.getEnabled();
   const forward = event.code === KeyboardCode.Down || event.code === KeyboardCode.Right;
-  // Centres rather than tops: the tickets do not all have the same height.
   const centerOf = (rect?: ClientRect) => (rect ? rect.top + rect.height / 2 : 0);
   const measure = (container: DroppableContainer) => {
     const rect = droppableRects.get(container.id);
@@ -104,7 +98,6 @@ export const keyboardCoordinates: KeyboardCoordinateGetter = (event, { context }
     : { x: closest.rect.left, y: closest.rect.top };
 };
 
-/** Where the ticket would go if it were dropped now. */
 export function dropTarget(board: Board, active: Active, over: Over): MoveTicketInput | undefined {
   const target = dropData(over);
   if (!target) return undefined;
@@ -128,7 +121,6 @@ export function dropTarget(board: Board, active: Active, over: Over): MoveTicket
 
 const titleOf = (active: Active) => `« ${dropData(active)?.ticket?.title ?? 'Ticket'} »`;
 
-/** Read out by screen readers. `board` is the board as it looks during the drag. */
 export function createAnnouncements(board: Board): Announcements {
   const placeOf = (active: Active, over: Over) => {
     const target = dropTarget(board, active, over);

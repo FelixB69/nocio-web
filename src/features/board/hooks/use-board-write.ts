@@ -18,12 +18,6 @@ const FAILURES: Record<BoardOperation['type'], string> = {
   'delete-category': "La catégorie n'a pas été supprimée",
 };
 
-/**
- * Sends the writes one after the other, in the order the user made them.
- *
- * The cache only ever holds what the API confirmed. `useBoard` replays the pending operations on
- * top of it: a failed one simply stops being replayed, whatever happened meanwhile.
- */
 export function useBoardWrite() {
   const queryClient = useQueryClient();
 
@@ -32,7 +26,6 @@ export function useBoardWrite() {
     scope: boardKeys.writeScope,
     mutationFn: sendOperation,
     onSuccess: async (_, operation) => {
-      // A refetch started before this write would bring the old state back.
       await Promise.all([
         queryClient.cancelQueries({ queryKey: boardKeys.all }),
         queryClient.cancelQueries({ queryKey: categoryKeys.all }),
@@ -50,7 +43,6 @@ export function useBoardWrite() {
       const canRetry = operation.type === 'create-ticket' || operation.type === 'update-ticket';
       toast.error(FAILURES[operation.type], {
         description: error.message,
-        // What was typed must not be lost.
         ...(canRetry && {
           duration: 15_000,
           action: { label: 'Réessayer', onClick: () => mutation.mutate(operation) },

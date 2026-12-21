@@ -19,12 +19,10 @@ export function useBoard() {
   const deletedTickets = useDeferredDeletions(ticketDeletions);
   const deletedCategories = useDeferredDeletions(categoryDeletions);
 
-  /** What the server holds, or will once the pending writes are done. */
   const serverBoard = useMemo(
     () => data && operations.reduce(applyOperation, data),
     [data, operations],
   );
-  /** What the user sees: without the deletions that can still be undone. */
   const board = useMemo(
     () =>
       serverBoard &&

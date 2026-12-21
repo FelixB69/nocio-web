@@ -2,7 +2,6 @@ import type { CategoryColor } from '@/lib/api/types';
 
 interface ColorStyle {
   readonly label: string;
-  /** Background or outline on white, and check mark on it: at least 3:1. */
   readonly swatch: string;
 }
 

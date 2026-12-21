@@ -11,7 +11,6 @@ function RetryButton({ retrying, onRetry }: RetryProps) {
   );
 }
 
-/** Nothing could be loaded. */
 export function BoardError(props: RetryProps) {
   return (
     <div
@@ -27,7 +26,6 @@ export function BoardError(props: RetryProps) {
   );
 }
 
-/** The board shows, but the last refresh failed. */
 export function StaleBoardNotice(props: RetryProps) {
   return (
     <div

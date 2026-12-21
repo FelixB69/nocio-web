@@ -2,7 +2,6 @@ import type { BoardOperation } from '@/features/board/lib/pending-operations';
 import type { Board, Category, CategoryColor } from '@/lib/api/types';
 import { CATEGORY_COLORS } from './category-colors';
 
-/** Same order as the API. */
 export const sortByName = (categories: Category[]) =>
   categories.toSorted((left, right) => left.name.localeCompare(right.name, 'fr'));
 
@@ -21,7 +20,6 @@ export function applyToCategories(categories: Category[], operation: BoardOperat
   }
 }
 
-/** The tickets keep their real position: this board is for display only. */
 export function filterByCategory(board: Board, categoryId: string | null): Board {
   if (categoryId === null) return board;
   return {
@@ -36,7 +34,6 @@ export function filterByCategory(board: Board, categoryId: string | null): Board
 export const sameName = (left: string, right: string) =>
   left.trim().toLowerCase() === right.trim().toLowerCase();
 
-/** Gray comes last: it is the least distinctive. */
 export function firstUnusedColor(categories: Category[]): CategoryColor {
   const palette = Object.keys(CATEGORY_COLORS) as CategoryColor[];
   const used = new Set(categories.map(({ color }) => color));

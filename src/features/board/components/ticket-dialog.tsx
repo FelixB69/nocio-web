@@ -13,9 +13,7 @@ import { ticketFormSchema, type TicketFormValues } from '../schemas/ticket-form.
 
 interface TicketDialogProps {
   readonly open: boolean;
-  /** Undefined to create one. */
   readonly ticket?: Ticket;
-  /** Preselected on a new ticket. */
   readonly defaultCategory: Category | null;
   readonly onClose: () => void;
   readonly onSubmit: (values: TicketValues) => void;

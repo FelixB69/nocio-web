@@ -4,7 +4,6 @@ import { DropdownMenu as DropdownMenuPrimitive } from 'radix-ui';
 import type { ComponentProps, ReactNode } from 'react';
 
 interface DropdownMenuProps {
-  /** A single button. */
   readonly trigger: ReactNode;
   readonly children: ReactNode;
 }

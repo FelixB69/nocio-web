@@ -29,7 +29,7 @@ import { TicketCardOverlay } from './ticket-card';
 
 interface BoardColumnsProps {
   readonly board: Board;
-  /** Shows only this category. The drag and drop must then be off: positions would be wrong. */
+  /** When set, `draggable` must be false: the positions would be wrong. */
   readonly categoryId: string | null;
   readonly draggable: boolean;
   readonly emptyStates: Record<TicketStatus, ReactNode>;
@@ -38,11 +38,10 @@ interface BoardColumnsProps {
   readonly onDelete: (ticket: Ticket) => void;
 }
 
-/** The board as it looks during a drag, and until the move shows in the data. */
 interface Drag {
   readonly id: string;
   readonly board: Board;
-  /** Set on drop: the data at that moment. */
+  /** The data at the time of the drop: `board` stays on screen until it changes. */
   readonly droppedOn?: Board;
 }
 
@@ -62,7 +61,6 @@ export function BoardColumns({
 
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
-    // A long press, so that a swipe still scrolls.
     useSensor(TouchSensor, { activationConstraint: { delay: 200, tolerance: 8 } }),
     useSensor(KeyboardSensor, { coordinateGetter: keyboardCoordinates }),
   );
@@ -70,7 +68,6 @@ export function BoardColumns({
   const handleDragOver = ({ active, over }: DragOverEvent) => {
     if (!drag || !over) return;
     const target = dropTarget(drag.board, active, over);
-    // Within a column, dnd-kit shifts the tickets by itself.
     if (!target || target.status === findTicket(drag.board, drag.id)?.status) return;
     setDrag({ ...drag, board: moveTicket(drag.board, drag.id, target) });
   };

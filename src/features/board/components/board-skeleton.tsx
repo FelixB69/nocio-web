@@ -17,7 +17,6 @@ export function BoardSkeleton() {
         >
           <p className="font-semibold">{label}</p>
           {Array.from({ length: TICKETS_PER_COLUMN[column] ?? 1 }, (_, index) => (
-            // Not the `skeleton` of daisyUI, which is a gradient.
             <div key={index} className="flex flex-col gap-3 rounded-box border p-4">
               <div className="h-4 w-4/5 animate-pulse rounded-field bg-base-300" />
               <div className="h-3 w-full animate-pulse rounded-field bg-base-300" />

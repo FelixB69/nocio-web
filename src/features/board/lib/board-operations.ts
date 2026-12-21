@@ -1,9 +1,7 @@
 import type { Board, Category, MoveTicketInput, Ticket, TicketStatus } from '@/lib/api/types';
 
-/*
- * Pure functions that mirror what the API does. Each one gives the same board when applied twice:
- * a pending operation can be replayed on data that already contains it.
- */
+// Each operation must give the same board when applied twice: a pending one can be replayed on data
+// that already contains it.
 
 export type NewTicket = Pick<Ticket, 'id' | 'title' | 'description' | 'category'>;
 export type TicketChanges = Partial<Pick<Ticket, 'title' | 'description' | 'category'>>;
@@ -33,7 +31,6 @@ export function updateTicket(board: Board, id: string, changes: TicketChanges): 
   return mapTickets(board, (ticket) => (ticket.id === id ? { ...ticket, ...changes } : ticket));
 }
 
-/** `position` is the index in the target column once the ticket has left its place. */
 export function moveTicket(board: Board, id: string, { status, position }: MoveTicketInput): Board {
   const moved = findTicket(board, id);
   if (!moved) return board;
@@ -56,7 +53,6 @@ export function updateCategory(board: Board, id: string, changes: Partial<Catego
   );
 }
 
-/** The tickets stay, without a category. */
 export function removeCategories(board: Board, ids: ReadonlySet<string>): Board {
   if (ids.size === 0) return board;
   return mapTickets(board, (ticket) =>
@@ -64,10 +60,7 @@ export function removeCategories(board: Board, ids: ReadonlySet<string>): Board 
   );
 }
 
-/**
- * Translates a position on the visible board into one for the server, which still holds the tickets
- * whose deletion can be undone.
- */
+/** The server still holds the tickets whose deletion can be undone: positions differ. */
 export function toServerPosition(
   server: Board,
   visible: Board,

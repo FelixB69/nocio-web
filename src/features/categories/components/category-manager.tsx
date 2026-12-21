@@ -17,7 +17,6 @@ interface CategoryManagerProps {
 
 export function CategoryManager({ open, onClose, ...content }: CategoryManagerProps) {
   return (
-    // Not modal: the "Annuler" of a toast must stay reachable, by keyboard too.
     <Dialog
       open={open}
       modal={false}
@@ -36,7 +35,6 @@ export function CategoryManager({ open, onClose, ...content }: CategoryManagerPr
   );
 }
 
-/** The id of the category being edited, or "new". */
 type Editing = string | null;
 const NEW = 'new';
 
@@ -48,7 +46,6 @@ function CategoryManagerContent({
   const [editing, setEditing] = useState<Editing>(null);
   const addButtonRef = useRef<HTMLButtonElement>(null);
 
-  /** The form that had the focus is gone. */
   const stopEditing = (categoryId?: string) => {
     setEditing(null);
     setTimeout(() =>

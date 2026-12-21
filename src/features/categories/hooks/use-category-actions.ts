@@ -14,7 +14,6 @@ export function useCategoryActions() {
   const queryClient = useQueryClient();
   const write = useBoardWrite();
 
-  /** A category that can still be restored keeps its name: delete it now to reuse the name. */
   const releaseName = useCallback(
     (name: string) => {
       const deleted = categoryDeletions.getSnapshot();
@@ -26,7 +25,6 @@ export function useCategoryActions() {
     [queryClient],
   );
 
-  // Not optimistic: a ticket cannot refer to the category before the API gives its id.
   const { mutateAsync } = useMutation({
     scope: boardKeys.writeScope,
     mutationFn: async (input: CreateCategoryInput): Promise<Category> => {
@@ -43,7 +41,6 @@ export function useCategoryActions() {
     },
   });
 
-  /** Rejects with an `ApiError` when the category is refused. */
   const create = useCallback(
     (input: CreateCategoryInput) => {
       releaseName(input.name);

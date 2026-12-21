@@ -26,7 +26,6 @@ export function useTicketActions() {
     [write],
   );
 
-  /** Sends only what changed, so as not to overwrite what the other person edited. */
   const update = useCallback(
     (ticket: Ticket, { title, description, category }: TicketValues) => {
       const categoryChanged = category?.id !== ticket.category?.id;

@@ -8,7 +8,6 @@ interface SelectProps {
   readonly id: string;
   readonly value: string;
   readonly onValueChange: (value: string) => void;
-  /** Some `SelectItem`. */
   readonly children: ReactNode;
 }
 
@@ -23,7 +22,6 @@ export function Select({ ref, id, value, onValueChange, children }: SelectProps)
         <SelectPrimitive.Content
           position="popper"
           sideOffset={4}
-          // Above the dialog.
           className="z-1000 max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width) overflow-hidden rounded-box border bg-base-100 shadow-sm"
         >
           <SelectPrimitive.Viewport asChild>

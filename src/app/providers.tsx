@@ -7,7 +7,6 @@ import { Toaster } from '@/components/ui/sonner';
 function createQueryClient() {
   return new QueryClient({
     defaultOptions: {
-      // "always": the API may be local, so a request must fail rather than wait for a network.
       queries: { networkMode: 'always', retry: 1, staleTime: 10_000 },
       mutations: { networkMode: 'always' },
     },

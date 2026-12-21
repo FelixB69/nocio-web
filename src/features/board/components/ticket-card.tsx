@@ -12,7 +12,6 @@ import { ticketButtonId } from '../lib/columns';
 import type { DropData } from '../lib/drag-and-drop';
 import { isTemporary } from '../lib/pending-operations';
 
-/** With a mouse, the controls only show on the ticket under it. */
 const CONTROL_CLASS =
   'btn relative z-10 -my-1 btn-square btn-ghost btn-xs text-secondary transition-opacity group-hover:opacity-100 focus-visible:opacity-100 aria-expanded:opacity-100 pointer-fine:opacity-0';
 
@@ -40,7 +39,6 @@ export function TicketCard({ ticket, draggable, onEdit, onDelete }: TicketCardPr
   });
 
   return (
-    // The pointer can grab the whole card; the keyboard uses the handle.
     <li
       ref={setNodeRef}
       style={{ transform: CSS.Translate.toString(transform), transition }}
@@ -103,7 +101,6 @@ export function TicketCard({ ticket, draggable, onEdit, onDelete }: TicketCardPr
   );
 }
 
-/** The copy that follows the pointer. */
 export function TicketCardOverlay({ ticket }: { ticket: Ticket }) {
   return (
     <TicketCardLayout

@@ -12,10 +12,8 @@ import { TicketCard } from './ticket-card';
 interface BoardColumnProps {
   readonly status: TicketStatus;
   readonly tickets: Ticket[];
-  /** Tickets in the column, filter aside. */
   readonly total: number;
   readonly draggable: boolean;
-  /** Whether a dragged ticket would land in this column. */
   readonly highlighted: boolean;
   readonly emptyState: ReactNode;
   readonly onEdit: (ticket: Ticket) => void;

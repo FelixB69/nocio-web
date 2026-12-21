@@ -3,7 +3,6 @@ import { useCallback } from 'react';
 
 const PARAM = 'categorie';
 
-/** The filter lives in the URL: it survives a reload and can be shared. */
 export function useCategoryFilter() {
   const categoryId = useSearchParams().get(PARAM);
 

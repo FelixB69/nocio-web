@@ -1,6 +1,5 @@
 import type { components } from './schema';
 
-/** `message` is in French and can be shown as is. */
 export class ApiError extends Error {
   constructor(
     readonly code: string,
@@ -17,7 +16,6 @@ interface ApiResult<T> {
   readonly response: Response;
 }
 
-/** Turns an openapi-fetch result into its data, and any failure into an `ApiError`. */
 export async function unwrap<T>(request: Promise<ApiResult<T>>): Promise<T> {
   let result: ApiResult<T>;
   try {

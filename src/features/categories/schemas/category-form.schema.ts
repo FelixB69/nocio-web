@@ -5,7 +5,6 @@ import { CATEGORY_COLORS } from '../lib/category-colors';
 
 export const CATEGORY_NAME_MAX_LENGTH = 50;
 
-/** `others`: the categories whose name is taken. */
 export const createCategoryFormSchema = (others: Category[]) =>
   z.object({
     name: z

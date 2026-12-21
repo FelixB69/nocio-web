@@ -5,7 +5,6 @@ import { BoardView } from '@/features/board/components/board-view';
 
 export default function HomePage() {
   return (
-    // The filter is read from the URL, which is only known in the browser.
     <Suspense
       fallback={
         <>

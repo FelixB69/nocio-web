@@ -82,7 +82,6 @@ describe('removeTickets', () => {
 });
 
 describe('toServerPosition', () => {
-  // "b" was just deleted: it is hidden here, but the server keeps it for five seconds.
   const server = aBoard({ TODO: ['a', 'b', 'c', 'd'], DONE: ['x'] });
   const visible = removeTickets(server, new Set(['b']));
 

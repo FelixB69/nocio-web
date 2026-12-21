@@ -5,7 +5,6 @@ import type { DeferredDeletions } from '@/lib/deferred-deletions';
 import { sendCategoryDeletion, sendTicketDeletion } from '../lib/send-operation';
 import { ticketDeletions } from '../lib/ticket-deletions';
 
-/** Leaving the page within the undo delay must not cancel the deletion. */
 export function useFlushDeletions(): void {
   const queryClient = useQueryClient();
 

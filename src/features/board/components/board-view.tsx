@@ -18,7 +18,6 @@ import { BoardHeader } from './board-header';
 import { BoardSkeleton } from './board-skeleton';
 import { TicketDialog } from './ticket-dialog';
 
-/** No ticket: a new one. The last value stays while the dialog closes. */
 interface Editor {
   readonly open: boolean;
   readonly ticket?: Ticket;
@@ -33,9 +32,7 @@ export function BoardView() {
   const [managing, setManaging] = useState(false);
   useFlushDeletions();
 
-  // An unknown category, deleted since for instance, filters nothing.
   const filter = categories?.find(({ id }) => id === filterId) ?? null;
-  // Otherwise the whole board would flash before the filter applies.
   const filterLoading = filterId !== null && !categories && !categoriesFailed;
   const retry = { retrying: isFetching, onRetry: () => void refetch() };
 

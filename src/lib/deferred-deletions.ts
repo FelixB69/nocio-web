@@ -2,10 +2,6 @@ export const UNDO_DELAY_MS = 5_000;
 
 export type DeletionState = 'scheduled' | 'sent';
 
-/**
- * Items the user deleted and that the interface already hides. The request leaves only after the
- * delay, so that an undo costs nothing. Works with `useSyncExternalStore`.
- */
 export class DeferredDeletions {
   private items: ReadonlyMap<string, DeletionState> = new Map();
   private readonly waiting = new Map<
@@ -22,7 +18,6 @@ export class DeferredDeletions {
     this.update((items) => items.set(id, 'scheduled'));
   }
 
-  /** Does not wait for the end of the delay. */
   sendNow(id: string): void {
     const send = this.waiting.get(id)?.send;
     if (!send) return;
@@ -34,13 +29,12 @@ export class DeferredDeletions {
     if (this.items.get(id) === 'scheduled') this.settle(id);
   }
 
-  /** The API answered: the item is gone from the data, or must show again. */
   settle(id: string): void {
     this.stopWaiting(id);
     if (this.items.has(id)) this.update((items) => items.delete(id));
   }
 
-  /** Marks what is still waiting as sent and returns it: the caller must send it now. */
+  /** Sends nothing: the caller must send the returned ids. */
   flush(): string[] {
     const ids = [...this.waiting.keys()];
     ids.forEach((id) => this.markSent(id));

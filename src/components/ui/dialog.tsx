@@ -49,7 +49,6 @@ export function Dialog({
   );
 }
 
-/** For a dialog without a "Annuler" button. Comes last, so as not to take the initial focus. */
 export function DialogCloseButton() {
   return (
     <DialogPrimitive.Close

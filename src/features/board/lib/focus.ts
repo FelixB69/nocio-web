@@ -2,7 +2,6 @@ import type { Board, Ticket } from '@/lib/api/types';
 import { ticketsOf } from './board-operations';
 import { columnHeadingId, ticketButtonId } from './columns';
 
-/** Keeps keyboard users where they were: on the next ticket, or else on the column heading. */
 export function focusAfterDeletion(shownBoard: Board, { id, status }: Ticket): void {
   const column = ticketsOf(shownBoard, status);
   const index = column.findIndex((ticket) => ticket.id === id);
