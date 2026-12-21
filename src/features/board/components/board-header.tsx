@@ -1,4 +1,5 @@
 import { Wordmark } from '@/components/wordmark';
+import { AccountMenu } from '@/features/auth/components/account-menu';
 
 interface BoardHeaderProps {
   readonly disabled?: boolean;
@@ -12,18 +13,21 @@ export function BoardHeader({ disabled, onNewTicket, onManageCategories }: Board
       <h1>
         <Wordmark />
       </h1>
-      <div className="flex gap-2">
+      <div className="flex gap-1 sm:gap-2">
         <button
           type="button"
-          className="btn btn-ghost"
+          className="btn btn-ghost max-sm:px-2"
           onClick={onManageCategories}
           disabled={disabled}
         >
           Catégories
         </button>
         <button type="button" className="btn btn-primary" onClick={onNewTicket} disabled={disabled}>
-          Nouveau ticket
+          <span>
+            Nouveau<span className="max-sm:sr-only"> ticket</span>
+          </span>
         </button>
+        <AccountMenu disabled={disabled} />
       </div>
     </header>
   );

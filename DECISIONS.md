@@ -30,6 +30,15 @@ Choix faits quand le cahier des charges laissait la question ouverte.
 - **Compteurs sous un filtre** : « 1 sur 6 », pour ne pas faire croire que la colonne est vide.
 - **Couleurs** : jamais la seule information, chaque pastille est accompagnée d'un nom.
 
+## Connexion et mariage
+
+- **Une seule source pour la session** : `GET /users/me`, dans TanStack Query. Le client Better Auth ne sert qu'à se connecter, s'inscrire et se déconnecter.
+- **Contrôle d'accès dans `SessionGate`**, côté navigateur : la vraie protection est celle de l'API. Sans session, renvoi vers `/connexion` ; sans mariage, choix entre créer et rejoindre.
+- **Session expirée** : toute réponse 401 renvoie vers `/connexion`.
+- **Déconnexion** : elle part après les écritures en attente et les suppressions encore annulables, qui ont besoin de la session. La page est ensuite rechargée, pour ne rien garder en mémoire.
+- **Formulaire vidé quand on le quitte** : Next garde la page montée mais cachée, le mot de passe y resterait.
+- **Erreurs de Better Auth** : elles sont en anglais, `auth-errors.ts` les traduit à partir du code.
+
 ## Charte graphique
 
 Minimalisme : chaque élément justifie sa présence, la hiérarchie vient de la typographie et de l'espacement.

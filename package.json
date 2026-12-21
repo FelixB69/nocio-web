@@ -19,6 +19,7 @@
     "@dnd-kit/utilities": "^3.2.2",
     "@hookform/resolvers": "^7.0.24",
     "@tanstack/react-query": "^5.108.9",
+    "better-auth": "^1.7.31",
     "cn": "^0.5.2",
     "lucide-react": "^1.94.0",
     "next": "16.5.3",

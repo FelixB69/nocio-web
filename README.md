@@ -11,7 +11,7 @@ pnpm install
 pnpm dev
 ```
 
-L'application est sur http://localhost:3000. Pour une API à une autre adresse, copier [.env.example](.env.example) en `.env.local`.
+L'application est sur http://localhost:3000. Sans session, elle renvoie vers `/connexion` ; `/inscription` crée un compte. Pour une API à une autre adresse, copier [.env.example](.env.example) en `.env.local`.
 
 ## Commandes
 
@@ -26,7 +26,7 @@ Quand l'API change : `pnpm gen:api`, corriger les types, puis commiter `src/lib/
 
 ## Organisation
 
-- `src/features/` : `board` (tableau, tickets) et `categories`, avec leurs composants, hooks, schémas de formulaire et logique pure (`lib/`).
+- `src/features/` : `auth` (connexion, compte), `wedding` (créer, rejoindre, inviter), `board` (tableau, tickets) et `categories`, avec leurs composants, hooks, schémas de formulaire et logique pure (`lib/`).
 - `src/lib/api/` : client typé et types générés. Les composants n'y accèdent que par les hooks des features (vérifié par ESLint).
 - `src/components/ui/` : fenêtre, menu, liste déroulante et notifications, habillés avec daisyUI. Pour le reste (boutons, champs), utiliser directement les classes daisyUI.
 - `src/app/globals.css` : thème et jetons de la charte graphique, résumée dans [DECISIONS.md](DECISIONS.md).

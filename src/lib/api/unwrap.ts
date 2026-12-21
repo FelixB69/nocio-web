@@ -10,6 +10,9 @@ export class ApiError extends Error {
   }
 }
 
+export const isUnauthenticated = (error: unknown): boolean =>
+  error instanceof ApiError && error.code === 'AUTH.UNAUTHENTICATED';
+
 interface ApiResult<T> {
   readonly data?: T;
   readonly error?: unknown;
