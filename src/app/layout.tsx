@@ -16,7 +16,7 @@ export const viewport: Viewport = { themeColor: '#ffffff', colorScheme: 'light' 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="fr" className={`${inter.variable} antialiased`}>
-      <body>
+      <body suppressHydrationWarning>
         <Providers>{children}</Providers>
       </body>
     </html>
