@@ -19,10 +19,14 @@ L'application est sur http://localhost:3000. Sans session, elle renvoie vers `/c
 | -------------------------------------------- | -------------------------------------- |
 | `pnpm lint`, `pnpm typecheck`, `pnpm format` | Qualité du code                        |
 | `pnpm test`                                  | Tests unitaires                        |
-| `pnpm build`, `pnpm start`                   | Version de production                  |
+| `pnpm build`                                 | Site statique dans `out/`              |
 | `pnpm gen:api`                               | Régénère les types depuis l'API lancée |
 
 Quand l'API change : `pnpm gen:api`, corriger les types, puis commiter `src/lib/api/schema.d.ts`.
+
+## Déployer
+
+Le site est exporté en fichiers statiques, servis par Caddy dans une image Docker. Le service `web` de `nocio-api/docker-compose.prod.yml` la construit : cloner les deux dépôts côte à côte, puis lancer Compose depuis `nocio-api`. L'adresse de l'API est figée au build.
 
 ## Organisation
 

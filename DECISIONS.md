@@ -56,3 +56,8 @@ Choix d'application :
 - **Bordure des champs** : plus foncée que #E2E8F0, WCAG AA demande 3:1 pour le contour d'un champ.
 - **Couleurs des catégories** : ce sont des données choisies par l'utilisateur, hors charte. Une pastille suffit, sans fond coloré.
 - **Poignée et menu d'un ticket** : visibles au survol ou au focus. Au doigt, le menu reste visible et la poignée, inutile, est masquée.
+
+## Déploiement
+
+- **Export statique, pas de serveur Next** : tout le rendu se fait dans le navigateur et l'API contrôle les accès. Un serveur Node n'apporterait rien et consommerait de la mémoire.
+- **Sans `cacheComponents` ni `partialPrefetching`** : Next refuse l'export statique avec ces options.
