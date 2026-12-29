@@ -126,6 +126,7 @@ Le code ne contient aucun commentaire : ce qui surprend est expliqué ici.
 - **Formulaire de connexion en `method="post"`** : envoyé avant que React soit prêt, il mettrait sinon le mot de passe dans l'URL.
 - **Radix plutôt que `<dialog>` et `<select>`** : un `<dialog>` recouvre les notifications et les rend inertes ; Échap sur un `<select>` ouvert peut aussi fermer la fenêtre.
 - **Échap dans le formulaire de catégorie et le calendrier d'un ticket** : Radix écoute le document avant React. Ils ne peuvent pas l'arrêter seuls, d'où `ownEscape` sur l'élément et `keepDialogOpenOnEscape` sur la fenêtre.
+- **Focus à la fermeture d'une fenêtre** : Radix ne le rend qu'à son propre déclencheur, que Nocio n'utilise pas. `DialogContent` retient l'élément actif à l'ouverture et lui rend le focus, sauf s'il est déjà ailleurs.
 - **Formulaire de catégorie** : il ne doit jamais être placé dans un autre formulaire.
 - **Opérations du tableau** : appliquées deux fois, elles doivent donner le même résultat, car une écriture en cours peut être rejouée sur des données qui la contiennent déjà.
 - **Colonnes du tableau** : `relative` empêche les textes `sr-only` d'élargir la page. L'accroche au défilement est coupée pendant un déplacement, elle gêne le défilement automatique.

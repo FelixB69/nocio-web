@@ -2,7 +2,7 @@
 
 import { X } from 'lucide-react';
 import { Dialog as DialogPrimitive } from 'radix-ui';
-import type { ComponentProps } from 'react';
+import { useState, type ComponentProps } from 'react';
 
 export const ownEscape = { 'data-own-escape': true };
 
@@ -35,10 +35,7 @@ export function Dialog({
     <DialogPrimitive.Root open={open} modal={modal} onOpenChange={(next) => !next && onClose()}>
       <DialogPrimitive.Portal>
         <div className="modal-open modal modal-bottom bg-black/40 duration-150 sm:modal-middle">
-          <DialogPrimitive.Content
-            className="relative modal-box flex max-h-[calc(100dvh-2rem)] flex-col gap-6 rounded-t-panel shadow-none outline-none sm:rounded-panel sm:p-8"
-            {...contentProps}
-          >
+          <DialogContent {...contentProps}>
             <header className="flex flex-col gap-2 pr-10">
               <DialogPrimitive.Title className="text-2xl font-bold">{title}</DialogPrimitive.Title>
               <DialogPrimitive.Description className="text-sm text-secondary">
@@ -46,10 +43,26 @@ export function Dialog({
               </DialogPrimitive.Description>
             </header>
             {children}
-          </DialogPrimitive.Content>
+          </DialogContent>
         </div>
       </DialogPrimitive.Portal>
     </DialogPrimitive.Root>
+  );
+}
+
+function DialogContent(props: ComponentProps<typeof DialogPrimitive.Content>) {
+  const [opener] = useState(() => document.activeElement);
+
+  return (
+    <DialogPrimitive.Content
+      className="relative modal-box flex max-h-[calc(100dvh-2rem)] flex-col gap-6 rounded-t-panel shadow-none outline-none sm:rounded-panel sm:p-8"
+      onCloseAutoFocus={(event) => {
+        event.preventDefault();
+        const isFocusLost = document.activeElement === document.body;
+        if (isFocusLost && opener instanceof HTMLElement) opener.focus();
+      }}
+      {...props}
+    />
   );
 }
 
