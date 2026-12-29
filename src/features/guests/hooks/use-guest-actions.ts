@@ -1,5 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
+import { tableKeys } from '@/features/tables/hooks/table-keys';
+import { useTables } from '@/features/tables/hooks/use-tables';
+import { describeDepartures } from '@/features/tables/lib/seating-plan';
 import { api } from '@/lib/api/client';
 import type { CreateGuestGroupInput, GuestGroup, UpdateGuestGroupInput } from '@/lib/api/types';
 import { unwrap } from '@/lib/api/unwrap';
@@ -11,10 +14,28 @@ import { guestKeys } from './guest-keys';
 
 export function useGuestActions() {
   const queryClient = useQueryClient();
-  const refresh = () => queryClient.invalidateQueries({ queryKey: guestKeys.all });
+  const { tables = [] } = useTables();
+  const refresh = () =>
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: guestKeys.all }),
+      queryClient.invalidateQueries({ queryKey: tableKeys.all }),
+    ]);
   const changeList = async (change: (groups: GuestGroup[]) => GuestGroup[]) => {
     await queryClient.cancelQueries({ queryKey: guestKeys.all });
     queryClient.setQueryData<GuestGroup[]>(guestKeys.all, (groups) => groups && change(groups));
+  };
+
+  const announceFreedSeats = ({ groupId, answers }: GroupAnswers) => {
+    const declined = new Set(
+      answers.filter(({ status }) => status === 'DECLINED').map(({ guestId }) => guestId),
+    );
+    const guests = queryClient
+      .getQueryData<GuestGroup[]>(guestKeys.all)
+      ?.find(({ id }) => id === groupId)
+      ?.guests.filter(({ id }) => declined.has(id));
+    describeDepartures(tables, guests ?? []).forEach((description) =>
+      toast('Place libérée', { description }),
+    );
   };
 
   const create = useMutation({
@@ -40,7 +61,10 @@ export function useGuestActions() {
           body: { answers },
         }),
       ),
-    onSuccess: (_, answers) => changeList((groups) => applyAnswers(groups, answers)),
+    onSuccess: (_, answers) => {
+      announceFreedSeats(answers);
+      return changeList((groups) => applyAnswers(groups, answers));
+    },
     onError: (error) =>
       toast.error("La réponse n'a pas été enregistrée", { description: error.message }),
     onSettled: () => {

@@ -17,7 +17,7 @@ export function HomeLayout({ disabled, banner, children }: HomeLayoutProps) {
         {banner}
         <section
           aria-labelledby={WEEK_HEADING_ID}
-          className="flex flex-col gap-1 px-6 pt-6 pb-8 max-lg:mx-auto max-lg:w-full max-lg:max-w-3xl max-md:pb-28 lg:w-1/2 lg:justify-center lg:px-16 lg:py-12"
+          className="flex flex-col gap-1 px-6 pt-6 pb-8 max-lg:mx-auto max-lg:w-full max-lg:max-w-3xl max-lg:pb-28 lg:w-1/2 lg:justify-center lg:px-16 lg:py-12"
         >
           <h2 id={WEEK_HEADING_ID} tabIndex={-1} className="text-xl font-bold outline-none">
             À faire cette semaine

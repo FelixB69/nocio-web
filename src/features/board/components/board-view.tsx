@@ -44,7 +44,7 @@ export function BoardView() {
     return (
       <>
         <BoardHeader disabled />
-        <main className="pt-5 max-md:pb-20">
+        <main className="pt-5 max-lg:pb-20">
           {isError && !board ? (
             <LoadError title="Le tableau n'a pas pu être chargé" {...retry}>
               Nocio ne répond pas. Vos tickets ne sont pas perdus : réessayez dans un instant.
@@ -90,7 +90,7 @@ export function BoardView() {
   return (
     <>
       <BoardHeader onNewTicket={openNew} onManageCategories={() => setManaging(true)} />
-      <main className="flex flex-col gap-4 pt-5 max-md:pb-20">
+      <main className="flex flex-col gap-4 pt-5 max-lg:pb-20">
         {isError && (
           <StaleNotice {...retry}>
             Nocio ne répond pas : ce tableau n&apos;est peut-être plus à jour.

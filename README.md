@@ -1,6 +1,6 @@
 # nocio-web
 
-Interface de Nocio, qui aide un couple à organiser son mariage : accueil avec compte à rebours et tâches de la semaine, tableau de tickets et liste d'invités. Next.js (App Router), Tailwind CSS, daisyUI, TanStack Query et dnd-kit. L'API est dans le dépôt `nocio-api`.
+Interface de Nocio, qui aide un couple à organiser son mariage : accueil avec compte à rebours et tâches de la semaine, tableau de tickets, liste d'invités et plan de table. Next.js (App Router), Tailwind CSS, daisyUI, TanStack Query et dnd-kit. L'API est dans le dépôt `nocio-api`.
 
 ## Démarrer
 
@@ -30,7 +30,7 @@ Le site est exporté en fichiers statiques, servis par Caddy dans une image Dock
 
 ## Organisation
 
-- `src/features/` : `home` (accueil), `auth` (connexion, compte), `wedding` (créer, rejoindre, inviter, compte à rebours), `board` (tableau, tickets), `categories` et `guests` (invités), avec leurs composants, hooks, schémas de formulaire et logique pure (`lib/`).
+- `src/features/` : `home` (accueil), `auth` (connexion, compte), `wedding` (créer, rejoindre, inviter, compte à rebours), `board` (tableau, tickets), `categories`, `guests` (invités) et `tables` (plan de table), avec leurs composants, hooks, schémas de formulaire et logique pure (`lib/`).
 - `src/lib/api/` : client typé et types générés. Les composants n'y accèdent que par les hooks des features (vérifié par ESLint).
 - `src/components/ui/` : fenêtre, menu, liste déroulante et notifications, habillés avec daisyUI. Pour le reste (boutons, champs), utiliser directement les classes daisyUI.
 - `src/app/globals.css` : thème et jetons de la direction artistique, expliqués dans [DECISIONS.md](DECISIONS.md).

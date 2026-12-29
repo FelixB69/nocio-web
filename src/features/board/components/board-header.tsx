@@ -26,7 +26,7 @@ export function BoardHeader({ disabled, onNewTicket, onManageCategories }: Board
           disabled={disabled}
         >
           <span>
-            Nouveau<span className="max-sm:sr-only md:max-lg:sr-only"> ticket</span>
+            Nouveau<span className="max-sm:sr-only"> ticket</span>
           </span>
         </button>
       </AppHeader>

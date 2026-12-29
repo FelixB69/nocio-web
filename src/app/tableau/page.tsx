@@ -11,7 +11,7 @@ export default function BoardPage() {
   const loading = (
     <>
       <BoardHeader disabled />
-      <main className="pt-5 max-md:pb-20">
+      <main className="pt-5 max-lg:pb-20">
         <BoardSkeleton />
       </main>
     </>

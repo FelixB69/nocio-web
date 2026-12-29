@@ -2,12 +2,13 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BoardIcon, GuestsIcon, HomeIcon } from './navigation-icons';
+import { BoardIcon, GuestsIcon, HomeIcon, TablesIcon } from './navigation-icons';
 
 const LINKS = [
   { href: '/', label: 'Accueil', Icon: HomeIcon },
   { href: '/tableau', label: 'Tableau', Icon: BoardIcon },
   { href: '/invites', label: 'Invités', Icon: GuestsIcon },
+  { href: '/tables', label: 'Tables', Icon: TablesIcon },
 ];
 
 export function Navigation() {
@@ -16,16 +17,16 @@ export function Navigation() {
   return (
     <nav
       aria-label="Navigation principale"
-      className="flex max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-30 max-md:border-t max-md:bg-base-100 max-md:px-3 max-md:py-2 md:gap-1"
+      className="flex max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-30 max-lg:border-t max-lg:bg-base-100 max-lg:px-3 max-lg:py-2 lg:gap-1"
     >
       {LINKS.map(({ href, label, Icon }) => (
         <Link
           key={href}
           href={href}
           aria-current={pathname === href ? 'page' : undefined}
-          className="flex min-h-13 flex-1 flex-col items-center justify-center gap-1 rounded-box text-xs font-[500] text-inactive transition-colors hover:text-primary aria-[current=page]:font-bold aria-[current=page]:text-primary md:min-h-12 md:rounded-full md:px-4 md:text-base md:aria-[current=page]:bg-neutral"
+          className="flex min-h-13 flex-1 flex-col items-center justify-center gap-1 rounded-box text-xs font-[500] text-inactive transition-colors hover:text-primary aria-[current=page]:font-bold aria-[current=page]:text-primary lg:min-h-12 lg:rounded-full lg:px-4 lg:text-base lg:aria-[current=page]:bg-neutral"
         >
-          <Icon className="size-6.5 md:hidden" />
+          <Icon className="size-6.5 lg:hidden" />
           {label}
         </Link>
       ))}

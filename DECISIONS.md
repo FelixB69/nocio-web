@@ -57,7 +57,7 @@ Choix faits quand le cahier des charges laissait la question ouverte.
 La référence est `design/DA.md`, dans le dossier parent des deux dépôts. Ses fichiers utiles au site sont copiés ici : logo dans `src/assets`, favicon et icônes dans `src/app` et `public/icons`.
 
 - **Noms des couleurs** : ceux de daisyUI. `primary` et `base-content` sont le vert bouteille, `accent` le lilas, `success` la pistache, `neutral` le fond neutre, `base-200` la nappe, `base-300` les filets, `secondary` le texte secondaire et `error` l'alerte.
-- **Coquelicot** : `couple`, pour les deux dragées des mariés dans le compte à rebours. Ailleurs, il n'est que dans le logo.
+- **Coquelicot** : `couple`, pour les deux dragées des mariés dans le compte à rebours et le plan de table. Ailleurs, il n'est que dans le logo.
 - **Texte sur lilas** : en vert bouteille. Le texte secondaire et l'alerte n'y atteignent pas 4,5:1.
 - **Tailles et graisses** : celles de la direction artistique seulement, les autres classes Tailwind n'existent pas. Les ombres non plus.
 - **Prénoms** : `font-names`, avec un interligne de 1,8.
@@ -88,7 +88,7 @@ Choix d'application, quand la direction artistique ne dit rien :
 ## Compte à rebours
 
 - **Sur l'accueil seulement**, sur un aplat lilas comme la maquette. Le tableau n'en a pas : le lilas y ferait concurrence à la colonne « En cours ».
-- **Dragées** : une par mois écoulé sur les douze derniers. Un mois entamé ne compte pas comme écoulé. À plus d'un an du mariage, elles sont toutes claires. Une dragée claire est en `free-seat`, la couleur « place libre sur lilas ».
+- **Dragées** : une par mois écoulé sur les douze derniers. Un mois entamé ne compte pas comme écoulé. À plus d'un an du mariage, elles sont toutes claires. Une dragée claire est en `free-on-accent`, la couleur « place libre sur lilas ».
 - **Calendrier dans la fenêtre plutôt que `<input type="date">`** : le sélecteur du navigateur ne s'habille pas. On choisit le mois puis le jour, car la date est souvent à plus d'un an. `react-day-picker` fournit la grille des jours, son clavier et ses libellés en français ; le reste est à nous.
 - **Jours passés** : ils ne sont pas sélectionnables.
 - **Jours comptés en jours de calendrier**, dans le fuseau de l'appareil. Le compte se met à jour quand on revient sur la page.
@@ -99,7 +99,7 @@ Choix d'application, quand la direction artistique ne dit rien :
 
 ## Navigation
 
-- **Une seule barre** : en bas de l'écran sur mobile, dans l'en-tête à partir de 768 px. Elle ne montre que les écrans qui existent.
+- **Une seule barre** : en bas de l'écran, puis dans l'en-tête à partir de 1024 px : avec quatre liens, l'en-tête d'une tablette n'a plus la place pour le bouton de l'écran. Elle ne montre que les écrans qui existent.
 - **Icône du tableau** : la direction artistique n'en a pas. Trois barres pleines et arrondies, pour les trois colonnes.
 - **Notifications** : elles s'affichent au-dessus de la barre du bas (`--toast-offset`).
 
@@ -113,6 +113,20 @@ Choix d'application, quand la direction artistique ne dit rien :
 - **Seule la réponse est optimiste**, avec le même principe de rejeu que le tableau. L'ajout et la modification attendent l'API et affichent l'erreur sur place, sans perdre la saisie.
 - **La modification n'envoie que les différences**, pour ne pas revenir sur ce que l'autre personne vient de changer.
 - **« Relancer les invités »** : absent, il demande des adresses email.
+
+## Tables
+
+- **Une fleur par table**, une dragée par place, le nom au centre. La table des mariés est la première, ses deux dragées coquelicot sont réservées au couple.
+- **Fleur plus ouverte que le symbole d'origine** pour les petites tables : `drawSymbol` accepte un rayon intérieur minimal, sinon le nom toucherait les dragées. Un nom long s'écrit plus petit, sur plusieurs lignes.
+- **On place à une table, pas sur une chaise** : les dragées sont rangées par réponse, elles ne désignent personne.
+- **Panneau de la table choisie** : collé en bas de l'écran, à droite à partir de 1024 px. La première table est choisie à l'ouverture.
+- **Placer par groupe** : une case pour le groupe entier, une par personne. Le bouton reste inactif s'il manque des places, et la fenêtre dit combien. L'API refuse aussi, au cas où l'autre personne place quelqu'un au même moment.
+- **« Sans réponse » dans le plan** : on place aussi les invités qui n'ont pas répondu. Leur dragée est violette (`pending-seat`), celle des personnes qui viennent est vert bouteille. C'est le lilas foncé de la palette et non celui du statut « À relancer », qui se voit mal sur la pistache. Une légende et le panneau donnent le sens des couleurs. Ceux qui ne viennent pas ne sont pas proposés.
+- **Un invité assis qui ne vient plus** perd sa place, l'API s'en charge avec la réponse. Un toast « Place libérée » dit quelle table il quitte : l'écran Invités charge donc aussi les tables.
+- **Prénoms des mariés** : ceux des comptes liés au mariage s'il y en a exactement deux, sinon « Les mariés ».
+- **Rien n'est optimiste, sauf la suppression d'une table**, qui s'annule pendant 5 s. Ses invités redeviennent « à placer ».
+- **La modification n'envoie que les différences**, comme pour les invités.
+- **Table des mariés supprimée puis recréée** : la suppression en attente part tout de suite, sinon l'API refuserait la deuxième.
 
 ## Déploiement
 

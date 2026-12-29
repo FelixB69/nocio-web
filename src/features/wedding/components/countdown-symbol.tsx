@@ -26,7 +26,11 @@ export function CountdownSymbol({ months, children }: CountdownSymbolProps) {
             key={seat}
             d={seat}
             className={
-              index >= (months ?? 0) ? 'fill-free-seat' : index < 2 ? 'fill-couple' : 'fill-primary'
+              index >= (months ?? 0)
+                ? 'fill-free-on-accent'
+                : index < 2
+                  ? 'fill-couple'
+                  : 'fill-primary'
             }
           />
         ))}

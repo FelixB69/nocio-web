@@ -27,6 +27,17 @@ const MESSAGES: Partial<Record<string, string>> = {
   'GUEST.NOT_FOUND': "Cette personne n'est plus dans ce groupe.",
   'GUEST.NAME_REQUIRED': 'Donnez un nom à cette personne.',
   'GUEST.NAME_TOO_LONG': 'Ce nom est trop long. Raccourcissez-le, puis réessayez.',
+
+  'TABLE.NOT_FOUND': "Cette table n'existe plus.",
+  'TABLE.NAME_REQUIRED': 'Donnez un nom à la table.',
+  'TABLE.NAME_TOO_LONG': 'Ce nom est trop long. Raccourcissez-le, puis réessayez.',
+  'TABLE.INVALID_SEAT_COUNT': 'Une table a de 2 à 20 places.',
+  'TABLE.NOT_ENOUGH_SEATS':
+    "Il n'y a pas assez de places à cette table. Ajoutez des places ou retirez quelqu'un.",
+  'TABLE.COUPLE_TABLE_ALREADY_EXISTS': 'Vous êtes déjà à une autre table.',
+  'TABLE.GUEST_DECLINED': 'Une de ces personnes ne vient pas. Choisissez-en une autre.',
+  'TABLE.GUEST_NOT_FOUND': "Une de ces personnes n'est plus sur la liste.",
+
   'WEDDING.NOT_FOUND': "Vous n'avez pas encore de mariage.",
   'WEDDING.INVITATION_NOT_FOUND': 'Ce code ne correspond à aucun mariage. Vérifiez-le.',
   'WEDDING.ALREADY_JOINED': 'Vous avez déjà un mariage.',

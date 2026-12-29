@@ -16,7 +16,7 @@ export function DropdownMenu({ trigger, children }: DropdownMenuProps) {
       <DropdownMenuPrimitive.Trigger asChild>{trigger}</DropdownMenuPrimitive.Trigger>
       <DropdownMenuPrimitive.Portal>
         <DropdownMenuPrimitive.Content asChild align="end" sideOffset={4}>
-          <ul className="menu z-50 min-w-48 rounded-box border border-primary bg-base-100 p-1 text-base outline-none">
+          <ul className="menu z-50 max-h-(--radix-dropdown-menu-content-available-height) min-w-48 flex-nowrap overflow-y-auto rounded-box border border-primary bg-base-100 p-1 text-base outline-none">
             {children}
           </ul>
         </DropdownMenuPrimitive.Content>

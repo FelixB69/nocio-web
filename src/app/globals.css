@@ -66,7 +66,9 @@
 
   --color-couple: #f0442e;
   --color-inactive: #56705f;
-  --color-free-seat: #ac93dc;
+  --color-free-on-accent: #ac93dc;
+  --color-free-on-success: #a5c07c;
+  --color-pending-seat: #ac93dc;
 
   --shadow-*: initial;
   --radius-panel: 1.75rem;
@@ -90,9 +92,11 @@
 
 @layer base {
   :root {
+    --navigation-height: 4.3125rem;
     --toast-offset: 5.75rem;
 
-    @media (width >= 48rem) {
+    @media (width >= 64rem) {
+      --navigation-height: 0px;
       --toast-offset: 1.5rem;
     }
   }

@@ -25,7 +25,7 @@ export function GuestsLayout({ title = 'Invités', onAdd, children }: GuestsLayo
           </span>
         </button>
       </AppHeader>
-      <main className="mx-auto flex w-full max-w-3xl flex-col gap-5 px-6 pt-8 pb-8 max-md:pb-28">
+      <main className="mx-auto flex w-full max-w-3xl flex-col gap-5 px-6 pt-8 pb-8 max-lg:pb-28">
         <h1 id={GUESTS_HEADING_ID} tabIndex={-1} className="text-4xl font-bold outline-none">
           {title}
         </h1>

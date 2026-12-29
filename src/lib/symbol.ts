@@ -5,10 +5,13 @@ const BULGE = 0.62;
 
 const round = (value: number) => Number(value.toFixed(2));
 
-export function drawSymbol(count: number): { viewBox: string; seats: string[] } {
+export function drawSymbol(
+  count: number,
+  minInnerRadius = 0,
+): { viewBox: string; seats: string[] } {
   const middle = (2 * HALF_WIDTH) / 0.88 / (2 * Math.sin(Math.PI / count));
-  const start = middle - BULGE * LENGTH;
-  const radius = round(middle + (1 - BULGE) * LENGTH);
+  const start = Math.max(middle - BULGE * LENGTH, minInnerRadius);
+  const radius = round(start + LENGTH);
 
   const seats = Array.from({ length: count }, (_, index) => {
     const angle = (((360 * index) / count - 180 / count) * Math.PI) / 180;
@@ -16,6 +19,8 @@ export function drawSymbol(count: number): { viewBox: string; seats: string[] } 
   });
   return { viewBox: `${-radius} ${-radius} ${round(2 * radius)} ${round(2 * radius)}`, seats };
 }
+
+export const SINGLE_SEAT = { viewBox: '-18 -18 36 36', path: drawSeat(0, LENGTH / 2, 0) };
 
 function drawSeat(cx: number, cy: number, angle: number): string {
   const w = HALF_WIDTH;
