@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { UNKNOWN_ERROR } from '@/lib/api/unwrap';
 import { unwrapAuth } from '../auth-errors';
 
 describe('unwrapAuth', () => {
@@ -25,7 +26,7 @@ describe('unwrapAuth', () => {
 
     const result = unwrapAuth(Promise.resolve({ error }));
 
-    await expect(result).rejects.toMatchObject({ message: 'Une erreur est survenue.' });
+    await expect(result).rejects.toMatchObject({ message: UNKNOWN_ERROR });
   });
 
   it('should say that the server is unreachable, given a network failure', async () => {

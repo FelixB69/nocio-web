@@ -28,15 +28,13 @@ export function Dialog({
   return (
     <DialogPrimitive.Root open={open} modal={modal} onOpenChange={(next) => !next && onClose()}>
       <DialogPrimitive.Portal>
-        <div className="modal-open modal modal-bottom duration-150 sm:modal-middle">
+        <div className="modal-open modal modal-bottom bg-black/40 duration-150 sm:modal-middle">
           <DialogPrimitive.Content
-            className="relative modal-box flex max-h-[calc(100dvh-2rem)] flex-col gap-5 shadow-lg outline-none"
+            className="relative modal-box flex max-h-[calc(100dvh-2rem)] flex-col gap-6 rounded-t-panel shadow-none outline-none sm:rounded-panel sm:p-8"
             {...contentProps}
           >
-            <header className="flex flex-col gap-1">
-              <DialogPrimitive.Title className="text-base font-semibold">
-                {title}
-              </DialogPrimitive.Title>
+            <header className="flex flex-col gap-2 pr-10">
+              <DialogPrimitive.Title className="text-2xl font-bold">{title}</DialogPrimitive.Title>
               <DialogPrimitive.Description className="text-sm text-secondary">
                 {description}
               </DialogPrimitive.Description>
@@ -53,9 +51,9 @@ export function DialogCloseButton() {
   return (
     <DialogPrimitive.Close
       aria-label="Fermer"
-      className="btn absolute top-4 right-4 btn-square btn-ghost btn-sm"
+      className="btn absolute top-4 right-4 btn-square btn-ghost sm:top-6 sm:right-6"
     >
-      <X className="size-4" aria-hidden />
+      <X className="size-5" aria-hidden />
     </DialogPrimitive.Close>
   );
 }

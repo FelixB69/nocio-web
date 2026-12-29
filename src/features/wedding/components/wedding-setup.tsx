@@ -28,7 +28,7 @@ export function WeddingSetup({ name }: { readonly name: string }) {
     });
 
   return (
-    <CenteredPage title={`Bienvenue, ${name}`}>
+    <CenteredPage title="Bienvenue" firstName={name}>
       <section className="flex flex-col gap-4">
         <p className="text-secondary">
           Créez votre mariage, puis invitez l&apos;autre personne depuis le menu de votre compte.
@@ -56,14 +56,14 @@ export function WeddingSetup({ name }: { readonly name: string }) {
             {...register('invitationCode', { onChange: () => join.reset() })}
           />
         </FormField>
-        <button type="submit" className="btn btn-soft" disabled={busy}>
+        <button type="submit" className="btn btn-neutral" disabled={busy}>
           Rejoindre le mariage
         </button>
       </form>
 
       <button
         type="button"
-        className="btn -ml-4 self-start btn-ghost"
+        className="btn -ml-5.5 self-start btn-ghost"
         onClick={signOut}
         disabled={busy}
       >

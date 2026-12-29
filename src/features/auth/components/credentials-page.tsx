@@ -104,7 +104,7 @@ export function CredentialsPage({ mode }: { readonly mode: AuthMode }) {
           />
         </FormField>
         {errors.root && (
-          <p role="alert" className="text-sm text-error">
+          <p role="alert" className="text-error">
             {errors.root.message}
           </p>
         )}

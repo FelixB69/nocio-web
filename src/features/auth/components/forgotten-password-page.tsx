@@ -25,7 +25,7 @@ export function ForgottenPasswordPage() {
     <CenteredPage title="Mot de passe oublié">
       {request.isSuccess ? (
         <div role="status" className="flex flex-col gap-4">
-          <p>
+          <p className="rounded-box bg-success px-4 py-3">
             Si un compte existe pour{' '}
             <span className="font-semibold wrap-break-word">{request.variables}</span>, un email
             vient de lui être envoyé. Ouvrez-le, puis suivez le lien.

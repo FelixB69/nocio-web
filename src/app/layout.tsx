@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { Gabarito, Playwrite_FR_Moderne } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { Providers } from './providers';
 import './globals.css';
 
-const inter = Inter({ variable: '--font-inter', subsets: ['latin'] });
+const gabarito = Gabarito({ variable: '--font-gabarito', subsets: ['latin'] });
+const playwrite = Playwrite_FR_Moderne({ variable: '--font-playwrite' });
 
 export const metadata: Metadata = {
   title: 'Nocio',
@@ -15,7 +16,7 @@ export const viewport: Viewport = { themeColor: '#ffffff', colorScheme: 'light' 
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" className={`${inter.variable} antialiased`}>
+    <html lang="fr" className={`${gabarito.variable} ${playwrite.variable} antialiased`}>
       <body suppressHydrationWarning>
         <Providers>{children}</Providers>
       </body>

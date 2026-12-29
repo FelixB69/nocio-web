@@ -63,12 +63,12 @@ function CategoryManagerContent({
   return (
     <>
       {categories.length === 0 && editing !== NEW && (
-        <p className="text-sm text-secondary">
+        <p className="text-secondary">
           Aucune catégorie. Ajoutez-en pour regrouper vos tickets : lieu, traiteur, invités…
         </p>
       )}
 
-      <ul className="flex flex-col text-sm empty:hidden">
+      <ul className="flex flex-col empty:hidden">
         {categories.map((category) => {
           if (editing === category.id) {
             return (
@@ -90,14 +90,14 @@ function CategoryManagerContent({
             <li key={category.id} className="flex items-center gap-3 border-b py-2 last:border-b-0">
               <CategoryDot category={category} />
               <span className="min-w-0 flex-1 wrap-anywhere">{category.name}</span>
-              <span className="text-secondary tabular-nums">
+              <span className="text-sm text-secondary tabular-nums">
                 {ticketCount} {ticketCount > 1 ? 'tickets' : 'ticket'}
               </span>
               <span className="flex gap-1">
                 <button
                   id={editButtonId(category.id)}
                   type="button"
-                  className="btn btn-square btn-ghost btn-sm pointer-coarse:size-10"
+                  className="btn btn-square btn-ghost btn-sm pointer-coarse:size-12"
                   aria-label={`Modifier « ${category.name} »`}
                   onClick={() => setEditing(category.id)}
                 >
@@ -105,7 +105,7 @@ function CategoryManagerContent({
                 </button>
                 <button
                   type="button"
-                  className="btn btn-square btn-ghost btn-error btn-sm pointer-coarse:size-10"
+                  className="btn btn-square btn-ghost btn-error btn-sm pointer-coarse:size-12"
                   aria-label={`Supprimer « ${category.name} »`}
                   onClick={() => {
                     actions.remove(category, ticketCount);
@@ -133,7 +133,7 @@ function CategoryManagerContent({
         <button
           ref={addButtonRef}
           type="button"
-          className="btn self-start btn-soft"
+          className="btn self-start btn-neutral"
           onClick={() => setEditing(NEW)}
         >
           Ajouter une catégorie

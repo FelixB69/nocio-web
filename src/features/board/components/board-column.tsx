@@ -5,7 +5,7 @@ import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import type { ReactNode } from 'react';
 import type { Ticket, TicketStatus } from '@/lib/api/types';
 import { cn } from '@/lib/utils';
-import { COLUMN_LABELS, columnHeadingId } from '../lib/columns';
+import { COLUMN_DROP_TARGETS, COLUMN_LABELS, COLUMN_TILES, columnHeadingId } from '../lib/columns';
 import type { DropData } from '../lib/drag-and-drop';
 import { TicketCard } from './ticket-card';
 
@@ -42,17 +42,23 @@ export function BoardColumn({
       aria-labelledby={columnHeadingId(status)}
       className={cn(
         'flex w-[85vw] max-w-sm shrink-0 snap-center flex-col gap-3 rounded-box p-2 transition-colors lg:w-auto lg:max-w-none',
-        highlighted && 'bg-primary/10',
+        highlighted && COLUMN_DROP_TARGETS[status],
       )}
     >
       <h2
         id={columnHeadingId(status)}
         tabIndex={-1}
-        className="flex items-baseline gap-2 font-semibold outline-none"
+        className={cn(
+          'flex flex-col-reverse gap-1 rounded-box px-4 pt-3.5 pb-3 outline-none',
+          COLUMN_TILES[status],
+        )}
       >
-        {COLUMN_LABELS[status]}
-        <span className="text-sm font-normal text-secondary tabular-nums">
-          {tickets.length === total ? total : `${tickets.length} sur ${total}`}
+        <span className="font-semibold">{COLUMN_LABELS[status]}</span>
+        <span className="text-4xl font-bold tabular-nums">
+          {tickets.length}
+          {tickets.length !== total && (
+            <span className="text-base font-normal tracking-normal"> sur {total}</span>
+          )}
           <span className="sr-only">{total > 1 ? ' tickets' : ' ticket'}</span>
         </span>
       </h2>
@@ -64,7 +70,7 @@ export function BoardColumn({
         disabled={!draggable}
       >
         {tickets.length > 0 ? (
-          <ul className="flex flex-col gap-2">
+          <ul className="flex flex-col rounded-box bg-base-100">
             {tickets.map((ticket) => (
               <TicketCard
                 key={ticket.id}
@@ -76,7 +82,7 @@ export function BoardColumn({
             ))}
           </ul>
         ) : (
-          <div className="text-sm text-secondary">{emptyState}</div>
+          <div className="px-4 pt-2 text-secondary">{emptyState}</div>
         )}
       </SortableContext>
     </section>

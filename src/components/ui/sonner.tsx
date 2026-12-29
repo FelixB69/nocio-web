@@ -11,16 +11,18 @@ export function Toaster() {
       // The styles of Sonner come outside of any layer: only "!" overrides them.
       className="font-sans!"
       icons={{
-        success: <CircleCheck className="size-5 text-success-strong" aria-hidden />,
-        error: <CircleAlert className="size-5 text-error" aria-hidden />,
+        success: <CircleCheck className="size-5 text-success" aria-hidden />,
+        error: <CircleAlert className="size-5" aria-hidden />,
       }}
       toastOptions={{
         unstyled: true,
         classNames: {
-          toast: 'alert w-full border-base-300 bg-base-100 shadow-sm focus-visible:outline-2!',
+          toast:
+            'alert w-full border-transparent bg-primary text-sm text-primary-content focus-visible:outline-2!',
+          error: 'bg-error!',
           title: 'font-semibold',
-          description: 'text-secondary',
-          actionButton: 'btn btn-ghost btn-primary btn-sm text-sm',
+          actionButton:
+            'btn border-transparent bg-base-100 text-primary btn-sm pointer-coarse:h-12',
         },
       }}
     />

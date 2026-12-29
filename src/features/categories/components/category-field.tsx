@@ -50,7 +50,7 @@ export function CategoryField({ id, value, onChange }: CategoryFieldProps) {
             ))}
           </Select>
           {!creating && (
-            <button type="button" className="btn btn-soft" onClick={() => setCreating(true)}>
+            <button type="button" className="btn btn-neutral" onClick={() => setCreating(true)}>
               Nouvelle catégorie
             </button>
           )}

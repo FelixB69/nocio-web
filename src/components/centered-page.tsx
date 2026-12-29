@@ -1,17 +1,25 @@
 import type { ReactNode } from 'react';
-import { Wordmark } from './wordmark';
+import { Logo } from './logo';
 
 interface CenteredPageProps {
   readonly title: string;
+  readonly firstName?: string;
   readonly children: ReactNode;
 }
 
-export function CenteredPage({ title, children }: CenteredPageProps) {
+export function CenteredPage({ title, firstName, children }: CenteredPageProps) {
   return (
-    <main className="mx-auto flex max-w-sm flex-col gap-8 px-4 py-16 sm:py-24">
-      <Wordmark />
-      <h1 className="text-xl font-semibold">{title}</h1>
-      {children}
-    </main>
+    <div className="flex min-h-dvh flex-col bg-accent sm:items-center sm:justify-center sm:px-6 sm:py-12">
+      <header className="flex flex-col items-center gap-4 px-6 pt-14 pb-10 text-center sm:pt-0">
+        <Logo className="w-44" />
+        {firstName && (
+          <p className="max-w-sm font-names text-2xl leading-[1.8] wrap-anywhere">{firstName}</p>
+        )}
+      </header>
+      <main className="flex w-full flex-1 flex-col gap-6 rounded-t-panel bg-base-100 px-6 py-8 sm:max-w-md sm:flex-none sm:rounded-panel sm:p-10">
+        <h1 className="text-4xl font-bold text-balance">{title}</h1>
+        {children}
+      </main>
+    </div>
   );
 }

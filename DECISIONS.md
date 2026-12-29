@@ -42,23 +42,27 @@ Choix faits quand le cahier des charges laissait la question ouverte.
 - **Email déjà utilisé** : le formulaire d'inscription ne le dit pas, l'API non plus. Le propriétaire de l'adresse est prévenu par email.
 - **Erreurs de Better Auth** : elles sont en anglais, `auth-errors.ts` les traduit à partir du code.
 
-## Charte graphique
+## Direction artistique
 
-Minimalisme : chaque élément justifie sa présence, la hiérarchie vient de la typographie et de l'espacement.
+La référence est `design/DA.md`, dans le dossier parent des deux dépôts. Ses fichiers utiles au site sont copiés ici : logo dans `src/assets`, favicon et icônes dans `src/app` et `public/icons`.
 
-- **Couleurs** : `primary` #325379 (boutons primaires, liens, état actif), `accent` #DD5471 (rare : attirer l'attention), `success` #62D3A4 (confirmations), neutres slate. Fonds clairs à 10 % (`bg-primary/10`).
-- **Texte rose ou vert** : `accent-strong` et `success-strong` seulement, les teintes d'origine n'atteignent pas 4,5:1 sur blanc. `error` vaut `accent-strong` et sert aux actions destructrices.
-- **Typographie** : Inter, quatre tailles (12, 14, 16, 20 px), deux graisses (400, 600). Les autres classes Tailwind de taille et de graisse n'existent pas.
-- **Formes** : rayon de 10 px, bordures de 1 px. Ombre légère pour les éléments flottants seulement.
-- **Mouvement** : 150 à 200 ms, ease-out, désactivé par `prefers-reduced-motion`.
-- **À éviter** : dégradés, illustrations, icônes décoratives, cartes dans des cartes, plus d'un bouton primaire par écran.
+- **Noms des couleurs** : ceux de daisyUI. `primary` et `base-content` sont le vert bouteille, `accent` le lilas, `success` la pistache, `neutral` le fond neutre, `base-200` la nappe, `base-300` les filets, `secondary` le texte secondaire et `error` l'alerte.
+- **Coquelicot** : présent seulement dans le logo, aucun écran ne montre encore les mariés.
+- **Texte sur lilas** : en vert bouteille. Le texte secondaire et l'alerte n'y atteignent pas 4,5:1.
+- **Tailles et graisses** : celles de la direction artistique seulement, les autres classes Tailwind n'existent pas. Les ombres non plus.
+- **Prénoms** : `font-names`, avec un interligne de 1,8.
 
-Choix d'application :
+Choix d'application, quand la direction artistique ne dit rien :
 
-- **daisyUI et Radix** : daisyUI n'est que du CSS. Radix, sans style, garde la gestion du focus et du clavier pour la fenêtre, le menu et la liste déroulante.
-- **Bordure des champs** : plus foncée que #E2E8F0, WCAG AA demande 3:1 pour le contour d'un champ.
-- **Couleurs des catégories** : ce sont des données choisies par l'utilisateur, hors charte. Une pastille suffit, sans fond coloré.
+- **Tableau** : en tête de colonne, la tuile de chiffre de la maquette Invités, grise, lilas ou pistache. Les tickets sont des lignes séparées par un filet, sur un panneau blanc.
+- **Champs** : rayon de 18 px, comme les tuiles. Contour `#56705F`, WCAG AA demande 3:1.
+- **Menus et ticket déplacé** : contour vert bouteille, puisqu'il n'y a pas d'ombre pour les détacher.
+- **Notifications** : aplat vert bouteille, ou rouge d'alerte pour un échec.
+- **Zones tactiles** : 48 px au doigt. À la souris, les filtres et les petites icônes sont plus compacts.
+- **Couleurs des catégories** : ce sont des données choisies par l'utilisateur, hors direction artistique. Une pastille suffit, sans fond coloré.
 - **Poignée et menu d'un ticket** : visibles au survol ou au focus. Au doigt, le menu reste visible et la poignée, inutile, est masquée.
+- **daisyUI et Radix** : daisyUI n'est que du CSS. Radix, sans style, garde la gestion du focus et du clavier pour la fenêtre, le menu et la liste déroulante.
+- **Mouvement** : 150 à 200 ms, désactivé par `prefers-reduced-motion`.
 
 ## Déploiement
 

@@ -6,7 +6,7 @@ import { useId } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { fieldControlProps, FormField } from '@/components/form-field';
 import type { Category, CategoryColor } from '@/lib/api/types';
-import { ApiError } from '@/lib/api/unwrap';
+import { ApiError, UNKNOWN_ERROR } from '@/lib/api/unwrap';
 import { cn } from '@/lib/utils';
 import { firstUnusedColor } from '../lib/categories';
 import { CATEGORY_COLORS } from '../lib/category-colors';
@@ -43,7 +43,7 @@ export function CategoryForm({ categories, category, onSubmit, onCancel }: Categ
     try {
       await onSubmit(values);
     } catch (cause) {
-      const message = cause instanceof ApiError ? cause.message : 'Une erreur est survenue.';
+      const message = cause instanceof ApiError ? cause.message : UNKNOWN_ERROR;
       setError('name', { message }, { shouldFocus: true });
     }
   });
@@ -57,7 +57,7 @@ export function CategoryForm({ categories, category, onSubmit, onCancel }: Categ
       data-category-form
       noValidate
       aria-label={category ? `Modifier « ${category.name} »` : 'Nouvelle catégorie'}
-      className="flex flex-col gap-4 rounded-box bg-base-200 p-4"
+      className="flex flex-col gap-4 rounded-box bg-neutral p-4"
     >
       <FormField id={`${id}-name`} label="Nom de la catégorie" error={error}>
         <input
@@ -77,13 +77,17 @@ export function CategoryForm({ categories, category, onSubmit, onCancel }: Categ
             ({CATEGORY_COLORS[selected].label.toLowerCase()})
           </span>
         </legend>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 pointer-coarse:-mx-2 pointer-coarse:gap-0">
           {(Object.keys(CATEGORY_COLORS) as CategoryColor[]).map((color) => (
-            <label key={color} title={CATEGORY_COLORS[color].label} className="cursor-pointer">
+            <label
+              key={color}
+              title={CATEGORY_COLORS[color].label}
+              className="flex cursor-pointer items-center justify-center pointer-coarse:size-12"
+            >
               <input type="radio" value={color} className="peer sr-only" {...register('color')} />
               <span
                 className={cn(
-                  'flex size-7 items-center justify-center rounded-full outline-offset-2 outline-primary peer-focus-visible:outline-2',
+                  'flex size-8 items-center justify-center rounded-full outline-offset-2 outline-primary peer-focus-visible:outline-2',
                   CATEGORY_COLORS[color].swatch,
                 )}
               >
@@ -99,7 +103,11 @@ export function CategoryForm({ categories, category, onSubmit, onCancel }: Categ
         <button type="button" className="btn btn-ghost" onClick={onCancel}>
           Annuler
         </button>
-        <button type="submit" className="btn btn-soft" disabled={formState.isSubmitting}>
+        <button
+          type="submit"
+          className="btn border-transparent bg-base-100"
+          disabled={formState.isSubmitting}
+        >
           {category ? 'Enregistrer' : 'Ajouter la catégorie'}
         </button>
       </div>

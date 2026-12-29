@@ -8,7 +8,7 @@ import { DropdownMenu, DropdownMenuItem } from '@/components/ui/dropdown-menu';
 import { CategoryLabel } from '@/features/categories/components/category-label';
 import type { Ticket } from '@/lib/api/types';
 import { cn } from '@/lib/utils';
-import { ticketButtonId } from '../lib/columns';
+import { COLUMN_TICKET_HOVERS, ticketButtonId } from '../lib/columns';
 import type { DropData } from '../lib/drag-and-drop';
 import { isTemporary } from '../lib/pending-operations';
 
@@ -43,7 +43,7 @@ export function TicketCard({ ticket, draggable, onEdit, onDelete }: TicketCardPr
       ref={setNodeRef}
       style={{ transform: CSS.Translate.toString(transform), transition }}
       className={cn(
-        'touch-manipulation select-none [-webkit-touch-callout:none]',
+        'touch-manipulation border-b select-none [-webkit-touch-callout:none] last:border-b-0',
         draggable && !saving && 'cursor-grab',
         isDragging && 'opacity-40',
       )}
@@ -52,13 +52,14 @@ export function TicketCard({ ticket, draggable, onEdit, onDelete }: TicketCardPr
       <TicketCardLayout
         ticket={ticket}
         saving={saving}
+        className={COLUMN_TICKET_HOVERS[ticket.status]}
         title={
           <button
             id={ticketButtonId(ticket.id)}
             type="button"
             disabled={saving}
             onClick={() => onEdit(ticket)}
-            className="cursor-[inherit] text-left outline-none select-none after:absolute after:inset-0 after:rounded-box after:outline-offset-2 after:outline-primary focus-visible:after:outline-2 enabled:cursor-pointer"
+            className="cursor-[inherit] text-left outline-none select-none after:absolute after:inset-0 after:rounded-box after:-outline-offset-2 after:outline-primary focus-visible:after:outline-2 enabled:cursor-pointer"
           >
             {ticket.title}
           </button>
@@ -84,7 +85,7 @@ export function TicketCard({ ticket, draggable, onEdit, onDelete }: TicketCardPr
                 type="button"
                 disabled={saving}
                 aria-label={`Actions pour « ${ticket.title} »`}
-                className={cn(CONTROL_CLASS, '-mr-1 pointer-coarse:-my-2.5 pointer-coarse:size-10')}
+                className={cn(CONTROL_CLASS, '-mr-1 pointer-coarse:-my-3.5 pointer-coarse:size-12')}
               >
                 <EllipsisVertical className="size-4" aria-hidden />
               </button>
@@ -105,7 +106,7 @@ export function TicketCardOverlay({ ticket }: { ticket: Ticket }) {
   return (
     <TicketCardLayout
       ticket={ticket}
-      className="cursor-grabbing border-primary shadow-md hover:border-primary"
+      className="cursor-grabbing border border-primary bg-base-100"
       title={ticket.title}
     />
   );
@@ -132,13 +133,13 @@ function TicketCardLayout({
     <article
       aria-busy={saving}
       className={cn(
-        'group relative flex items-start gap-1 rounded-box border bg-base-100 p-4 transition-colors hover:border-secondary',
-        saving && 'border-dashed',
+        'group relative flex items-start gap-1 rounded-box py-4 pr-2 pl-4 transition-colors',
+        saving && 'opacity-60',
         className,
       )}
     >
-      <div className="flex min-w-0 flex-1 flex-col items-start gap-2">
-        <h3 className="text-sm font-semibold wrap-anywhere">{title}</h3>
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
+        <h3 className="font-semibold wrap-anywhere">{title}</h3>
         {ticket.description && (
           <p className="line-clamp-2 text-sm wrap-anywhere text-secondary">{ticket.description}</p>
         )}

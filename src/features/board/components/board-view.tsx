@@ -40,7 +40,9 @@ export function BoardView() {
     return (
       <>
         <BoardHeader disabled />
-        <main>{isError && !board ? <BoardError {...retry} /> : <BoardSkeleton />}</main>
+        <main className="pt-5">
+          {isError && !board ? <BoardError {...retry} /> : <BoardSkeleton />}
+        </main>
       </>
     );
   }
@@ -61,10 +63,10 @@ export function BoardView() {
   return (
     <>
       <BoardHeader onNewTicket={openNew} onManageCategories={() => setManaging(true)} />
-      <main className="flex flex-col gap-4">
+      <main className="flex flex-col gap-4 pt-5">
         {isError && <StaleBoardNotice {...retry} />}
         <CategoryFilter categories={categories ?? []} active={filter} onChange={setFilterId} />
-        <p role="status" className="px-4 text-sm text-secondary empty:hidden sm:px-6">
+        <p role="status" className="px-6 text-sm text-secondary empty:hidden">
           {filter && 'Pour déplacer des tickets, affichez toutes les catégories.'}
         </p>
 
@@ -83,7 +85,7 @@ export function BoardView() {
                   TODO: (
                     <div className="flex flex-col items-start gap-3">
                       <p>Rien à faire pour l&apos;instant. Par quoi voulez-vous commencer ?</p>
-                      <button type="button" className="btn btn-soft" onClick={openNew}>
+                      <button type="button" className="btn btn-neutral" onClick={openNew}>
                         Créer un ticket
                       </button>
                     </div>

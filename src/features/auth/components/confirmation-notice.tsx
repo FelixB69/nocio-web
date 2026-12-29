@@ -10,7 +10,7 @@ export function ConfirmationNotice() {
   return (
     <p
       role={confirmation.failed ? 'alert' : 'status'}
-      className={`text-sm ${confirmation.failed ? 'text-error' : 'text-success-strong'}`}
+      className={confirmation.failed ? 'text-error' : 'rounded-box bg-success px-4 py-3'}
     >
       {confirmation.message}
     </p>

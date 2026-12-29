@@ -8,7 +8,7 @@ export default function HomePage() {
   const loading = (
     <>
       <BoardHeader disabled />
-      <main>
+      <main className="pt-5">
         <BoardSkeleton />
       </main>
     </>

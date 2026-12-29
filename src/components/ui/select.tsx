@@ -22,10 +22,10 @@ export function Select({ ref, id, value, onValueChange, children }: SelectProps)
         <SelectPrimitive.Content
           position="popper"
           sideOffset={4}
-          className="z-1000 max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width) overflow-hidden rounded-box border bg-base-100 shadow-sm"
+          className="z-1000 max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width) overflow-hidden rounded-box border border-primary bg-base-100"
         >
           <SelectPrimitive.Viewport asChild>
-            <ul className="menu w-full flex-nowrap p-1">{children}</ul>
+            <ul className="menu w-full flex-nowrap p-1 text-base">{children}</ul>
           </SelectPrimitive.Viewport>
         </SelectPrimitive.Content>
       </SelectPrimitive.Portal>
@@ -37,7 +37,7 @@ export function SelectItem({ children, ...props }: ComponentProps<typeof SelectP
   return (
     <li role="none">
       <SelectPrimitive.Item
-        className="outline-none data-highlighted:bg-base-content/10 data-[state=checked]:font-semibold data-[state=checked]:text-primary"
+        className="min-h-10 content-center outline-none data-highlighted:bg-base-content/10 data-[state=checked]:font-semibold pointer-coarse:min-h-12"
         {...props}
       >
         <SelectPrimitive.ItemText asChild>

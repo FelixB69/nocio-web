@@ -9,31 +9,32 @@
   name: 'nocio';
   default: true;
   color-scheme: light;
+  --root-bg: var(--color-base-200);
   --color-base-100: #ffffff;
-  --color-base-200: #f8fafc;
-  --color-base-300: #e2e8f0;
-  --color-base-content: #0f172a;
-  --color-primary: #325379;
+  --color-base-200: #f6f8f3;
+  --color-base-300: #dde4da;
+  --color-base-content: #17402f;
+  --color-primary: #17402f;
   --color-primary-content: #ffffff;
-  --color-secondary: #64748b;
+  --color-secondary: #46604f;
   --color-secondary-content: #ffffff;
-  --color-accent: #dd5471;
-  --color-accent-content: #0f172a;
-  --color-success: #62d3a4;
-  --color-success-content: #0f172a;
-  --color-neutral: #0f172a;
-  --color-neutral-content: #ffffff;
-  --color-info: var(--color-primary);
-  --color-info-content: var(--color-primary-content);
+  --color-accent: #cdbbf0;
+  --color-accent-content: #17402f;
+  --color-neutral: #e3e8e0;
+  --color-neutral-content: #17402f;
+  --color-success: #d3e4ae;
+  --color-success-content: #17402f;
+  --color-info: var(--color-accent);
+  --color-info-content: var(--color-accent-content);
   --color-warning: var(--color-accent);
   --color-warning-content: var(--color-accent-content);
-  --color-error: var(--color-accent-strong);
+  --color-error: #b32815;
   --color-error-content: #ffffff;
-  --radius-selector: 0.625rem;
-  --radius-field: 0.625rem;
-  --radius-box: 0.625rem;
+  --radius-selector: 1.125rem;
+  --radius-field: 1.125rem;
+  --radius-box: 1.125rem;
   --size-selector: 0.25rem;
-  --size-field: 0.25rem;
+  --size-field: 0.3rem;
   --border: 1px;
   --depth: 0;
   --noise: 0;
@@ -41,30 +42,35 @@
 
 @theme {
   --text-*: initial;
-  --text-xs: 0.75rem;
-  --text-xs--line-height: 1rem;
-  --text-sm: 0.875rem;
-  --text-sm--line-height: 1.25rem;
-  --text-base: 1rem;
-  --text-base--line-height: 1.5rem;
-  --text-xl: 1.25rem;
-  --text-xl--line-height: 1.75rem;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.2;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.3;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.3;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.2;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.2;
+  --text-4xl: 2.125rem;
+  --text-4xl--line-height: 1.1;
+  --text-4xl--letter-spacing: -0.02em;
 
   --font-weight-*: initial;
   --font-weight-normal: 400;
   --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --shadow-*: initial;
+  --radius-panel: 1.75rem;
 
   --default-transition-duration: 150ms;
   --default-transition-timing-function: var(--ease-out);
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-}
-
-@theme static {
-  --color-accent-strong: #b73052;
-  --color-success-strong: #027c57;
+  --font-sans: var(--font-gabarito), 'Trebuchet MS', sans-serif;
+  --font-names: var(--font-playwrite), 'Segoe Script', cursive;
 }
 
 @layer base {
@@ -72,6 +78,11 @@
   ::before,
   ::after {
     border-color: var(--color-base-300);
+  }
+
+  body {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
   }
 
   :focus-visible {
@@ -85,10 +96,23 @@
 }
 
 @layer utilities {
+  :where(.btn) {
+    --fontsize: var(--text-base);
+    --btn-p: 1.375rem;
+    border-radius: calc(infinity * 1px);
+  }
+
+  :where(.btn-sm) {
+    --fontsize: var(--text-sm);
+    --btn-p: 0.875rem;
+  }
+
   .input,
   .textarea,
   .select {
-    --input-color: #7c8ba1;
+    --input-color: #56705f;
+    font-size: var(--text-base);
+    padding-inline-start: 1rem;
 
     &:focus,
     &[data-state='open'] {

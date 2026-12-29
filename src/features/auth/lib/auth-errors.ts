@@ -1,4 +1,4 @@
-import { ApiError } from '@/lib/api/unwrap';
+import { ApiError, NETWORK_ERROR, UNKNOWN_ERROR } from '@/lib/api/unwrap';
 
 interface AuthResult {
   readonly error: { readonly code?: string; readonly status?: number } | null;
@@ -17,7 +17,7 @@ export async function unwrapAuth(request: Promise<AuthResult>): Promise<void> {
   try {
     result = await request;
   } catch {
-    throw new ApiError('NETWORK', 'Le serveur est injoignable.');
+    throw new ApiError('NETWORK', NETWORK_ERROR);
   }
   if (!result.error) return;
 
@@ -25,5 +25,5 @@ export async function unwrapAuth(request: Promise<AuthResult>): Promise<void> {
   if (status === 429) {
     throw new ApiError(code, 'Trop de tentatives. Patientez un instant avant de réessayer.');
   }
-  throw new ApiError(code, MESSAGES[code] ?? 'Une erreur est survenue.');
+  throw new ApiError(code, MESSAGES[code] ?? UNKNOWN_ERROR);
 }

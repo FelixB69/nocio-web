@@ -35,7 +35,7 @@ function InvitationCode() {
         <p>Le code n&apos;a pas pu être chargé.</p>
         <button
           type="button"
-          className="btn btn-soft"
+          className="btn btn-neutral"
           onClick={() => void refetch()}
           disabled={isFetching}
         >

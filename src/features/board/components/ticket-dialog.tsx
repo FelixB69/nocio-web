@@ -73,7 +73,7 @@ function TicketForm({
         <FormField id={`${id}-description`} label="Description" hint="(facultative)">
           <textarea
             id={`${id}-description`}
-            className="textarea field-sizing-content w-full"
+            className="textarea field-sizing-content w-full py-3"
             {...register('description')}
           />
         </FormField>
@@ -81,11 +81,11 @@ function TicketForm({
 
       <CategoryField id={`${id}-category`} value={category} onChange={setCategory} />
 
-      <footer className="modal-action mt-1">
+      <footer className="modal-action mt-0 flex-wrap max-sm:gap-1">
         {ticket && (
           <button
             type="button"
-            className="btn mr-auto -ml-4 btn-ghost btn-error"
+            className="btn mr-auto -ml-5.5 btn-ghost btn-error max-sm:-ml-2.5 max-sm:px-2.5"
             onClick={() => {
               onClose();
               onDelete(ticket);
@@ -94,7 +94,7 @@ function TicketForm({
             Supprimer
           </button>
         )}
-        <button type="button" className="btn btn-ghost" onClick={onClose}>
+        <button type="button" className="btn btn-ghost max-sm:px-2.5" onClick={onClose}>
           Annuler
         </button>
         <button type="submit" form={id} className="btn btn-primary">

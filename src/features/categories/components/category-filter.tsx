@@ -16,7 +16,7 @@ export function CategoryFilter({ categories, active, onChange }: CategoryFilterP
     <div
       role="group"
       aria-label="Filtrer par catégorie"
-      className="flex gap-1 overflow-x-auto px-4 py-1 sm:flex-wrap sm:px-6"
+      className="flex gap-2 overflow-x-auto px-6 py-1 sm:flex-wrap"
     >
       <FilterButton pressed={active === null} onClick={() => onChange(null)}>
         Toutes
@@ -47,7 +47,7 @@ function FilterButton({ pressed, onClick, children }: FilterButtonProps) {
       type="button"
       aria-pressed={pressed}
       onClick={onClick}
-      className="btn btn-ghost text-sm font-normal btn-sm aria-pressed:border-transparent aria-pressed:bg-primary/10 aria-pressed:text-primary pointer-coarse:h-10"
+      className="btn font-normal btn-neutral btn-sm aria-pressed:border-transparent aria-pressed:bg-accent aria-pressed:font-semibold pointer-coarse:h-12"
     >
       {children}
     </button>

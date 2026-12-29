@@ -14,7 +14,7 @@ export function UnconfirmedEmail({ email, onBack }: UnconfirmedEmailProps) {
   return (
     <CenteredPage title="Confirmez votre email">
       <div role="status" className="flex flex-col gap-4">
-        <p>
+        <p className="rounded-box bg-success px-4 py-3">
           Un email vient d&apos;être envoyé à{' '}
           <span className="font-semibold wrap-break-word">{email}</span>. Ouvrez-le, puis suivez le
           lien.
@@ -23,8 +23,8 @@ export function UnconfirmedEmail({ email, onBack }: UnconfirmedEmailProps) {
           Rien reçu ? Regardez dans les courriers indésirables et vérifiez l&apos;adresse.
         </p>
       </div>
-      <div className="flex gap-2">
-        <button type="button" className="btn btn-soft" onClick={resend} disabled={isPending}>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className="btn btn-neutral" onClick={resend} disabled={isPending}>
           Renvoyer l&apos;email
         </button>
         <button type="button" className="btn btn-ghost" onClick={onBack}>
