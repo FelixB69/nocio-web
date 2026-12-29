@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { toast } from 'sonner';
+import { LoadError, StaleNotice } from '@/components/load-error';
 import { CategoryFilter } from '@/features/categories/components/category-filter';
 import { CategoryManager } from '@/features/categories/components/category-manager';
 import { useCategories } from '@/features/categories/hooks/use-categories';
@@ -10,11 +11,9 @@ import { filterByCategory } from '@/features/categories/lib/categories';
 import { Countdown } from '@/features/wedding/components/countdown';
 import type { Ticket } from '@/lib/api/types';
 import { useBoard } from '../hooks/use-board';
-import { useFlushDeletions } from '../hooks/use-flush-deletions';
 import { useTicketActions, type TicketValues } from '../hooks/use-ticket-actions';
 import { focusAfterDeletion } from '../lib/focus';
 import { BoardColumns } from './board-columns';
-import { BoardError, StaleBoardNotice } from './board-error';
 import { BoardHeader } from './board-header';
 import { BoardSkeleton } from './board-skeleton';
 import { TicketDialog } from './ticket-dialog';
@@ -31,7 +30,6 @@ export function BoardView() {
   const actions = useTicketActions();
   const [editor, setEditor] = useState<Editor>({ open: false });
   const [managing, setManaging] = useState(false);
-  useFlushDeletions();
 
   const filter = categories?.find(({ id }) => id === filterId) ?? null;
   const filterLoading = filterId !== null && !categories && !categoriesFailed;
@@ -42,8 +40,14 @@ export function BoardView() {
       <>
         <BoardHeader disabled />
         <Countdown />
-        <main className="pt-5">
-          {isError && !board ? <BoardError {...retry} /> : <BoardSkeleton />}
+        <main className="pt-5 max-md:pb-20">
+          {isError && !board ? (
+            <LoadError title="Le tableau n'a pas pu être chargé" {...retry}>
+              Nocio ne répond pas. Vos tickets ne sont pas perdus : réessayez dans un instant.
+            </LoadError>
+          ) : (
+            <BoardSkeleton />
+          )}
         </main>
       </>
     );
@@ -66,8 +70,12 @@ export function BoardView() {
     <>
       <BoardHeader onNewTicket={openNew} onManageCategories={() => setManaging(true)} />
       <Countdown />
-      <main className="flex flex-col gap-4 pt-5">
-        {isError && <StaleBoardNotice {...retry} />}
+      <main className="flex flex-col gap-4 pt-5 max-md:pb-20">
+        {isError && (
+          <StaleNotice {...retry}>
+            Nocio ne répond pas : ce tableau n&apos;est peut-être plus à jour.
+          </StaleNotice>
+        )}
         <CategoryFilter categories={categories ?? []} active={filter} onChange={setFilterId} />
         <p role="status" className="px-6 text-sm text-secondary empty:hidden">
           {filter && 'Pour déplacer des tickets, affichez toutes les catégories.'}

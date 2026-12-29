@@ -1,5 +1,6 @@
 'use client';
 
+import { Check } from 'lucide-react';
 import { DropdownMenu as DropdownMenuPrimitive } from 'radix-ui';
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
@@ -34,13 +35,39 @@ export function DropdownMenuLabel({ children }: { readonly children: ReactNode }
   );
 }
 
+const ITEM_CLASS = 'min-h-10 content-center pointer-coarse:min-h-12';
+
 export function DropdownMenuItem(props: ComponentProps<typeof DropdownMenuPrimitive.Item>) {
   return (
     <li role="none">
-      <DropdownMenuPrimitive.Item
-        {...props}
-        className={cn('min-h-10 content-center pointer-coarse:min-h-12', props.className)}
-      />
+      <DropdownMenuPrimitive.Item {...props} className={cn(ITEM_CLASS, props.className)} />
     </li>
+  );
+}
+
+export function DropdownMenuChoice({
+  children,
+  ...props
+}: Pick<
+  ComponentProps<typeof DropdownMenuPrimitive.CheckboxItem>,
+  'children' | 'checked' | 'onSelect'
+>) {
+  return (
+    <li role="none">
+      <DropdownMenuPrimitive.CheckboxItem {...props} className={ITEM_CLASS}>
+        {children}
+        <DropdownMenuPrimitive.ItemIndicator className="justify-self-end">
+          <Check className="size-4" aria-hidden />
+        </DropdownMenuPrimitive.ItemIndicator>
+      </DropdownMenuPrimitive.CheckboxItem>
+    </li>
+  );
+}
+
+export function DropdownMenuSeparator() {
+  return (
+    <DropdownMenuPrimitive.Separator asChild>
+      <li className="mx-3 my-1 h-px bg-base-300 opacity-100" />
+    </DropdownMenuPrimitive.Separator>
   );
 }

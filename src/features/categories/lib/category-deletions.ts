@@ -1,3 +1,4 @@
-import { DeferredDeletions } from '@/lib/deferred-deletions';
+import { sendCategoryDeletion } from '@/features/board/lib/send-operation';
+import { createDeletions } from '@/lib/flush-deletions';
 
-export const categoryDeletions = new DeferredDeletions();
+export const categoryDeletions = createDeletions(sendCategoryDeletion);

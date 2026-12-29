@@ -5,6 +5,7 @@ import { useState, type ReactNode } from 'react';
 import { Toaster } from '@/components/ui/sonner';
 import { meKeys } from '@/features/auth/hooks/me-keys';
 import { isUnauthenticated } from '@/lib/api/unwrap';
+import { useFlushDeletions } from '@/lib/use-flush-deletions';
 
 function createQueryClient() {
   const onError = (error: Error) => {
@@ -24,6 +25,7 @@ function createQueryClient() {
 
 export function Providers({ children }: { children: ReactNode }) {
   const [queryClient] = useState(createQueryClient);
+  useFlushDeletions(queryClient);
 
   return (
     <QueryClientProvider client={queryClient}>

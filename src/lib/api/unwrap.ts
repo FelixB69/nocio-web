@@ -30,6 +30,14 @@ export async function unwrap<T>(request: Promise<ApiResult<T>>): Promise<T> {
   throw new ApiError(isErrorResponse(result.error) ? result.error.code : 'UNKNOWN');
 }
 
+export async function ignoreNotFound(deletion: Promise<void>): Promise<void> {
+  try {
+    await deletion;
+  } catch (error) {
+    if (!(error instanceof ApiError && error.code.endsWith('.NOT_FOUND'))) throw error;
+  }
+}
+
 function isErrorResponse(error: unknown): error is components['schemas']['ErrorResponse'] {
   return typeof error === 'object' && error !== null && 'code' in error && 'message' in error;
 }

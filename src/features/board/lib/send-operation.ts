@@ -1,5 +1,5 @@
 import { api } from '@/lib/api/client';
-import { ApiError, unwrap } from '@/lib/api/unwrap';
+import { ignoreNotFound, unwrap } from '@/lib/api/unwrap';
 import { rememberCreatedId, type BoardOperation } from './pending-operations';
 
 export async function sendOperation(operation: BoardOperation): Promise<void> {
@@ -47,12 +47,4 @@ export async function sendCategoryDeletion(id: string): Promise<void> {
   await ignoreNotFound(
     unwrap(api.DELETE('/categories/{id}', { params: { path: { id } }, keepalive: true })),
   );
-}
-
-async function ignoreNotFound(deletion: Promise<void>): Promise<void> {
-  try {
-    await deletion;
-  } catch (error) {
-    if (!(error instanceof ApiError && error.code.endsWith('.NOT_FOUND'))) throw error;
-  }
 }

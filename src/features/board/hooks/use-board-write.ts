@@ -4,6 +4,7 @@ import { categoryKeys } from '@/features/categories/hooks/category-keys';
 import { applyToCategories } from '@/features/categories/lib/categories';
 import { categoryDeletions } from '@/features/categories/lib/category-deletions';
 import type { Board, Category } from '@/lib/api/types';
+import { writeScope } from '@/lib/write-scope';
 import { applyOperation, type BoardOperation } from '../lib/pending-operations';
 import { sendOperation } from '../lib/send-operation';
 import { ticketDeletions } from '../lib/ticket-deletions';
@@ -23,7 +24,7 @@ export function useBoardWrite() {
 
   const mutation = useMutation({
     mutationKey: boardKeys.writes,
-    scope: boardKeys.writeScope,
+    scope: writeScope,
     mutationFn: sendOperation,
     onSuccess: async (_, operation) => {
       await Promise.all([

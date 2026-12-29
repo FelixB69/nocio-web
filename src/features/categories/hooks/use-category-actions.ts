@@ -1,11 +1,11 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useMemo } from 'react';
-import { boardKeys } from '@/features/board/hooks/board-keys';
 import { useBoardWrite } from '@/features/board/hooks/use-board-write';
 import { api } from '@/lib/api/client';
 import type { Category, CreateCategoryInput } from '@/lib/api/types';
 import { unwrap } from '@/lib/api/unwrap';
 import { deleteWithUndo } from '@/lib/delete-with-undo';
+import { writeScope } from '@/lib/write-scope';
 import { sameName, sortByName } from '../lib/categories';
 import { categoryDeletions } from '../lib/category-deletions';
 import { categoryKeys } from './category-keys';
@@ -26,7 +26,7 @@ export function useCategoryActions() {
   );
 
   const { mutateAsync } = useMutation({
-    scope: boardKeys.writeScope,
+    scope: writeScope,
     mutationFn: async (input: CreateCategoryInput): Promise<Category> => {
       const { id } = await unwrap(api.POST('/categories', { body: input }));
       return { id, ...input };

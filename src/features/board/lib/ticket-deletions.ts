@@ -1,3 +1,4 @@
-import { DeferredDeletions } from '@/lib/deferred-deletions';
+import { createDeletions } from '@/lib/flush-deletions';
+import { sendTicketDeletion } from './send-operation';
 
-export const ticketDeletions = new DeferredDeletions();
+export const ticketDeletions = createDeletions(sendTicketDeletion);

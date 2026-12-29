@@ -162,6 +162,59 @@ export interface paths {
     patch: operations['moveTicket'];
     trace?: never;
   };
+  '/guest-groups': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List the guest groups by the name of their first guest */
+    get: operations['listGuestGroups'];
+    put?: never;
+    /** Create a group of guests invited together */
+    post: operations['createGuestGroup'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/guest-groups/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Delete a group and its guests */
+    delete: operations['deleteGuestGroup'];
+    options?: never;
+    head?: never;
+    /** Rename, add or remove guests of a group */
+    patch: operations['updateGuestGroup'];
+    trace?: never;
+  };
+  '/guest-groups/{id}/answers': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /** Record the answers of one or several guests of a group */
+    patch: operations['answerForGuests'];
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -276,6 +329,48 @@ export interface components {
       status: components['schemas']['TicketStatus'];
       /** @description Index in the target column once the ticket has left its place. Beyond the end, the ticket goes to the bottom. */
       position: number;
+    };
+    /** @enum {string} */
+    GuestStatus: 'PENDING' | 'ATTENDING' | 'DECLINED';
+    GuestResponse: {
+      /** Format: uuid */
+      id: string;
+      /** @example Mamie Jo */
+      name: string;
+      status: components['schemas']['GuestStatus'];
+    };
+    GuestGroupResponse: {
+      /** Format: uuid */
+      id: string;
+      /** @description Never empty */
+      guests: components['schemas']['GuestResponse'][];
+    };
+    NewGuestRequest: {
+      name: string;
+    };
+    CreateGuestGroupRequest: {
+      guests: components['schemas']['NewGuestRequest'][];
+    };
+    ChangedGuestRequest: {
+      name: string;
+      /**
+       * Format: uuid
+       * @description The guest to rename. Without an id, the guest is added.
+       */
+      id?: string;
+    };
+    UpdateGuestGroupRequest: {
+      /** @description Guests to rename or add. The others are kept as they are. */
+      guests?: components['schemas']['ChangedGuestRequest'][];
+      removedGuestIds?: string[];
+    };
+    GuestAnswerRequest: {
+      /** Format: uuid */
+      guestId: string;
+      status: components['schemas']['GuestStatus'];
+    };
+    AnswerForGuestsRequest: {
+      answers: components['schemas']['GuestAnswerRequest'][];
     };
   };
   responses: never;
@@ -837,6 +932,209 @@ export interface operations {
     requestBody: {
       content: {
         'application/json': components['schemas']['MoveTicketRequest'];
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+    };
+  };
+  listGuestGroups: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['GuestGroupResponse'][];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+    };
+  };
+  createGuestGroup: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateGuestGroupRequest'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CreatedResponse'];
+        };
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+    };
+  };
+  deleteGuestGroup: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+    };
+  };
+  updateGuestGroup: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateGuestGroupRequest'];
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+    };
+  };
+  answerForGuests: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AnswerForGuestsRequest'];
       };
     };
     responses: {

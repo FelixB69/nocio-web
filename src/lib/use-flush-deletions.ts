@@ -1,10 +1,8 @@
-import { useQueryClient } from '@tanstack/react-query';
+import type { QueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
-import { flushDeletions } from '../lib/flush-deletions';
+import { flushDeletions } from './flush-deletions';
 
-export function useFlushDeletions(): void {
-  const queryClient = useQueryClient();
-
+export function useFlushDeletions(queryClient: QueryClient): void {
   useEffect(() => {
     const flush = () => {
       const sent = flushDeletions();

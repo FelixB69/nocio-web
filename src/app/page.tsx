@@ -10,7 +10,7 @@ export default function HomePage() {
     <>
       <BoardHeader disabled />
       <CountdownSkeleton />
-      <main className="pt-5">
+      <main className="pt-5 max-md:pb-20">
         <BoardSkeleton />
       </main>
     </>

@@ -2,7 +2,7 @@
 
 import { redirect } from 'next/navigation';
 import type { ReactNode } from 'react';
-import { BoardError } from '@/features/board/components/board-error';
+import { LoadError } from '@/components/load-error';
 import { WeddingSetup } from '@/features/wedding/components/wedding-setup';
 import { useMe } from '../hooks/use-me';
 
@@ -17,7 +17,9 @@ export function SessionGate({ loading, children }: SessionGateProps) {
   if (me === undefined) {
     return isError ? (
       <main>
-        <BoardError retrying={isFetching} onRetry={() => void refetch()} />
+        <LoadError title="Nocio ne répond pas" retrying={isFetching} onRetry={() => void refetch()}>
+          Rien n&apos;est perdu : réessayez dans un instant.
+        </LoadError>
       </main>
     ) : (
       loading

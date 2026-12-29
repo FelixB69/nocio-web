@@ -7,6 +7,8 @@ export function Toaster() {
   return (
     <Sonner
       theme="light"
+      offset={{ bottom: 'var(--toast-offset)' }}
+      mobileOffset={{ bottom: 'var(--toast-offset)' }}
       containerAriaLabel="Notifications"
       className="font-sans!"
       icons={{

@@ -12,9 +12,9 @@ Choix faits quand le cahier des charges laissait la question ouverte.
 ## Phase 7 : tableau
 
 - **Optimisme par rejeu** : le cache ne contient que ce que l'API a confirmé. Les écritures en cours sont rejouées par-dessus pour l'affichage. En cas d'échec, l'opération cesse d'être rejouée : le retour en arrière est donc juste même si d'autres changements ont eu lieu entre-temps.
-- **Écritures envoyées une par une** : deux déplacements rapides arrivent au serveur dans l'ordre où ils ont été faits.
+- **Écritures envoyées une par une**, invités compris (`writeScope`) : deux déplacements rapides arrivent au serveur dans l'ordre où ils ont été faits.
 - **Position pendant le délai d'annulation** : le serveur possède encore le ticket masqué. `toServerPosition` en tient compte.
-- **Fermeture de la page pendant les 5 s** : le `DELETE` part aussitôt (`keepalive`). La suppression n'est pas perdue.
+- **Fermeture de la page pendant les 5 s** : le `DELETE` part aussitôt (`keepalive`). La suppression n'est pas perdue, même depuis une autre page : chaque liste créée par `createDeletions` est envoyée.
 - **`DELETE` qui répond 404** : c'est un succès, l'autre personne a déjà supprimé l'élément.
 - **Création ou modification en échec** : le toast propose « Réessayer », pour ne pas perdre la saisie.
 - **`@dnd-kit/core` et `sortable`** : `@dnd-kit/react` est encore en version 0.x.
@@ -74,6 +74,22 @@ Choix d'application, quand la direction artistique ne dit rien :
 - **La fleur fait un tour** quand la date s'affiche, puis au survol. Jamais en continu ni pendant le chargement : la direction artistique exclut le symbole qui tourne comme indicateur de chargement.
 - **Après le mariage** : il compte les jours passés depuis.
 - **`src/lib/symbol.ts`** : repris de `design/symbole.js`. Un test compare son tracé à celui de la maquette.
+
+## Navigation
+
+- **Une seule barre** : en bas de l'écran sur mobile, dans l'en-tête à partir de 768 px. Elle ne montre que les écrans qui existent.
+- **Icône du tableau** : la direction artistique n'en a pas. Trois barres pleines et arrondies, pour les trois colonnes.
+- **Notifications** : elles s'affichent au-dessus de la barre du bas (`--toast-offset`).
+
+## Invités
+
+- **Une ligne par groupe** quand tout le monde a la même réponse, sinon une réponse par personne en dessous. Une fois les réponses séparées, elles le restent jusqu'à ce qu'on quitte la page : la ligne ne se referme pas pendant la saisie.
+- **« Ne vient pas » plutôt qu'« Absent »** pour une personne : l'application ne connaît pas son genre. La tuile garde « absents », comme la maquette.
+- **Tuiles** : elles comptent des personnes, pas des groupes, et servent de filtre.
+- **Ajout à la chaîne** : la fenêtre reste ouverte après un ajout, avec le champ vide et prêt. Entrée valide.
+- **Seule la réponse est optimiste**, avec le même principe de rejeu que le tableau. L'ajout et la modification attendent l'API et affichent l'erreur sur place, sans perdre la saisie.
+- **La modification n'envoie que les différences**, pour ne pas revenir sur ce que l'autre personne vient de changer.
+- **« Relancer les invités »** : absent, il demande des adresses email.
 
 ## Déploiement
 

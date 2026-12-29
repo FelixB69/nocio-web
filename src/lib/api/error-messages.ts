@@ -18,6 +18,12 @@ const MESSAGES: Partial<Record<string, string>> = {
   'CATEGORY.NAME_ALREADY_USED': 'Une catégorie porte déjà ce nom.',
   'CATEGORY.INVALID_COLOR': "Cette couleur n'existe pas. Choisissez-en une autre.",
 
+  'GUEST_GROUP.NOT_FOUND': 'Ces invités ne sont plus sur la liste.',
+  'GUEST_GROUP.EMPTY': 'Gardez au moins une personne, ou supprimez ces invités.',
+  'GUEST_GROUP.TOO_LARGE': 'Vingt personnes maximum par groupe. Faites-en plusieurs.',
+  'GUEST.NOT_FOUND': "Cette personne n'est plus dans ce groupe.",
+  'GUEST.NAME_REQUIRED': 'Donnez un nom à cette personne.',
+  'GUEST.NAME_TOO_LONG': 'Ce nom est trop long. Raccourcissez-le, puis réessayez.',
   'WEDDING.NOT_FOUND': "Vous n'avez pas encore de mariage.",
   'WEDDING.INVITATION_NOT_FOUND': 'Ce code ne correspond à aucun mariage. Vérifiez-le.',
   'WEDDING.ALREADY_JOINED': 'Vous avez déjà un mariage.',
