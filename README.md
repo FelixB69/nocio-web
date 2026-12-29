@@ -11,7 +11,7 @@ pnpm install
 pnpm dev
 ```
 
-L'application est sur http://localhost:3000. Sans session, elle renvoie vers `/connexion` ; `/inscription` crée un compte. Pour une API à une autre adresse, copier [.env.example](.env.example) en `.env.local`.
+L'application est sur http://localhost:3000. Sans session, elle renvoie vers `/connexion` ; `/inscription` crée un compte, à confirmer par le lien reçu par email (en local, il s'affiche dans la console de l'API). Pour une API à une autre adresse, copier [.env.example](.env.example) en `.env.local`.
 
 ## Commandes
 

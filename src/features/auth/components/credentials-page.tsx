@@ -3,13 +3,15 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { useEffect, useId } from 'react';
+import { Suspense, useEffect, useId, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { CenteredPage } from '@/components/centered-page';
 import { fieldControlProps, FormField } from '@/components/form-field';
 import { useAuthenticate, type AuthMode } from '../hooks/use-authenticate';
 import { useMe } from '../hooks/use-me';
 import { signInSchema, signUpSchema, type CredentialsValues } from '../schemas/credentials.schema';
+import { ConfirmationNotice } from './confirmation-notice';
+import { UnconfirmedEmail } from './unconfirmed-email';
 
 const TEXTS = {
   'sign-in': {
@@ -31,10 +33,12 @@ export function CredentialsPage({ mode }: { readonly mode: AuthMode }) {
   const { data: me } = useMe();
   const authenticate = useAuthenticate(mode);
   const signingUp = mode === 'sign-up';
-  const { register, handleSubmit, setError, reset, formState } = useForm<CredentialsValues>({
-    resolver: zodResolver(signingUp ? signUpSchema : signInSchema),
-    defaultValues: { name: '', email: '', password: '' },
-  });
+  const [unconfirmedEmail, setUnconfirmedEmail] = useState<string | null>(null);
+  const { register, handleSubmit, setError, reset, resetField, formState } =
+    useForm<CredentialsValues>({
+      resolver: zodResolver(signingUp ? signUpSchema : signInSchema),
+      defaultValues: { name: '', email: '', password: '' },
+    });
   const { errors, isSubmitting } = formState;
   const texts = TEXTS[mode];
 
@@ -42,10 +46,16 @@ export function CredentialsPage({ mode }: { readonly mode: AuthMode }) {
   useEffect(() => () => reset(), [reset]);
 
   if (me) redirect('/');
+  if (unconfirmedEmail !== null) {
+    return <UnconfirmedEmail email={unconfirmedEmail} onBack={() => setUnconfirmedEmail(null)} />;
+  }
 
   const submit = handleSubmit(async (values) => {
     try {
-      await authenticate(values);
+      if ((await authenticate(values)) === 'unconfirmed-email') {
+        resetField('password');
+        setUnconfirmedEmail(values.email);
+      }
     } catch (error) {
       setError('root', { message: (error as Error).message });
     }
@@ -53,6 +63,11 @@ export function CredentialsPage({ mode }: { readonly mode: AuthMode }) {
 
   return (
     <CenteredPage title={texts.title}>
+      {!signingUp && (
+        <Suspense>
+          <ConfirmationNotice />
+        </Suspense>
+      )}
       {/* `post`: sent before React is ready, the form must not put the password in the URL. */}
       <form method="post" onSubmit={submit} noValidate className="flex flex-col gap-4">
         {signingUp && (
@@ -97,6 +112,13 @@ export function CredentialsPage({ mode }: { readonly mode: AuthMode }) {
           {texts.submit}
         </button>
       </form>
+      {!signingUp && (
+        <p className="text-sm">
+          <Link href="/mot-de-passe-oublie" className="link font-semibold link-primary">
+            Mot de passe oublié ?
+          </Link>
+        </p>
+      )}
       <p className="text-sm text-secondary">
         {texts.question}{' '}
         <Link href={texts.link.href} className="link font-semibold link-primary">

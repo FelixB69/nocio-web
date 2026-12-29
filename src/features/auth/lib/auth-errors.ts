@@ -4,15 +4,12 @@ interface AuthResult {
   readonly error: { readonly code?: string; readonly status?: number } | null;
 }
 
-const EMAIL_TAKEN = 'Un compte existe déjà avec cet email.';
-
 const MESSAGES: Record<string, string> = {
   INVALID_EMAIL_OR_PASSWORD: 'Email ou mot de passe incorrect.',
   INVALID_EMAIL: "Cet email n'est pas valide.",
-  USER_ALREADY_EXISTS: EMAIL_TAKEN,
-  USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: EMAIL_TAKEN,
   PASSWORD_TOO_SHORT: 'Ce mot de passe est trop court.',
   PASSWORD_TOO_LONG: 'Ce mot de passe est trop long.',
+  INVALID_TOKEN: "Ce lien n'est plus valable. Demandez-en un nouveau.",
 };
 
 export async function unwrapAuth(request: Promise<AuthResult>): Promise<void> {

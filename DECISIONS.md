@@ -32,11 +32,14 @@ Choix faits quand le cahier des charges laissait la question ouverte.
 
 ## Connexion et mariage
 
-- **Une seule source pour la session** : `GET /users/me`, dans TanStack Query. Le client Better Auth ne sert qu'à se connecter, s'inscrire et se déconnecter.
+- **Une seule source pour la session** : `GET /users/me`, dans TanStack Query. Le client Better Auth ne sert qu'aux actions sur le compte : s'inscrire, confirmer son email, se connecter, changer de mot de passe, se déconnecter.
 - **Contrôle d'accès dans `SessionGate`**, côté navigateur : la vraie protection est celle de l'API. Sans session, renvoi vers `/connexion` ; sans mariage, choix entre créer et rejoindre.
 - **Session expirée** : toute réponse 401 renvoie vers `/connexion`.
 - **Déconnexion** : elle part après les écritures en attente et les suppressions encore annulables, qui ont besoin de la session. La page est ensuite rechargée, pour ne rien garder en mémoire.
 - **Formulaire vidé quand on le quitte** : Next garde la page montée mais cachée, le mot de passe y resterait.
+- **Email à confirmer** : l'inscription, ou une connexion avant la confirmation, affiche « Confirmez votre email » avec un bouton pour renvoyer le lien. Le lien ramène sur `/connexion?confirmation=1`, avec `error` s'il a expiré ou s'il est faux.
+- **Mot de passe oublié** : `/mot-de-passe-oublie` envoie un lien vers `/nouveau-mot-de-passe`. La réponse est la même si l'email n'a pas de compte.
+- **Email déjà utilisé** : le formulaire d'inscription ne le dit pas, l'API non plus. Le propriétaire de l'adresse est prévenu par email.
 - **Erreurs de Better Auth** : elles sont en anglais, `auth-errors.ts` les traduit à partir du code.
 
 ## Charte graphique
