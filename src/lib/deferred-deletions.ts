@@ -34,7 +34,6 @@ export class DeferredDeletions {
     if (this.items.has(id)) this.update((items) => items.delete(id));
   }
 
-  /** Sends nothing: the caller must send the returned ids. */
   flush(): string[] {
     const ids = [...this.waiting.keys()];
     ids.forEach((id) => this.markSent(id));

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { UNKNOWN_ERROR } from '@/lib/api/unwrap';
+import { UNKNOWN_ERROR } from '@/lib/api/error-messages';
 import { unwrapAuth } from '../auth-errors';
 
 describe('unwrapAuth', () => {

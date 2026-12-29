@@ -12,7 +12,6 @@ export function useResetPassword(token: string) {
     mutationFn: (newPassword: string) =>
       unwrapAuth(authClient.resetPassword({ token, newPassword })),
     onSuccess: () => {
-      // The API has just closed every session, including the one of this browser.
       queryClient.clear();
       toast.success('Mot de passe changé', { description: 'Vous pouvez vous connecter.' });
       router.replace('/connexion');

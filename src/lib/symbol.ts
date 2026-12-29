@@ -5,7 +5,6 @@ const BULGE = 0.62;
 
 const round = (value: number) => Number(value.toFixed(2));
 
-/** The Nocio symbol, from `design/symbole.js`: one sugared almond per seat, clockwise from the top. */
 export function drawSymbol(count: number): { viewBox: string; seats: string[] } {
   const middle = (2 * HALF_WIDTH) / 0.88 / (2 * Math.sin(Math.PI / count));
   const start = middle - BULGE * LENGTH;

@@ -181,7 +181,7 @@ export interface components {
     ErrorResponse: {
       /** @example TICKET.NOT_FOUND */
       code: string;
-      /** @example Ce ticket n'existe pas. */
+      /** @example Ticket not found */
       message: string;
       details?: {
         [key: string]: unknown;

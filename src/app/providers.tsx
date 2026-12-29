@@ -7,7 +7,6 @@ import { meKeys } from '@/features/auth/hooks/me-keys';
 import { isUnauthenticated } from '@/lib/api/unwrap';
 
 function createQueryClient() {
-  // An expired session sends back to the sign-in page, whichever request finds out.
   const onError = (error: Error) => {
     if (isUnauthenticated(error)) queryClient.setQueryData(meKeys.all, null);
   };

@@ -29,7 +29,6 @@ import { TicketCardOverlay } from './ticket-card';
 
 interface BoardColumnsProps {
   readonly board: Board;
-  /** When set, `draggable` must be false: the positions would be wrong. */
   readonly categoryId: string | null;
   readonly draggable: boolean;
   readonly emptyStates: Record<TicketStatus, ReactNode>;
@@ -41,7 +40,6 @@ interface BoardColumnsProps {
 interface Drag {
   readonly id: string;
   readonly board: Board;
-  /** The data at the time of the drop: `board` stays on screen until it changes. */
   readonly droppedOn?: Board;
 }
 
@@ -101,9 +99,7 @@ export function BoardColumns({
     >
       <div
         className={cn(
-          // Relative: the `sr-only` texts would otherwise escape the scroll and widen the page.
           'relative flex gap-2 overflow-x-auto px-4 pb-8 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible',
-          // Snapping fights with the automatic scroll of a drag.
           !activeTicket && 'snap-x snap-mandatory scroll-px-4',
         )}
       >

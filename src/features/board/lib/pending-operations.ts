@@ -39,7 +39,6 @@ const createdIds = new Map<string, string>();
 export const newTemporaryId = () => `${TEMPORARY_PREFIX}${crypto.randomUUID()}`;
 export const isTemporary = (id: string) => id.startsWith(TEMPORARY_PREFIX);
 
-/** From now on the operation designates the real ticket, so it never shows twice. */
 export const rememberCreatedId = (temporaryId: string, id: string) =>
   createdIds.set(temporaryId, id);
 

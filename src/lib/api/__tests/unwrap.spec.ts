@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { UNKNOWN_ERROR } from '../error-messages';
 import { unwrap } from '../unwrap';
 
 const response = (status: number) => new Response(null, { status });
@@ -10,12 +11,23 @@ describe('unwrap', () => {
     expect(result).toEqual({ id: '1' });
   });
 
-  it('should carry the code and message of the API, given an error response', async () => {
-    const error = { code: 'TICKET.NOT_FOUND', message: "Ce ticket n'existe pas." };
+  it('should translate the error, given a known code', async () => {
+    const error = { code: 'TICKET.NOT_FOUND', message: 'Ticket not found' };
 
     const result = unwrap(Promise.resolve({ error, response: response(404) }));
 
-    await expect(result).rejects.toMatchObject(error);
+    await expect(result).rejects.toMatchObject({
+      code: 'TICKET.NOT_FOUND',
+      message: "Ce ticket n'existe plus.",
+    });
+  });
+
+  it('should never show English, given an unknown code', async () => {
+    const error = { code: 'SOMETHING.NEW', message: 'Something new' };
+
+    const result = unwrap(Promise.resolve({ error, response: response(400) }));
+
+    await expect(result).rejects.toMatchObject({ code: 'SOMETHING.NEW', message: UNKNOWN_ERROR });
   });
 
   it('should say that the server is unreachable, given a network failure', async () => {

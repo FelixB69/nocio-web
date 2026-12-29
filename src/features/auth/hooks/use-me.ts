@@ -4,7 +4,6 @@ import type { User } from '@/lib/api/types';
 import { isUnauthenticated, unwrap } from '@/lib/api/unwrap';
 import { meKeys } from './me-keys';
 
-/** `data` is null when nobody is signed in, undefined while loading. */
 export function useMe() {
   return useQuery({
     queryKey: meKeys.all,

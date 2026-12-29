@@ -42,7 +42,6 @@ export function CredentialsPage({ mode }: { readonly mode: AuthMode }) {
   const { errors, isSubmitting } = formState;
   const texts = TEXTS[mode];
 
-  // Next keeps the page mounted but hidden after leaving it: do not leave a password in there.
   useEffect(() => () => reset(), [reset]);
 
   if (me) redirect('/');
@@ -68,7 +67,6 @@ export function CredentialsPage({ mode }: { readonly mode: AuthMode }) {
           <ConfirmationNotice />
         </Suspense>
       )}
-      {/* `post`: sent before React is ready, the form must not put the password in the URL. */}
       <form method="post" onSubmit={submit} noValidate className="flex flex-col gap-4">
         {signingUp && (
           <FormField id={`${id}-name`} label="Prénom" error={errors.name?.message}>

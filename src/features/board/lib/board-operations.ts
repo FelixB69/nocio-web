@@ -1,8 +1,5 @@
 import type { Board, Category, MoveTicketInput, Ticket, TicketStatus } from '@/lib/api/types';
 
-// Each operation must give the same board when applied twice: a pending one can be replayed on data
-// that already contains it.
-
 export type NewTicket = Pick<Ticket, 'id' | 'title' | 'description' | 'category'>;
 export type TicketChanges = Partial<Pick<Ticket, 'title' | 'description' | 'category'>>;
 
@@ -60,7 +57,6 @@ export function removeCategories(board: Board, ids: ReadonlySet<string>): Board 
   );
 }
 
-/** The server still holds the tickets whose deletion can be undone: positions differ. */
 export function toServerPosition(
   server: Board,
   visible: Board,

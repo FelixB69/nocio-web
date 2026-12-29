@@ -8,7 +8,6 @@ export function Toaster() {
     <Sonner
       theme="light"
       containerAriaLabel="Notifications"
-      // The styles of Sonner come outside of any layer: only "!" overrides them.
       className="font-sans!"
       icons={{
         success: <CircleCheck className="size-5 text-success" aria-hidden />,

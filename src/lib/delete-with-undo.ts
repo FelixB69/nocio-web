@@ -10,7 +10,6 @@ interface Deletion {
 }
 
 export function deleteWithUndo({ deletions, id, message, description, send }: Deletion): void {
-  // The toast closes with the request, not on its own timer: Sonner pauses that one on hover.
   const toastId = toast(message, {
     description,
     duration: Infinity,

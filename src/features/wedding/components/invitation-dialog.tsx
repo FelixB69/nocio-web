@@ -50,9 +50,7 @@ function InvitationCode() {
     try {
       await navigator.clipboard.writeText(wedding!.invitationCode);
       setCopied(true);
-    } catch {
-      // The code stays selected, ready to be copied by hand.
-    }
+    } catch {}
   };
 
   return (

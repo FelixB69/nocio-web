@@ -7,13 +7,11 @@ import { unwrapAuth } from '../lib/auth-errors';
 
 export function useSignOut() {
   const { mutate, isPending } = useMutation({
-    // Waits for the board writes still in the queue: they need the session.
     scope: boardKeys.writeScope,
     mutationFn: async () => {
       await Promise.allSettled(flushDeletions());
       await unwrapAuth(authClient.signOut());
     },
-    // A full page load, so that nothing of this account stays in memory.
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     onSuccess: () => window.location.assign('/connexion'),
     onError: (error) =>

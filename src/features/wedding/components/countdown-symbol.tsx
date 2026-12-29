@@ -9,7 +9,6 @@ export function CountdownSymbol({ months }: { readonly months?: number }) {
       viewBox={viewBox}
       className={cn(
         'size-12 shrink-0',
-        // Still while loading: a turning symbol would pass for a spinner.
         months !== undefined &&
           'animate-turn transition-[rotate] duration-700 group-hover:rotate-360',
       )}

@@ -7,7 +7,6 @@ import { weddingKeys } from './wedding-keys';
 
 export function useWeddingActions() {
   const queryClient = useQueryClient();
-  // The wedding of the user decides which screen is shown.
   const onSettled = () => queryClient.invalidateQueries({ queryKey: meKeys.all });
 
   const create = useMutation({ mutationFn: () => unwrap(api.POST('/wedding')), onSettled });

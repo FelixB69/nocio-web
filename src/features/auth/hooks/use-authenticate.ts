@@ -29,7 +29,6 @@ export function useAuthenticate(mode: AuthMode) {
         }
         throw error;
       }
-      // The cache may hold the board of someone whose session expired.
       queryClient.clear();
       router.replace('/');
       return 'signed-in';

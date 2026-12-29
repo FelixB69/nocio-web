@@ -5,14 +5,14 @@ import { Check } from 'lucide-react';
 import { useId } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { fieldControlProps, FormField } from '@/components/form-field';
+import { UNKNOWN_ERROR } from '@/lib/api/error-messages';
 import type { Category, CategoryColor } from '@/lib/api/types';
-import { ApiError, UNKNOWN_ERROR } from '@/lib/api/unwrap';
+import { ApiError } from '@/lib/api/unwrap';
 import { cn } from '@/lib/utils';
 import { firstUnusedColor } from '../lib/categories';
 import { CATEGORY_COLORS } from '../lib/category-colors';
 import { createCategoryFormSchema, type CategoryFormValues } from '../schemas/category-form.schema';
 
-/** Radix listens on the document before React does: the form cannot stop Escape by itself. */
 export function keepDialogOpenOnEscape(event: KeyboardEvent): void {
   const target = event.target as Element | null;
   if (target?.closest('[data-category-form]')) event.preventDefault();

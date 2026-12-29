@@ -15,7 +15,6 @@ interface DialogProps extends Pick<
   readonly onClose: () => void;
 }
 
-/** Radix rather than a native `<dialog>`, which would cover the toasts and make them inert. */
 export function Dialog({
   open,
   modal = true,

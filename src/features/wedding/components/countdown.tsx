@@ -78,7 +78,6 @@ function CountdownLayout({ months, children }: CountdownLayoutProps) {
   );
 }
 
-/** Its clickable area covers the whole countdown. */
 function CountdownButton(
   props: Pick<ComponentProps<'button'>, 'children' | 'onClick' | 'disabled'>,
 ) {

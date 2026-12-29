@@ -8,7 +8,6 @@ export function useFlushDeletions(): void {
   useEffect(() => {
     const flush = () => {
       const sent = flushDeletions();
-      // Only matters if the browser restores this page later.
       if (sent.length > 0) {
         void Promise.allSettled(sent).then(() => queryClient.invalidateQueries());
       }

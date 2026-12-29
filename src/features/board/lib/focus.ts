@@ -7,6 +7,5 @@ export function focusAfterDeletion(shownBoard: Board, { id, status }: Ticket): v
   const index = column.findIndex((ticket) => ticket.id === id);
   const next = column[index + 1] ?? column[index - 1];
   const target = next ? ticketButtonId(next.id) : columnHeadingId(status);
-  // After the menu or the dialog has given the focus back to an element that is now gone.
   setTimeout(() => document.getElementById(target)?.focus(), 50);
 }

@@ -27,7 +27,6 @@ export function WeddingCalendar({ day, today, onChange }: WeddingCalendarProps) 
   const selected = day === null ? undefined : toLocalDate(day);
 
   const [month, setMonth] = useState(() => {
-    // In December, the current year has almost nothing left to offer.
     if (!selected) return new Date(start.getFullYear(), start.getMonth() + 6);
     return selected > firstMonth ? selected : firstMonth;
   });
@@ -82,7 +81,6 @@ export function WeddingCalendar({ day, today, onChange }: WeddingCalendarProps) 
         </button>
       </div>
 
-      {/* Same height for both views, so that the dialog does not jump. */}
       <div className="h-80">
         {choosingMonth ? (
           <div

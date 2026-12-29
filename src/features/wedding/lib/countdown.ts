@@ -9,7 +9,6 @@ const dateFormat = new Intl.DateTimeFormat('fr-FR', {
   timeZone: 'UTC',
 });
 
-/** The local calendar day, as `YYYY-MM-DD`. */
 export function toDay(date: Date): string {
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
@@ -21,12 +20,10 @@ export function toLocalDate(day: string): Date {
   return new Date(year, month - 1, date);
 }
 
-/** Negative once the day is over. */
 export function daysUntil(day: string, today: string): number {
   return (Date.parse(day) - Date.parse(today)) / DAY_IN_MS;
 }
 
-/** Out of the twelve months before the wedding. A month that has begun is not over. */
 export function elapsedMonths(day: string, today: string): number {
   const to = new Date(day);
   const from = new Date(today);

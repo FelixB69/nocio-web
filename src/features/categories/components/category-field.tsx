@@ -17,7 +17,6 @@ interface CategoryFieldProps {
   readonly onChange: (category: Category | null) => void;
 }
 
-/** Contains a form: must stay outside any other form. */
 export function CategoryField({ id, value, onChange }: CategoryFieldProps) {
   const { categories = [] } = useCategories();
   const { create } = useCategoryActions();

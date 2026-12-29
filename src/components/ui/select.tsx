@@ -11,7 +11,6 @@ interface SelectProps {
   readonly children: ReactNode;
 }
 
-/** Radix rather than a native `<select>`: Escape on its open list could also close a dialog. */
 export function Select({ ref, id, value, onValueChange, children }: SelectProps) {
   return (
     <SelectPrimitive.Root value={value} onValueChange={onValueChange}>

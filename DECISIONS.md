@@ -7,7 +7,7 @@ Choix faits quand le cahier des charges laissait la question ouverte.
 - **TypeScript 5.9** : `openapi-typescript` exige la version 5.
 - **Thème clair uniquement** : aucun thème sombre n'est demandé. Les couleurs sont des variables CSS, un second thème reste possible.
 - **`networkMode: 'always'`** : TanStack Query met sinon les requêtes en pause hors ligne, sans erreur ni rollback, alors que l'API peut être locale.
-- **Messages d'erreur** : ceux de l'API sont en français et affichés tels quels.
+- **Messages d'erreur** : l'API et Better Auth répondent en anglais, avec un `code`. `src/lib/api/error-messages.ts` donne le texte français de chaque code. Un code absent de cette table affiche un message général, jamais l'anglais.
 
 ## Phase 7 : tableau
 
@@ -40,7 +40,6 @@ Choix faits quand le cahier des charges laissait la question ouverte.
 - **Email à confirmer** : l'inscription, ou une connexion avant la confirmation, affiche « Confirmez votre email » avec un bouton pour renvoyer le lien. Le lien ramène sur `/connexion?confirmation=1`, avec `error` s'il a expiré ou s'il est faux.
 - **Mot de passe oublié** : `/mot-de-passe-oublie` envoie un lien vers `/nouveau-mot-de-passe`. La réponse est la même si l'email n'a pas de compte.
 - **Email déjà utilisé** : le formulaire d'inscription ne le dit pas, l'API non plus. Le propriétaire de l'adresse est prévenu par email.
-- **Erreurs de Better Auth** : elles sont en anglais, `auth-errors.ts` les traduit à partir du code.
 
 ## Direction artistique
 
@@ -80,3 +79,15 @@ Choix d'application, quand la direction artistique ne dit rien :
 
 - **Export statique, pas de serveur Next** : tout le rendu se fait dans le navigateur et l'API contrôle les accès. Un serveur Node n'apporterait rien et consommerait de la mémoire.
 - **Sans `cacheComponents` ni `partialPrefetching`** : Next refuse l'export statique avec ces options.
+
+## Pièges
+
+Le code ne contient aucun commentaire : ce qui surprend est expliqué ici.
+
+- **Formulaire de connexion en `method="post"`** : envoyé avant que React soit prêt, il mettrait sinon le mot de passe dans l'URL.
+- **Radix plutôt que `<dialog>` et `<select>`** : un `<dialog>` recouvre les notifications et les rend inertes ; Échap sur un `<select>` ouvert peut aussi fermer la fenêtre.
+- **Échap dans le formulaire de catégorie** : Radix écoute le document avant React. Le formulaire ne peut pas l'arrêter seul, d'où `keepDialogOpenOnEscape`. Il ne doit jamais être placé dans un autre formulaire.
+- **Opérations du tableau** : appliquées deux fois, elles doivent donner le même résultat, car une écriture en cours peut être rejouée sur des données qui la contiennent déjà.
+- **Colonnes du tableau** : `relative` empêche les textes `sr-only` d'élargir la page. L'accroche au défilement est coupée pendant un déplacement, elle gêne le défilement automatique.
+- **Notification « Annuler »** : elle se ferme avec la requête et non selon son propre délai, que Sonner met en pause au survol.
+- **`!` dans les classes de Sonner** : ses styles sont hors des couches CSS, rien d'autre ne les remplace.
