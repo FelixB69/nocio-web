@@ -10,6 +10,7 @@ const MESSAGES: Partial<Record<string, string>> = {
   'TICKET.NOT_FOUND': "Ce ticket n'existe plus.",
   'TICKET.TITLE_REQUIRED': 'Donnez un titre au ticket.',
   'TICKET.TITLE_TOO_LONG': 'Ce titre est trop long. Raccourcissez-le, puis réessayez.',
+  'TICKET.INVALID_DUE_DATE': "Cette date n'existe pas. Choisissez-en une autre.",
   'TICKET.INVALID_POSITION': "Cette place n'existe pas dans la colonne.",
 
   'CATEGORY.NOT_FOUND': "Cette catégorie n'existe plus.",

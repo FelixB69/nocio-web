@@ -11,18 +11,18 @@ import { cn } from '@/lib/utils';
 import { COLUMN_TICKET_HOVERS, ticketButtonId } from '../lib/columns';
 import type { DropData } from '../lib/drag-and-drop';
 import { isTemporary } from '../lib/pending-operations';
+import { DueDateLabel } from './due-date-label';
 
 const CONTROL_CLASS =
   'btn relative z-10 -my-1 btn-square btn-ghost btn-xs text-secondary transition-opacity group-hover:opacity-100 focus-visible:opacity-100 aria-expanded:opacity-100 pointer-fine:opacity-0';
 
 interface TicketCardProps {
   readonly ticket: Ticket;
-  readonly draggable: boolean;
   readonly onEdit: (ticket: Ticket) => void;
   readonly onDelete: (ticket: Ticket) => void;
 }
 
-export function TicketCard({ ticket, draggable, onEdit, onDelete }: TicketCardProps) {
+export function TicketCard({ ticket, onEdit, onDelete }: TicketCardProps) {
   const saving = isTemporary(ticket.id);
   const {
     setNodeRef,
@@ -35,7 +35,7 @@ export function TicketCard({ ticket, draggable, onEdit, onDelete }: TicketCardPr
   } = useSortable({
     id: ticket.id,
     data: { status: ticket.status, ticket } satisfies DropData,
-    disabled: !draggable || saving,
+    disabled: saving,
   });
 
   return (
@@ -44,7 +44,7 @@ export function TicketCard({ ticket, draggable, onEdit, onDelete }: TicketCardPr
       style={{ transform: CSS.Translate.toString(transform), transition }}
       className={cn(
         'touch-manipulation border-b select-none [-webkit-touch-callout:none] last:border-b-0',
-        draggable && !saving && 'cursor-grab',
+        !saving && 'cursor-grab',
         isDragging && 'opacity-40',
       )}
       {...listeners}
@@ -65,18 +65,16 @@ export function TicketCard({ ticket, draggable, onEdit, onDelete }: TicketCardPr
           </button>
         }
         handle={
-          draggable && (
-            <button
-              ref={setActivatorNodeRef}
-              type="button"
-              {...attributes}
-              disabled={saving}
-              aria-label={`Déplacer « ${ticket.title} »`}
-              className={cn(CONTROL_CLASS, 'cursor-grab pointer-coarse:not-focus-visible:sr-only')}
-            >
-              <GripVertical className="size-4" aria-hidden />
-            </button>
-          )
+          <button
+            ref={setActivatorNodeRef}
+            type="button"
+            {...attributes}
+            disabled={saving}
+            aria-label={`Déplacer « ${ticket.title} »`}
+            className={cn(CONTROL_CLASS, 'cursor-grab pointer-coarse:not-focus-visible:sr-only')}
+          >
+            <GripVertical className="size-4" aria-hidden />
+          </button>
         }
         menu={
           <DropdownMenu
@@ -140,6 +138,7 @@ function TicketCardLayout({
     >
       <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
         <h3 className="font-semibold wrap-anywhere">{title}</h3>
+        {ticket.dueDate && <DueDateLabel dueDate={ticket.dueDate} status={ticket.status} />}
         {ticket.description && (
           <p className="line-clamp-2 text-sm wrap-anywhere text-secondary">{ticket.description}</p>
         )}

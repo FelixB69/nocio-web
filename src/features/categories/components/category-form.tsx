@@ -5,6 +5,7 @@ import { Check } from 'lucide-react';
 import { useId } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { fieldControlProps, FormField } from '@/components/form-field';
+import { ownEscape } from '@/components/ui/dialog';
 import { UNKNOWN_ERROR } from '@/lib/api/error-messages';
 import type { Category, CategoryColor } from '@/lib/api/types';
 import { ApiError } from '@/lib/api/unwrap';
@@ -12,11 +13,6 @@ import { cn } from '@/lib/utils';
 import { firstUnusedColor } from '../lib/categories';
 import { CATEGORY_COLORS } from '../lib/category-colors';
 import { createCategoryFormSchema, type CategoryFormValues } from '../schemas/category-form.schema';
-
-export function keepDialogOpenOnEscape(event: KeyboardEvent): void {
-  const target = event.target as Element | null;
-  if (target?.closest('[data-category-form]')) event.preventDefault();
-}
 
 interface CategoryFormProps {
   readonly categories: Category[];
@@ -54,7 +50,7 @@ export function CategoryForm({ categories, category, onSubmit, onCancel }: Categ
       onKeyDown={(event) => {
         if (event.key === 'Escape') onCancel();
       }}
-      data-category-form
+      {...ownEscape}
       noValidate
       aria-label={category ? `Modifier « ${category.name} »` : 'Nouvelle catégorie'}
       className="flex flex-col gap-4 rounded-box bg-neutral p-4"

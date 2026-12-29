@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   addTicket,
+  filterTickets,
   moveTicket,
   removeTickets,
   toServerPosition,
@@ -43,13 +44,23 @@ describe('moveTicket', () => {
 });
 
 describe('addTicket', () => {
-  const ticket = { id: 'new', title: 'New', description: null, category: venue };
+  const ticket = {
+    id: 'new',
+    title: 'New',
+    description: null,
+    dueDate: '2027-01-14',
+    category: venue,
+  };
 
   it('should add the ticket at the bottom of TODO, given a new one', () => {
     const board = addTicket(aBoard({ TODO: ['a'] }), ticket);
 
     expect(idsOf(board).TODO).toEqual(['a', 'new']);
-    expect(board.columns[0]!.tickets[1]).toMatchObject({ title: 'New', category: venue });
+    expect(board.columns[0]!.tickets[1]).toMatchObject({
+      title: 'New',
+      dueDate: '2027-01-14',
+      category: venue,
+    });
   });
 
   it('should not add it twice, given a ticket the server already returned', () => {
@@ -66,6 +77,17 @@ describe('updateTicket', () => {
     expect(board.columns[0]!.tickets.map(({ title, category }) => [title, category])).toEqual([
       ['a', null],
       ['b', music],
+    ]);
+  });
+});
+
+describe('filterTickets', () => {
+  it('should keep the positions of the whole column, given a hidden ticket in between', () => {
+    const board = filterTickets(aBoard({ TODO: ['a', 'b', 'c'] }), ({ id }) => id !== 'b');
+
+    expect(board.columns[0]!.tickets.map(({ id, position }) => [id, position])).toEqual([
+      ['a', 0],
+      ['c', 2],
     ]);
   });
 });

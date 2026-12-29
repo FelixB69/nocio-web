@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { aBoard, idsOf, music, venue } from '@/features/board/lib/__tests/fixtures';
+import { aBoard, music, venue } from '@/features/board/lib/__tests/fixtures';
 import { applyOperation, type BoardOperation } from '@/features/board/lib/pending-operations';
-import { applyToCategories, filterByCategory, firstUnusedColor, sameName } from '../categories';
+import { applyToCategories, firstUnusedColor, sameName } from '../categories';
 
 const board = aBoard({ TODO: ['a', 'b'], DONE: ['c'] }, { a: venue, b: music, c: venue });
 const categoriesOf = (operation: BoardOperation) =>
@@ -46,23 +46,6 @@ describe('applyToCategories', () => {
     const categories = [venue, music];
 
     expect(applyToCategories(categories, { type: 'delete-ticket', id: 'a' })).toBe(categories);
-  });
-});
-
-describe('filterByCategory', () => {
-  it('should keep the tickets of the category in the three columns, given a filter', () => {
-    const filtered = filterByCategory(board, 'venue');
-
-    expect(filtered.columns.map(({ tickets }) => tickets.map(({ id }) => id))).toEqual([
-      ['a'],
-      [],
-      ['c'],
-    ]);
-  });
-
-  it('should return the board as is, given no filter', () => {
-    expect(filterByCategory(board, null)).toBe(board);
-    expect(idsOf(board).TODO).toEqual(['a', 'b']);
   });
 });
 

@@ -141,7 +141,7 @@ export interface paths {
     delete: operations['deleteTicket'];
     options?: never;
     head?: never;
-    /** Change the title, the description or the category */
+    /** Change the title, the description, the due date or the category */
     patch: operations['updateTicket'];
     trace?: never;
   };
@@ -295,6 +295,11 @@ export interface components {
       /** @example Réserver la salle */
       title: string;
       description: string | null;
+      /**
+       * Format: date
+       * @example 2027-01-14
+       */
+      dueDate: string | null;
       status: components['schemas']['TicketStatus'];
       /** @description Index in the column */
       position: number;
@@ -316,12 +321,22 @@ export interface components {
     CreateTicketRequest: {
       title: string;
       description?: string | null;
+      /**
+       * Format: date
+       * @example 2027-01-14
+       */
+      dueDate?: string | null;
       /** Format: uuid */
       categoryId?: string | null;
     };
     UpdateTicketRequest: {
       title?: string;
       description?: string | null;
+      /**
+       * Format: date
+       * @example 2027-01-14
+       */
+      dueDate?: string | null;
       /** Format: uuid */
       categoryId?: string | null;
     };

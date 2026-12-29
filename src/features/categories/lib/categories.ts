@@ -1,5 +1,5 @@
 import type { BoardOperation } from '@/features/board/lib/pending-operations';
-import type { Board, Category, CategoryColor } from '@/lib/api/types';
+import type { Category, CategoryColor } from '@/lib/api/types';
 import { CATEGORY_COLORS } from './category-colors';
 
 export const sortByName = (categories: Category[]) =>
@@ -18,17 +18,6 @@ export function applyToCategories(categories: Category[], operation: BoardOperat
     default:
       return categories;
   }
-}
-
-export function filterByCategory(board: Board, categoryId: string | null): Board {
-  if (categoryId === null) return board;
-  return {
-    ...board,
-    columns: board.columns.map((column) => ({
-      ...column,
-      tickets: column.tickets.filter((ticket) => ticket.category?.id === categoryId),
-    })),
-  };
 }
 
 export const sameName = (left: string, right: string) =>

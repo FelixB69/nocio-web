@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { daysUntil, formatDate, formatDay, toDay, toLocalDate } from '../days';
+import { daysUntil, formatDate, formatDay, formatNumericDate, toDay, toLocalDate } from '../days';
 
 describe('daysUntil', () => {
   it.each([
@@ -25,6 +25,12 @@ describe('formatDay', () => {
 describe('formatDate', () => {
   it('should leave the weekday out, given the first of a month', () => {
     expect(formatDate('2027-05-01')).toBe('1er mai 2027');
+  });
+});
+
+describe('formatNumericDate', () => {
+  it('should write the day first and keep the zeros, given a day', () => {
+    expect(formatNumericDate('2027-03-01')).toBe('01/03/2027');
   });
 });
 

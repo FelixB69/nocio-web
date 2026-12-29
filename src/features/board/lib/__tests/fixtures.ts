@@ -15,6 +15,7 @@ export function aBoard(
         id,
         title: id,
         description: null,
+        dueDate: null,
         status,
         position,
         category: categories[id] ?? null,

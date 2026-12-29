@@ -13,10 +13,9 @@ import {
   type DragOverEvent,
 } from '@dnd-kit/core';
 import { useId, useState, type ReactNode } from 'react';
-import { filterByCategory } from '@/features/categories/lib/categories';
 import type { Board, MoveTicketInput, Ticket, TicketStatus } from '@/lib/api/types';
 import { cn } from '@/lib/utils';
-import { findTicket, moveTicket, ticketsOf } from '../lib/board-operations';
+import { filterTickets, findTicket, moveTicket, ticketsOf } from '../lib/board-operations';
 import {
   createAnnouncements,
   detectCollision,
@@ -29,8 +28,7 @@ import { TicketCardOverlay } from './ticket-card';
 
 interface BoardColumnsProps {
   readonly board: Board;
-  readonly categoryId: string | null;
-  readonly draggable: boolean;
+  readonly isShown: (ticket: Ticket) => boolean;
   readonly emptyStates: Record<TicketStatus, ReactNode>;
   readonly onMove: (id: string, target: MoveTicketInput) => void;
   readonly onEdit: (ticket: Ticket) => void;
@@ -45,8 +43,7 @@ interface Drag {
 
 export function BoardColumns({
   board,
-  categoryId,
-  draggable,
+  isShown,
   emptyStates,
   onMove,
   onEdit,
@@ -55,6 +52,7 @@ export function BoardColumns({
   const [drag, setDrag] = useState<Drag | null>(null);
   if (drag?.droppedOn && drag.droppedOn !== board) setDrag(null);
   const shown = drag?.board ?? board;
+  const visible = filterTickets(shown, (ticket) => ticket.id === drag?.id || isShown(ticket));
   const activeTicket = drag && !drag.droppedOn ? findTicket(drag.board, drag.id) : undefined;
 
   const sensors = useSensors(
@@ -89,7 +87,7 @@ export function BoardColumns({
       collisionDetection={detectCollision}
       measuring={{ droppable: { strategy: MeasuringStrategy.Always } }}
       accessibility={{
-        announcements: createAnnouncements(shown),
+        announcements: createAnnouncements(visible),
         screenReaderInstructions: { draggable: DRAG_INSTRUCTIONS },
       }}
       onDragStart={({ active }) => setDrag({ id: String(active.id), board })}
@@ -103,13 +101,12 @@ export function BoardColumns({
           !activeTicket && 'snap-x snap-mandatory scroll-px-4',
         )}
       >
-        {filterByCategory(shown, categoryId).columns.map(({ status, tickets }) => (
+        {visible.columns.map(({ status, tickets }) => (
           <BoardColumn
             key={status}
             status={status}
             tickets={tickets}
             total={ticketsOf(shown, status).length}
-            draggable={draggable}
             highlighted={activeTicket?.status === status}
             emptyState={emptyStates[status]}
             onEdit={onEdit}

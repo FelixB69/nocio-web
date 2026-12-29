@@ -2,10 +2,10 @@
 
 import { Pencil, Trash2 } from 'lucide-react';
 import { useRef, useState } from 'react';
-import { Dialog, DialogCloseButton } from '@/components/ui/dialog';
+import { Dialog, DialogCloseButton, keepDialogOpenOnEscape } from '@/components/ui/dialog';
 import type { Board, Category } from '@/lib/api/types';
 import { useCategoryActions } from '../hooks/use-category-actions';
-import { CategoryForm, keepDialogOpenOnEscape } from './category-form';
+import { CategoryForm } from './category-form';
 import { CategoryDot } from './category-label';
 
 interface CategoryManagerProps {

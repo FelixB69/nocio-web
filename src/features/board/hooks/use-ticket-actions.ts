@@ -9,6 +9,7 @@ import { useBoardWrite } from './use-board-write';
 export interface TicketValues {
   readonly title: string;
   readonly description: string | null;
+  readonly dueDate: string | null;
   readonly category: Category | null;
 }
 
@@ -16,22 +17,23 @@ export function useTicketActions() {
   const write = useBoardWrite();
 
   const create = useCallback(
-    ({ title, description, category }: TicketValues) =>
+    ({ title, description, dueDate, category }: TicketValues) =>
       write({
         type: 'create-ticket',
         temporaryId: newTemporaryId(),
-        input: { title, description, categoryId: category?.id ?? null },
+        input: { title, description, dueDate, categoryId: category?.id ?? null },
         category,
       }),
     [write],
   );
 
   const update = useCallback(
-    (ticket: Ticket, { title, description, category }: TicketValues) => {
+    (ticket: Ticket, { title, description, dueDate, category }: TicketValues) => {
       const categoryChanged = category?.id !== ticket.category?.id;
       const input: UpdateTicketInput = {
         ...(title !== ticket.title && { title }),
         ...(description !== ticket.description && { description }),
+        ...(dueDate !== ticket.dueDate && { dueDate }),
         ...(categoryChanged && { categoryId: category?.id ?? null }),
       };
       if (Object.keys(input).length === 0) return;

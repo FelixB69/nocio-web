@@ -2,7 +2,7 @@ import type { Board, Ticket } from '@/lib/api/types';
 import { ticketsOf } from './board-operations';
 import { columnHeadingId, ticketButtonId } from './columns';
 
-export function focusAfterDeletion(shownBoard: Board, { id, status }: Ticket): void {
+export function focusNextTicket(shownBoard: Board, { id, status }: Ticket): void {
   const column = ticketsOf(shownBoard, status);
   const index = column.findIndex((ticket) => ticket.id === id);
   const next = column[index + 1] ?? column[index - 1];

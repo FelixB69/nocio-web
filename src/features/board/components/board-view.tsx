@@ -1,18 +1,21 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import { LoadError, StaleNotice } from '@/components/load-error';
-import { CategoryFilter } from '@/features/categories/components/category-filter';
 import { CategoryManager } from '@/features/categories/components/category-manager';
 import { useCategories } from '@/features/categories/hooks/use-categories';
-import { useCategoryFilter } from '@/features/categories/hooks/use-category-filter';
-import { filterByCategory } from '@/features/categories/lib/categories';
-import type { Ticket } from '@/lib/api/types';
+import type { Category, MoveTicketInput, Ticket, TicketStatus } from '@/lib/api/types';
+import { useSearchParam } from '@/lib/use-search-param';
+import { useToday } from '@/lib/use-today';
 import { useBoard } from '../hooks/use-board';
 import { useTicketActions, type TicketValues } from '../hooks/use-ticket-actions';
-import { focusAfterDeletion } from '../lib/focus';
+import { filterTickets, findTicket } from '../lib/board-operations';
+import { isLate } from '../lib/due-date';
+import { focusNextTicket } from '../lib/focus';
+import { matchesFilter } from '../lib/ticket-filter';
 import { BoardColumns } from './board-columns';
+import { BoardFilters } from './board-filters';
 import { BoardHeader } from './board-header';
 import { BoardSkeleton } from './board-skeleton';
 import { BoardSummary } from './board-summary';
@@ -26,13 +29,16 @@ interface Editor {
 export function BoardView() {
   const { board, serverBoard, isError, isFetching, refetch } = useBoard();
   const { categories, isError: categoriesFailed } = useCategories();
-  const [filterId, setFilterId] = useCategoryFilter();
+  const [categoryId, setCategoryId] = useSearchParam('categorie');
+  const [late, setLate] = useSearchParam('retard');
+  const today = useToday();
   const actions = useTicketActions();
   const [editor, setEditor] = useState<Editor>({ open: false });
   const [managing, setManaging] = useState(false);
 
-  const filter = categories?.find(({ id }) => id === filterId) ?? null;
-  const filterLoading = filterId !== null && !categories && !categoriesFailed;
+  const category = categories?.find(({ id }) => id === categoryId) ?? null;
+  const lateOnly = late !== null;
+  const filterLoading = categoryId !== null && !categories && !categoriesFailed;
   const retry = { retrying: isFetching, onRetry: () => void refetch() };
 
   if (!board || !serverBoard || filterLoading) {
@@ -53,17 +59,34 @@ export function BoardView() {
     );
   }
 
+  const filter = { categoryId: category?.id ?? null, lateOnly };
+  const isShown = (ticket: Ticket) => matchesFilter(ticket, filter, today);
+  const hasLate = board.columns.some(({ tickets }) =>
+    tickets.some((ticket) => isLate(ticket, today)),
+  );
+  const filtered = category !== null || lateOnly;
+
   const openNew = () => setEditor({ open: true });
   const submit = (values: TicketValues) => {
     if (editor.ticket) return actions.update(editor.ticket, values);
     actions.create(values);
-    if (filter && values.category?.id !== filter.id) {
-      toast.success('Ticket créé', { description: `Le filtre « ${filter.name} » le masque.` });
+    const hiddenByCategory = category !== null && values.category?.id !== category.id;
+    const hiddenByLate = lateOnly && !isLate({ dueDate: values.dueDate, status: 'TODO' }, today);
+    if (hiddenByCategory || hiddenByLate) {
+      const name = hiddenByCategory ? category.name : 'En retard';
+      toast.success('Ticket créé', { description: `Le filtre « ${name} » le masque.` });
     }
   };
   const remove = (ticket: Ticket) => {
     actions.remove(ticket);
-    focusAfterDeletion(filterByCategory(board, filter?.id ?? null), ticket);
+    focusNextTicket(filterTickets(board, isShown), ticket);
+  };
+  const move = (id: string, target: MoveTicketInput) => {
+    actions.move(serverBoard, board, id, target);
+    const ticket = findTicket(board, id);
+    if (ticket && !isShown({ ...ticket, status: target.status })) {
+      focusNextTicket(filterTickets(board, isShown), ticket);
+    }
   };
 
   return (
@@ -76,36 +99,19 @@ export function BoardView() {
             Nocio ne répond pas : ce tableau n&apos;est peut-être plus à jour.
           </StaleNotice>
         )}
-        <CategoryFilter categories={categories ?? []} active={filter} onChange={setFilterId} />
-        <p role="status" className="px-6 text-sm text-secondary empty:hidden">
-          {filter && 'Pour déplacer des tickets, affichez toutes les catégories.'}
-        </p>
-
+        <BoardFilters
+          categories={categories ?? []}
+          category={category}
+          hasLate={hasLate}
+          lateOnly={lateOnly}
+          onCategoryChange={setCategoryId}
+          onLateOnlyChange={(next) => setLate(next ? '1' : null)}
+        />
         <BoardColumns
           board={board}
-          categoryId={filter?.id ?? null}
-          draggable={filter === null}
-          emptyStates={
-            filter
-              ? {
-                  TODO: `Aucun ticket « ${filter.name} » à faire.`,
-                  IN_PROGRESS: `Aucun ticket « ${filter.name} » en cours.`,
-                  DONE: `Aucun ticket « ${filter.name} » réalisé.`,
-                }
-              : {
-                  TODO: (
-                    <div className="flex flex-col items-start gap-3">
-                      <p>Rien à faire pour l&apos;instant. Par quoi voulez-vous commencer ?</p>
-                      <button type="button" className="btn btn-neutral" onClick={openNew}>
-                        Créer un ticket
-                      </button>
-                    </div>
-                  ),
-                  IN_PROGRESS: 'Déplacez ici un ticket dès que vous vous en occupez.',
-                  DONE: 'Les tickets terminés arrivent ici.',
-                }
-          }
-          onMove={(id, target) => actions.move(serverBoard, board, id, target)}
+          isShown={isShown}
+          emptyStates={filtered ? describeEmptyColumns(category, lateOnly) : firstSteps(openNew)}
+          onMove={move}
           onEdit={(ticket) => setEditor({ open: true, ticket })}
           onDelete={remove}
         />
@@ -113,7 +119,7 @@ export function BoardView() {
 
       <TicketDialog
         {...editor}
-        defaultCategory={filter}
+        defaultCategory={category}
         onClose={() => setEditor((current) => ({ ...current, open: false }))}
         onSubmit={submit}
         onDelete={remove}
@@ -126,4 +132,34 @@ export function BoardView() {
       />
     </>
   );
+}
+
+function describeEmptyColumns(
+  category: Category | null,
+  lateOnly: boolean,
+): Record<TicketStatus, ReactNode> {
+  const none = category ? `Aucun ticket « ${category.name} »` : 'Aucun ticket';
+  if (lateOnly) {
+    return {
+      TODO: `${none} en retard.`,
+      IN_PROGRESS: `${none} en retard.`,
+      DONE: "Un ticket réalisé n'est plus en retard.",
+    };
+  }
+  return { TODO: `${none} à faire.`, IN_PROGRESS: `${none} en cours.`, DONE: `${none} réalisé.` };
+}
+
+function firstSteps(onNewTicket: () => void): Record<TicketStatus, ReactNode> {
+  return {
+    TODO: (
+      <div className="flex flex-col items-start gap-3">
+        <p>Rien à faire pour l&apos;instant. Par quoi voulez-vous commencer ?</p>
+        <button type="button" className="btn btn-neutral" onClick={onNewTicket}>
+          Créer un ticket
+        </button>
+      </div>
+    ),
+    IN_PROGRESS: 'Déplacez ici un ticket dès que vous vous en occupez.',
+    DONE: 'Les tickets terminés arrivent ici.',
+  };
 }

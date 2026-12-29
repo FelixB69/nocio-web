@@ -30,3 +30,7 @@ export function formatDate(day: string): string {
 export function formatDay(day: string): string {
   return `${weekdayFormat.format(new Date(day))} ${formatDate(day)}`;
 }
+
+export function formatNumericDate(day: string): string {
+  return day.split('-').reverse().join('/');
+}

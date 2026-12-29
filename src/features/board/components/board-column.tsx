@@ -13,7 +13,6 @@ interface BoardColumnProps {
   readonly status: TicketStatus;
   readonly tickets: Ticket[];
   readonly total: number;
-  readonly draggable: boolean;
   readonly highlighted: boolean;
   readonly emptyState: ReactNode;
   readonly onEdit: (ticket: Ticket) => void;
@@ -24,7 +23,6 @@ export function BoardColumn({
   status,
   tickets,
   total,
-  draggable,
   highlighted,
   emptyState,
   onEdit,
@@ -33,7 +31,6 @@ export function BoardColumn({
   const { setNodeRef } = useDroppable({
     id: `column-${status}`,
     data: { status } satisfies DropData,
-    disabled: !draggable,
   });
 
   return (
@@ -67,18 +64,11 @@ export function BoardColumn({
         id={status}
         items={tickets.map(({ id }) => id)}
         strategy={verticalListSortingStrategy}
-        disabled={!draggable}
       >
         {tickets.length > 0 ? (
           <ul className="flex flex-col rounded-box bg-base-100">
             {tickets.map((ticket) => (
-              <TicketCard
-                key={ticket.id}
-                ticket={ticket}
-                draggable={draggable}
-                onEdit={onEdit}
-                onDelete={onDelete}
-              />
+              <TicketCard key={ticket.id} ticket={ticket} onEdit={onEdit} onDelete={onDelete} />
             ))}
           </ul>
         ) : (

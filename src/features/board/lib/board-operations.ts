@@ -1,7 +1,7 @@
 import type { Board, Category, MoveTicketInput, Ticket, TicketStatus } from '@/lib/api/types';
 
-export type NewTicket = Pick<Ticket, 'id' | 'title' | 'description' | 'category'>;
-export type TicketChanges = Partial<Pick<Ticket, 'title' | 'description' | 'category'>>;
+export type NewTicket = Pick<Ticket, 'id' | 'title' | 'description' | 'dueDate' | 'category'>;
+export type TicketChanges = Partial<Pick<Ticket, 'title' | 'description' | 'dueDate' | 'category'>>;
 
 export function findTicket(board: Board, id: string): Ticket | undefined {
   return board.columns.flatMap(({ tickets }) => tickets).find((ticket) => ticket.id === id);
@@ -9,6 +9,13 @@ export function findTicket(board: Board, id: string): Ticket | undefined {
 
 export function ticketsOf(board: Board, status: TicketStatus): Ticket[] {
   return board.columns.find((column) => column.status === status)?.tickets ?? [];
+}
+
+export function filterTickets(board: Board, keep: (ticket: Ticket) => boolean): Board {
+  return {
+    ...board,
+    columns: board.columns.map((column) => ({ ...column, tickets: column.tickets.filter(keep) })),
+  };
 }
 
 export function addTicket(board: Board, ticket: NewTicket): Board {

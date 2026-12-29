@@ -4,12 +4,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useId, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { fieldControlProps, FormField } from '@/components/form-field';
-import { Dialog } from '@/components/ui/dialog';
+import { Dialog, keepDialogOpenOnEscape } from '@/components/ui/dialog';
 import { CategoryField } from '@/features/categories/components/category-field';
-import { keepDialogOpenOnEscape } from '@/features/categories/components/category-form';
 import type { Category, Ticket } from '@/lib/api/types';
 import type { TicketValues } from '../hooks/use-ticket-actions';
 import { ticketFormSchema, type TicketFormValues } from '../schemas/ticket-form.schema';
+import { DueDateField } from './due-date-field';
 
 interface TicketDialogProps {
   readonly open: boolean;
@@ -51,10 +51,11 @@ function TicketForm({
     defaultValues: { title: ticket?.title ?? '', description: ticket?.description ?? '' },
   });
   const { errors } = formState;
+  const [dueDate, setDueDate] = useState(ticket?.dueDate ?? null);
   const [category, setCategory] = useState(ticket ? ticket.category : defaultCategory);
 
   const submit = handleSubmit(({ title, description }) => {
-    onSubmit({ title, description: description || null, category });
+    onSubmit({ title, description: description || null, dueDate, category });
     onClose();
   });
 
@@ -79,6 +80,7 @@ function TicketForm({
         </FormField>
       </form>
 
+      <DueDateField id={`${id}-due-date`} value={dueDate} onChange={setDueDate} />
       <CategoryField id={`${id}-category`} value={category} onChange={setCategory} />
 
       <footer className="modal-action mt-0 flex-wrap max-sm:gap-1">

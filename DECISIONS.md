@@ -28,7 +28,18 @@ Choix faits quand le cahier des charges laissait la question ouverte.
 - **Filtre** : une seule catégorie à la fois, dans `?categorie=<id>`. Une catégorie inconnue ne filtre rien.
 - **Nouveau ticket sous un filtre** : la catégorie filtrée est présélectionnée. Si l'on en choisit une autre, un toast signale que le filtre masque le ticket.
 - **Compteurs sous un filtre** : « 1 sur 6 », pour ne pas faire croire que la colonne est vide.
+- **Déplacer un ticket sous un filtre** : il se place juste à côté du ticket visible sur lequel on le dépose, les tickets masqués ne bougent pas entre eux. Dans une colonne sans ticket visible, il va en bas. Pendant le geste, il reste affiché même si le filtre va le masquer ; ensuite, le focus passe au ticket suivant de sa colonne de départ.
 - **Couleurs** : jamais la seule information, chaque pastille est accompagnée d'un nom.
+
+## Échéances
+
+- **Un jour sans heure, facultatif.** Contrairement à la date du mariage, un jour passé se choisit : on doit pouvoir modifier un ticket en retard.
+- **« En retard » se calcule dans le navigateur**, avec la date de l'appareil. Un ticket réalisé n'est jamais en retard, il garde sa date en gris.
+- **Sur la carte** : « Aujourd'hui », « Demain », sinon la date au format 14/01/2027, suivie du retard en jours s'il y en a un.
+- **Filtre « En retard »**, dans `?retard=1` : il se cumule avec une catégorie. Le bouton n'apparaît que s'il y a un ticket en retard, ou si le filtre est actif.
+- **L'ordre des colonnes reste manuel** : une échéance ne déplace pas le ticket.
+- **Calendrier déplié dans la fenêtre**, comme la création d'une catégorie : pas de deuxième fenêtre par-dessus. Il défile pour être visible en entier. Choisir un jour le referme.
+- **`src/components/calendar.tsx`** sert aussi à la date du mariage. `firstDay` bloque les jours d'avant, `monthsAhead` fait commencer par le choix du mois.
 
 ## Connexion et mariage
 
@@ -103,7 +114,8 @@ Le code ne contient aucun commentaire : ce qui surprend est expliqué ici.
 
 - **Formulaire de connexion en `method="post"`** : envoyé avant que React soit prêt, il mettrait sinon le mot de passe dans l'URL.
 - **Radix plutôt que `<dialog>` et `<select>`** : un `<dialog>` recouvre les notifications et les rend inertes ; Échap sur un `<select>` ouvert peut aussi fermer la fenêtre.
-- **Échap dans le formulaire de catégorie** : Radix écoute le document avant React. Le formulaire ne peut pas l'arrêter seul, d'où `keepDialogOpenOnEscape`. Il ne doit jamais être placé dans un autre formulaire.
+- **Échap dans le formulaire de catégorie et le calendrier d'un ticket** : Radix écoute le document avant React. Ils ne peuvent pas l'arrêter seuls, d'où `ownEscape` sur l'élément et `keepDialogOpenOnEscape` sur la fenêtre.
+- **Formulaire de catégorie** : il ne doit jamais être placé dans un autre formulaire.
 - **Opérations du tableau** : appliquées deux fois, elles doivent donner le même résultat, car une écriture en cours peut être rejouée sur des données qui la contiennent déjà.
 - **Colonnes du tableau** : `relative` empêche les textes `sr-only` d'élargir la page. L'accroche au défilement est coupée pendant un déplacement, elle gêne le défilement automatique.
 - **Notification « Annuler »** : elle se ferme avec la requête et non selon son propre délai, que Sonner met en pause au survol.

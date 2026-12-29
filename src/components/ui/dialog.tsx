@@ -4,6 +4,13 @@ import { X } from 'lucide-react';
 import { Dialog as DialogPrimitive } from 'radix-ui';
 import type { ComponentProps } from 'react';
 
+export const ownEscape = { 'data-own-escape': true };
+
+export function keepDialogOpenOnEscape(event: KeyboardEvent): void {
+  const target = event.target as Element | null;
+  if (target?.closest('[data-own-escape]')) event.preventDefault();
+}
+
 interface DialogProps extends Pick<
   ComponentProps<typeof DialogPrimitive.Content>,
   'children' | 'onEscapeKeyDown' | 'onInteractOutside'

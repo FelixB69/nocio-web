@@ -50,6 +50,7 @@ export function applyOperation(board: Board, operation: BoardOperation): Board {
         id: createdIds.get(temporaryId) ?? temporaryId,
         title: input.title,
         description: input.description ?? null,
+        dueDate: input.dueDate ?? null,
         category,
       });
     }
@@ -58,6 +59,7 @@ export function applyOperation(board: Board, operation: BoardOperation): Board {
       return updateTicket(board, id, {
         ...(input.title !== undefined && { title: input.title }),
         ...(input.description !== undefined && { description: input.description }),
+        ...(input.dueDate !== undefined && { dueDate: input.dueDate }),
         ...(category !== undefined && { category }),
       });
     }
