@@ -61,8 +61,18 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
+  --color-couple: #f0442e;
+
   --shadow-*: initial;
   --radius-panel: 1.75rem;
+
+  --animate-turn: turn 1.2s var(--ease-out);
+
+  @keyframes turn {
+    from {
+      rotate: -1turn;
+    }
+  }
 
   --default-transition-duration: 150ms;
   --default-transition-timing-function: var(--ease-out);

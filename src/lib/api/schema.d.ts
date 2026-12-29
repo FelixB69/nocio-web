@@ -36,7 +36,8 @@ export interface paths {
     delete?: never;
     options?: never;
     head?: never;
-    patch?: never;
+    /** Change the date of the wedding */
+    patch: operations['updateWedding'];
     trace?: never;
   };
   '/wedding/join': {
@@ -194,10 +195,22 @@ export interface components {
        * @description To share with the partner
        */
       invitationCode: string;
+      /**
+       * Format: date
+       * @example 2027-06-19
+       */
+      date: string | null;
     };
     CreatedResponse: {
       /** Format: uuid */
       id: string;
+    };
+    UpdateWeddingRequest: {
+      /**
+       * Format: date
+       * @example 2027-06-19
+       */
+      date?: string | null;
     };
     JoinWeddingRequest: {
       /** Format: uuid */
@@ -363,6 +376,52 @@ export interface operations {
       };
       /** @description The user already has a wedding */
       409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+    };
+  };
+  updateWedding: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateWeddingRequest'];
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      /** @description The user has no wedding yet */
+      404: {
         headers: {
           [name: string]: unknown;
         };

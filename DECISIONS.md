@@ -47,7 +47,7 @@ Choix faits quand le cahier des charges laissait la question ouverte.
 La référence est `design/DA.md`, dans le dossier parent des deux dépôts. Ses fichiers utiles au site sont copiés ici : logo dans `src/assets`, favicon et icônes dans `src/app` et `public/icons`.
 
 - **Noms des couleurs** : ceux de daisyUI. `primary` et `base-content` sont le vert bouteille, `accent` le lilas, `success` la pistache, `neutral` le fond neutre, `base-200` la nappe, `base-300` les filets, `secondary` le texte secondaire et `error` l'alerte.
-- **Coquelicot** : présent seulement dans le logo, aucun écran ne montre encore les mariés.
+- **Coquelicot** : `couple`, pour les deux dragées des mariés dans le compte à rebours. Ailleurs, il n'est que dans le logo.
 - **Texte sur lilas** : en vert bouteille. Le texte secondaire et l'alerte n'y atteignent pas 4,5:1.
 - **Tailles et graisses** : celles de la direction artistique seulement, les autres classes Tailwind n'existent pas. Les ombres non plus.
 - **Prénoms** : `font-names`, avec un interligne de 1,8.
@@ -62,7 +62,19 @@ Choix d'application, quand la direction artistique ne dit rien :
 - **Couleurs des catégories** : ce sont des données choisies par l'utilisateur, hors direction artistique. Une pastille suffit, sans fond coloré.
 - **Poignée et menu d'un ticket** : visibles au survol ou au focus. Au doigt, le menu reste visible et la poignée, inutile, est masquée.
 - **daisyUI et Radix** : daisyUI n'est que du CSS. Radix, sans style, garde la gestion du focus et du clavier pour la fenêtre, le menu et la liste déroulante.
-- **Mouvement** : 150 à 200 ms, désactivé par `prefers-reduced-motion`.
+- **Mouvement** : 150 à 200 ms, désactivé par `prefers-reduced-motion`. Seule exception : la fleur du compte à rebours.
+
+## Compte à rebours
+
+- **En tête du tableau, sans aplat** : le lilas y ferait concurrence à la colonne « En cours ». L'écran d'accueil de la maquette a aussi besoin de tâches datées, qui n'existent pas encore.
+- **Dragées** : une par mois écoulé sur les douze derniers. Un mois entamé ne compte pas comme écoulé. À plus d'un an du mariage, elles sont toutes claires. Sur la nappe, une dragée claire est lilas.
+- **Calendrier dans la fenêtre plutôt que `<input type="date">`** : le sélecteur du navigateur ne s'habille pas. On choisit le mois puis le jour, car la date est souvent à plus d'un an. `react-day-picker` fournit la grille des jours, son clavier et ses libellés en français ; le reste est à nous.
+- **Jours passés** : ils ne sont pas sélectionnables.
+- **Jours comptés en jours de calendrier**, dans le fuseau de l'appareil. Le compte se met à jour quand on revient sur la page.
+- **Nombre de jours à côté du symbole**, pas au centre : il serait illisible à cette taille.
+- **La fleur fait un tour** quand la date s'affiche, puis au survol. Jamais en continu ni pendant le chargement : la direction artistique exclut le symbole qui tourne comme indicateur de chargement.
+- **Après le mariage** : il compte les jours passés depuis.
+- **`src/lib/symbol.ts`** : repris de `design/symbole.js`. Un test compare son tracé à celui de la maquette.
 
 ## Déploiement
 

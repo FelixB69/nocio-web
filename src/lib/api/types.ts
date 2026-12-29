@@ -3,6 +3,8 @@ import type { components } from './schema';
 type Schemas = components['schemas'];
 
 export type User = Schemas['UserResponse'];
+export type Wedding = Schemas['WeddingResponse'];
+export type UpdateWeddingInput = Schemas['UpdateWeddingRequest'];
 export type Board = Schemas['BoardResponse'];
 export type Ticket = Schemas['TicketResponse'];
 export type TicketStatus = Schemas['TicketStatus'];

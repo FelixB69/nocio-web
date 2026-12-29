@@ -7,6 +7,7 @@ import { CategoryManager } from '@/features/categories/components/category-manag
 import { useCategories } from '@/features/categories/hooks/use-categories';
 import { useCategoryFilter } from '@/features/categories/hooks/use-category-filter';
 import { filterByCategory } from '@/features/categories/lib/categories';
+import { Countdown } from '@/features/wedding/components/countdown';
 import type { Ticket } from '@/lib/api/types';
 import { useBoard } from '../hooks/use-board';
 import { useFlushDeletions } from '../hooks/use-flush-deletions';
@@ -40,6 +41,7 @@ export function BoardView() {
     return (
       <>
         <BoardHeader disabled />
+        <Countdown />
         <main className="pt-5">
           {isError && !board ? <BoardError {...retry} /> : <BoardSkeleton />}
         </main>
@@ -63,6 +65,7 @@ export function BoardView() {
   return (
     <>
       <BoardHeader onNewTicket={openNew} onManageCategories={() => setManaging(true)} />
+      <Countdown />
       <main className="flex flex-col gap-4 pt-5">
         {isError && <StaleBoardNotice {...retry} />}
         <CategoryFilter categories={categories ?? []} active={filter} onChange={setFilterId} />
