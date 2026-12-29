@@ -55,6 +55,9 @@
   --text-4xl: 2.125rem;
   --text-4xl--line-height: 1.1;
   --text-4xl--letter-spacing: -0.02em;
+  --text-countdown: 4.375rem;
+  --text-countdown--line-height: 1;
+  --text-countdown--letter-spacing: -0.02em;
 
   --font-weight-*: initial;
   --font-weight-normal: 400;
@@ -63,6 +66,7 @@
 
   --color-couple: #f0442e;
   --color-inactive: #56705f;
+  --color-free-seat: #ac93dc;
 
   --shadow-*: initial;
   --radius-panel: 1.75rem;

@@ -1,7 +1,9 @@
 import { useCallback, useMemo } from 'react';
+import { toast } from 'sonner';
 import type { Board, Category, MoveTicketInput, Ticket, UpdateTicketInput } from '@/lib/api/types';
+import { UNDO_DELAY_MS } from '@/lib/deferred-deletions';
 import { deleteWithUndo } from '@/lib/delete-with-undo';
-import { toServerPosition } from '../lib/board-operations';
+import { findTicket, ticketsOf, toServerPosition } from '../lib/board-operations';
 import { newTemporaryId } from '../lib/pending-operations';
 import { ticketDeletions } from '../lib/ticket-deletions';
 import { useBoardWrite } from './use-board-write';
@@ -55,6 +57,21 @@ export function useTicketActions() {
     [write],
   );
 
+  const complete = useCallback(
+    (serverBoard: Board, { id, title, ...visible }: Ticket) => {
+      const { status, position } = findTicket(serverBoard, id) ?? visible;
+      const moveTo = (input: MoveTicketInput) => write({ type: 'move-ticket', id, input });
+
+      moveTo({ status: 'DONE', position: ticketsOf(serverBoard, 'DONE').length });
+      toast('Ticket réalisé', {
+        description: title,
+        duration: UNDO_DELAY_MS,
+        action: { label: 'Annuler', onClick: () => moveTo({ status, position }) },
+      });
+    },
+    [write],
+  );
+
   const remove = useCallback(
     ({ id, title }: Ticket) =>
       deleteWithUndo({
@@ -67,5 +84,8 @@ export function useTicketActions() {
     [write],
   );
 
-  return useMemo(() => ({ create, update, move, remove }), [create, update, move, remove]);
+  return useMemo(
+    () => ({ create, update, move, complete, remove }),
+    [create, update, move, complete, remove],
+  );
 }

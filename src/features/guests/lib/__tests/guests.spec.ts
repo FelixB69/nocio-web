@@ -4,6 +4,7 @@ import {
   applyAnswers,
   countByStatus,
   countGuests,
+  describePendingGuests,
   describeNames,
   describeSize,
   filterByStatus,
@@ -37,6 +38,15 @@ describe('countGuests', () => {
 
   it('should count nobody, given an empty list', () => {
     expect(countGuests([])).toBe(0);
+  });
+});
+
+describe('describePendingGuests', () => {
+  it.each([
+    [1, "1 invité n'a pas répondu"],
+    [29, "29 invités n'ont pas répondu"],
+  ])('should agree with the number, given %i', (people, text) => {
+    expect(describePendingGuests(people)).toBe(text);
   });
 });
 

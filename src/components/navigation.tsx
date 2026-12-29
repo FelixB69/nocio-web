@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BoardIcon, GuestsIcon } from './navigation-icons';
+import { BoardIcon, GuestsIcon, HomeIcon } from './navigation-icons';
 
 const LINKS = [
-  { href: '/', label: 'Tableau', Icon: BoardIcon },
+  { href: '/', label: 'Accueil', Icon: HomeIcon },
+  { href: '/tableau', label: 'Tableau', Icon: BoardIcon },
   { href: '/invites', label: 'Invités', Icon: GuestsIcon },
 ];
 

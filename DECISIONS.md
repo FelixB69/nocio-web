@@ -74,17 +74,27 @@ Choix d'application, quand la direction artistique ne dit rien :
 - **daisyUI et Radix** : daisyUI n'est que du CSS. Radix, sans style, garde la gestion du focus et du clavier pour la fenêtre, le menu et la liste déroulante.
 - **Mouvement** : 150 à 200 ms, désactivé par `prefers-reduced-motion`. Seule exception : la fleur du compte à rebours.
 
+## Accueil
+
+- **Adresses** : l'accueil est sur `/`, le tableau sur `/tableau`. La connexion mène donc à l'accueil.
+- **Prénoms** : ceux des comptes liés au mariage, donnés par l'API. Un seul s'affiche tant que l'autre personne n'a pas rejoint le mariage.
+- **« À faire cette semaine »** : les tickets en retard et ceux des 7 prochains jours, du plus urgent au moins urgent. La liste est tirée du tableau déjà chargé, sans route de plus dans l'API.
+- **Cocher déplace le ticket en bas de « Réalisé »** aussitôt, contrairement à une suppression qui attend la fin du délai : l'annulation est un simple déplacement en sens inverse, vers la colonne et la place d'origine.
+- **Toute la ligne coche le ticket**, comme dans la maquette. Pour le modifier, il faut passer par le tableau.
+- **Invités sans réponse** : un lien vers la liste, sans case à cocher, car il n'y a pas encore de relance. Il donne aussi le nombre total d'invités, qui n'est plus sur le tableau. Si la liste ne se charge pas, la ligne n'apparaît pas.
+- **Aucune échéance dans tout le tableau** : l'accueil explique à quoi elles servent. « Plus rien cette semaine » laisserait croire que tout est fait.
+- **À partir de 1024 px** : le compte à rebours à gauche, les tâches à droite, pour tout voir sans défiler.
+
 ## Compte à rebours
 
-- **En tête du tableau, sans aplat** : le lilas y ferait concurrence à la colonne « En cours ». L'écran d'accueil de la maquette a aussi besoin de tâches datées, qui n'existent pas encore.
-- **Dragées** : une par mois écoulé sur les douze derniers. Un mois entamé ne compte pas comme écoulé. À plus d'un an du mariage, elles sont toutes claires. Sur la nappe, une dragée claire est lilas.
+- **Sur l'accueil seulement**, sur un aplat lilas comme la maquette. Le tableau n'en a pas : le lilas y ferait concurrence à la colonne « En cours ».
+- **Dragées** : une par mois écoulé sur les douze derniers. Un mois entamé ne compte pas comme écoulé. À plus d'un an du mariage, elles sont toutes claires. Une dragée claire est en `free-seat`, la couleur « place libre sur lilas ».
 - **Calendrier dans la fenêtre plutôt que `<input type="date">`** : le sélecteur du navigateur ne s'habille pas. On choisit le mois puis le jour, car la date est souvent à plus d'un an. `react-day-picker` fournit la grille des jours, son clavier et ses libellés en français ; le reste est à nous.
 - **Jours passés** : ils ne sont pas sélectionnables.
 - **Jours comptés en jours de calendrier**, dans le fuseau de l'appareil. Le compte se met à jour quand on revient sur la page.
-- **Nombre de jours à côté du symbole**, pas au centre : il serait illisible à cette taille.
+- **Nombre de jours au centre du symbole**, en `text-countdown`, une taille prise dans la maquette. À partir de 1 000 jours, il est plus petit, sinon il toucherait les dragées. La veille, le jour même et après, le centre est vide et une phrase s'affiche en dessous.
 - **La fleur fait un tour** quand la date s'affiche, puis au survol. Jamais en continu ni pendant le chargement : la direction artistique exclut le symbole qui tourne comme indicateur de chargement.
-- **Après le mariage** : il compte les jours passés depuis.
-- **Nombre d'invités à côté** : toutes les personnes de la liste, quelle que soit leur réponse, comme le titre de l'écran Invités vers lequel il mène. Si la liste ne se charge pas, il n'apparaît pas : le tableau reste utilisable, et l'écran Invités explique l'erreur.
+- **Après le mariage** : la phrase compte les jours passés depuis.
 - **`src/lib/symbol.ts`** : repris de `design/symbole.js`. Un test compare son tracé à celui de la maquette.
 
 ## Navigation

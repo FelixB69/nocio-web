@@ -253,6 +253,14 @@ export interface components {
        * @example 2027-06-19
        */
       date: string | null;
+      /**
+       * @description Oldest account first
+       * @example [
+       *       "Camille",
+       *       "Sacha"
+       *     ]
+       */
+      memberNames: string[];
     };
     CreatedResponse: {
       /** Format: uuid */

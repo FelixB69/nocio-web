@@ -24,6 +24,9 @@ export const countGuests = (groups: GuestGroup[]): number =>
 
 export const guestsLabel = (people: number): string => (people > 1 ? 'invités' : 'invité');
 
+export const describePendingGuests = (people: number): string =>
+  `${people} ${guestsLabel(people)} ${people > 1 ? "n'ont" : "n'a"} pas répondu`;
+
 export function countByStatus(groups: GuestGroup[]): Record<GuestStatus, number> {
   const counts = { ATTENDING: 0, PENDING: 0, DECLINED: 0 };
   for (const { status } of groups.flatMap(({ guests }) => guests)) counts[status] += 1;

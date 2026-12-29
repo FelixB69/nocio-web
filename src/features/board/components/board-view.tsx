@@ -18,7 +18,6 @@ import { BoardColumns } from './board-columns';
 import { BoardFilters } from './board-filters';
 import { BoardHeader } from './board-header';
 import { BoardSkeleton } from './board-skeleton';
-import { BoardSummary } from './board-summary';
 import { TicketDialog } from './ticket-dialog';
 
 interface Editor {
@@ -45,7 +44,6 @@ export function BoardView() {
     return (
       <>
         <BoardHeader disabled />
-        <BoardSummary />
         <main className="pt-5 max-md:pb-20">
           {isError && !board ? (
             <LoadError title="Le tableau n'a pas pu être chargé" {...retry}>
@@ -92,7 +90,6 @@ export function BoardView() {
   return (
     <>
       <BoardHeader onNewTicket={openNew} onManageCategories={() => setManaging(true)} />
-      <BoardSummary />
       <main className="flex flex-col gap-4 pt-5 max-md:pb-20">
         {isError && (
           <StaleNotice {...retry}>

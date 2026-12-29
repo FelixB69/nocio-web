@@ -10,9 +10,10 @@ export function elapsedMonths(day: string, today: string): number {
   return Math.min(MONTHS_SHOWN, Math.max(0, MONTHS_SHOWN - remaining));
 }
 
-export function describeDays(days: number): string {
-  if (days === 0) return 'C’est aujourd’hui';
+export function describeCloseDay(days: number): string | null {
+  if (days > 1) return null;
   if (days === 1) return 'C’est demain';
+  if (days === 0) return 'C’est aujourd’hui';
   if (days === -1) return 'C’était hier';
-  return days > 0 ? `${days} jours` : `Il y a ${-days} jours`;
+  return `Il y a ${-days} jours`;
 }

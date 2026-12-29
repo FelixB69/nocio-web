@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { describeDays, elapsedMonths } from '../countdown';
+import { describeCloseDay, elapsedMonths } from '../countdown';
 
 describe('elapsedMonths', () => {
   it.each([
@@ -16,15 +16,17 @@ describe('elapsedMonths', () => {
   });
 });
 
-describe('describeDays', () => {
+describe('describeCloseDay', () => {
   it.each([
-    [172, '172 jours'],
-    [2, '2 jours'],
     [1, 'C’est demain'],
     [0, 'C’est aujourd’hui'],
     [-1, 'C’était hier'],
     [-12, 'Il y a 12 jours'],
-  ])('should put the wait into words, given %i days', (days, text) => {
-    expect(describeDays(days)).toBe(text);
+  ])('should use words, given %i days to go', (days, text) => {
+    expect(describeCloseDay(days)).toBe(text);
+  });
+
+  it('should leave the number to the symbol, given several days to go', () => {
+    expect(describeCloseDay(2)).toBeNull();
   });
 });
