@@ -2,9 +2,10 @@
 
 import { Pencil } from 'lucide-react';
 import { useState, type ComponentProps, type ReactNode } from 'react';
-import { useToday } from '../hooks/use-today';
+import { daysUntil, formatDay } from '@/lib/days';
+import { useToday } from '@/lib/use-today';
 import { useWedding } from '../hooks/use-wedding';
-import { daysUntil, describeDays, elapsedMonths, formatDay } from '../lib/countdown';
+import { describeDays, elapsedMonths } from '../lib/countdown';
 import { CountdownSymbol } from './countdown-symbol';
 import { WeddingDateDialog } from './wedding-date-dialog';
 

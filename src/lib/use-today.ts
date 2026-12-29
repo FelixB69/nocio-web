@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { toDay } from '../lib/countdown';
+import { toDay } from './days';
 
 const today = () => toDay(new Date());
 

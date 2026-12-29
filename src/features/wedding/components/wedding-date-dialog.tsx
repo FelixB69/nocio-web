@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import { Calendar } from '@/components/calendar';
 import { Dialog, DialogCloseButton } from '@/components/ui/dialog';
+import { formatDate } from '@/lib/days';
 import { useWeddingActions } from '../hooks/use-wedding-actions';
-import { formatDate } from '../lib/countdown';
-import { WeddingCalendar } from './wedding-calendar';
 
 interface WeddingDateDialogProps {
   readonly open: boolean;
@@ -34,7 +34,7 @@ function WeddingDateForm({ date, today, onClose }: Omit<WeddingDateDialogProps, 
 
   return (
     <>
-      <WeddingCalendar day={day} today={today} onChange={setDay} />
+      <Calendar day={day} today={today} firstDay={today} monthsAhead={6} onChange={setDay} />
       <footer className="flex flex-col gap-1">
         {update.error && (
           <p role="alert" className="pb-2 text-sm text-error">

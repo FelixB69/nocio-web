@@ -4,8 +4,8 @@ import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
 import { DayPicker } from 'react-day-picker';
 import { fr } from 'react-day-picker/locale/fr';
+import { toDay, toLocalDate } from '@/lib/days';
 import { cn } from '@/lib/utils';
-import { toDay, toLocalDate } from '../lib/countdown';
 
 const monthName = new Intl.DateTimeFormat('fr-FR', { month: 'long' });
 const monthTitle = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' });
@@ -15,32 +15,35 @@ const NoCaption = () => <></>;
 const DAY_CLASS =
   'mx-auto flex aspect-square w-full max-w-12 cursor-pointer items-center justify-center rounded-full tabular-nums transition-colors hover:bg-neutral disabled:pointer-events-none disabled:text-secondary/45 group-data-today/day:font-bold group-data-selected/day:bg-primary group-data-selected/day:font-semibold group-data-selected/day:text-primary-content';
 
-interface WeddingCalendarProps {
+interface CalendarProps {
   readonly day: string | null;
   readonly today: string;
+  readonly firstDay?: string;
+  readonly monthsAhead?: number;
   readonly onChange: (day: string) => void;
 }
 
-export function WeddingCalendar({ day, today, onChange }: WeddingCalendarProps) {
+export function Calendar({ day, today, firstDay, monthsAhead = 0, onChange }: CalendarProps) {
   const start = toLocalDate(today);
-  const firstMonth = new Date(start.getFullYear(), start.getMonth());
+  const first = firstDay === undefined ? undefined : toLocalDate(firstDay);
+  const firstMonth = first && new Date(first.getFullYear(), first.getMonth());
   const selected = day === null ? undefined : toLocalDate(day);
+  const clamp = (month: Date) => (firstMonth && month < firstMonth ? firstMonth : month);
 
-  const [month, setMonth] = useState(() => {
-    if (!selected) return new Date(start.getFullYear(), start.getMonth() + 6);
-    return selected > firstMonth ? selected : firstMonth;
-  });
-  const [choosingMonth, setChoosingMonth] = useState(day === null);
+  const [month, setMonth] = useState(() =>
+    selected ? clamp(selected) : new Date(start.getFullYear(), start.getMonth() + monthsAhead),
+  );
+  const [choosingMonth, setChoosingMonth] = useState(day === null && monthsAhead > 0);
   const year = month.getFullYear();
 
-  const show = (next: Date) => setMonth(next < firstMonth ? firstMonth : next);
+  const show = (next: Date) => setMonth(clamp(next));
   const move = (step: number) =>
     show(
       new Date(year + (choosingMonth ? step : 0), month.getMonth() + (choosingMonth ? 0 : step)),
     );
-  const atStart = choosingMonth
-    ? year === firstMonth.getFullYear()
-    : year === firstMonth.getFullYear() && month.getMonth() === firstMonth.getMonth();
+  const atStart =
+    year === firstMonth?.getFullYear() &&
+    (choosingMonth || month.getMonth() === firstMonth.getMonth());
 
   return (
     <div className="flex flex-col gap-2">
@@ -97,7 +100,7 @@ export function WeddingCalendar({ day, today, onChange }: WeddingCalendarProps) 
                   type="button"
                   autoFocus={index === month.getMonth()}
                   aria-pressed={chosen}
-                  disabled={candidate < firstMonth}
+                  disabled={clamp(candidate) !== candidate}
                   onClick={() => {
                     setMonth(candidate);
                     setChoosingMonth(false);
@@ -125,7 +128,7 @@ export function WeddingCalendar({ day, today, onChange }: WeddingCalendarProps) 
             month={month}
             onMonthChange={show}
             startMonth={firstMonth}
-            disabled={{ before: start }}
+            disabled={first && { before: first }}
             selected={selected}
             onSelect={(date) => onChange(toDay(date))}
             components={{ MonthCaption: NoCaption }}
