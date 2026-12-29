@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 import { useGuestActions } from '../hooks/use-guest-actions';
 import { useGuestGroups } from '../hooks/use-guest-groups';
 import { focusNextIfLost } from '../lib/focus';
-import { countByStatus, filterByStatus } from '../lib/guests';
+import { countByStatus, countGuests, filterByStatus, guestsLabel } from '../lib/guests';
 import { GuestGroupDialog } from './guest-group-dialog';
 import { GuestGroupRow } from './guest-group-row';
 import { GuestTiles } from './guest-tiles';
@@ -52,7 +52,7 @@ export function GuestsView() {
   }
 
   const counts = countByStatus(groups);
-  const total = counts.ATTENDING + counts.PENDING + counts.DECLINED;
+  const total = countGuests(groups);
   const shown = filterByStatus(groups, filter);
   const add = () => setEditor({ open: true });
 
@@ -70,10 +70,7 @@ export function GuestsView() {
 
   return (
     <>
-      <GuestsLayout
-        title={total === 0 ? 'Invités' : `${total} ${total > 1 ? 'invités' : 'invité'}`}
-        onAdd={add}
-      >
+      <GuestsLayout title={total === 0 ? 'Invités' : `${total} ${guestsLabel(total)}`} onAdd={add}>
         {isError && (
           <StaleNotice {...retry}>
             Nocio ne répond pas : cette liste n&apos;est peut-être plus à jour.

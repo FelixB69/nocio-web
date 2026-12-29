@@ -69,7 +69,7 @@ interface CountdownLayoutProps {
 
 function CountdownLayout({ months, children }: CountdownLayoutProps) {
   return (
-    <section aria-label="Compte à rebours" className="flex px-6 pt-5">
+    <section aria-label="Compte à rebours" className="flex min-w-0">
       <div className="group relative flex min-w-0 items-center gap-3">
         <CountdownSymbol months={months} />
         <div className="flex min-w-0 flex-col items-start gap-0.5">{children}</div>

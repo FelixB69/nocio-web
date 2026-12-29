@@ -3,9 +3,11 @@ import type { GuestGroup, GuestStatus } from '@/lib/api/types';
 import {
   applyAnswers,
   countByStatus,
+  countGuests,
   describeNames,
   describeSize,
   filterByStatus,
+  guestsLabel,
   sharedStatus,
   toGroupChanges,
 } from '../guests';
@@ -23,6 +25,26 @@ const groups = [granny, couple, family];
 describe('countByStatus', () => {
   it('should count people and not groups, given several groups', () => {
     expect(countByStatus(groups)).toEqual({ ATTENDING: 3, PENDING: 2, DECLINED: 1 });
+  });
+});
+
+describe('countGuests', () => {
+  it('should count people whatever their answer, given several groups', () => {
+    expect(countGuests(groups)).toBe(6);
+  });
+
+  it('should count nobody, given an empty list', () => {
+    expect(countGuests([])).toBe(0);
+  });
+});
+
+describe('guestsLabel', () => {
+  it.each([
+    [0, 'invité'],
+    [1, 'invité'],
+    [2, 'invités'],
+  ])('should agree with the number, given %i people', (people, label) => {
+    expect(guestsLabel(people)).toBe(label);
   });
 });
 

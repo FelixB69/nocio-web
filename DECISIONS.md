@@ -73,6 +73,7 @@ Choix d'application, quand la direction artistique ne dit rien :
 - **Nombre de jours à côté du symbole**, pas au centre : il serait illisible à cette taille.
 - **La fleur fait un tour** quand la date s'affiche, puis au survol. Jamais en continu ni pendant le chargement : la direction artistique exclut le symbole qui tourne comme indicateur de chargement.
 - **Après le mariage** : il compte les jours passés depuis.
+- **Nombre d'invités à côté** : toutes les personnes de la liste, quelle que soit leur réponse, comme le titre de l'écran Invités vers lequel il mène. Si la liste ne se charge pas, il n'apparaît pas : le tableau reste utilisable, et l'écran Invités explique l'erreur.
 - **`src/lib/symbol.ts`** : repris de `design/symbole.js`. Un test compare son tracé à celui de la maquette.
 
 ## Navigation

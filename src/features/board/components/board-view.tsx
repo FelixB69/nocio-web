@@ -8,7 +8,6 @@ import { CategoryManager } from '@/features/categories/components/category-manag
 import { useCategories } from '@/features/categories/hooks/use-categories';
 import { useCategoryFilter } from '@/features/categories/hooks/use-category-filter';
 import { filterByCategory } from '@/features/categories/lib/categories';
-import { Countdown } from '@/features/wedding/components/countdown';
 import type { Ticket } from '@/lib/api/types';
 import { useBoard } from '../hooks/use-board';
 import { useTicketActions, type TicketValues } from '../hooks/use-ticket-actions';
@@ -16,6 +15,7 @@ import { focusAfterDeletion } from '../lib/focus';
 import { BoardColumns } from './board-columns';
 import { BoardHeader } from './board-header';
 import { BoardSkeleton } from './board-skeleton';
+import { BoardSummary } from './board-summary';
 import { TicketDialog } from './ticket-dialog';
 
 interface Editor {
@@ -39,7 +39,7 @@ export function BoardView() {
     return (
       <>
         <BoardHeader disabled />
-        <Countdown />
+        <BoardSummary />
         <main className="pt-5 max-md:pb-20">
           {isError && !board ? (
             <LoadError title="Le tableau n'a pas pu être chargé" {...retry}>
@@ -69,7 +69,7 @@ export function BoardView() {
   return (
     <>
       <BoardHeader onNewTicket={openNew} onManageCategories={() => setManaging(true)} />
-      <Countdown />
+      <BoardSummary />
       <main className="flex flex-col gap-4 pt-5 max-md:pb-20">
         {isError && (
           <StaleNotice {...retry}>

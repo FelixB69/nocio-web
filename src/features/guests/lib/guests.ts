@@ -23,6 +23,11 @@ export const describeNames = (guests: readonly Pick<Guest, 'name'>[]): string =>
 
 export const describeSize = (size: number): string => `${NUMBERS[size - 2] ?? size} personnes`;
 
+export const countGuests = (groups: GuestGroup[]): number =>
+  groups.reduce((total, { guests }) => total + guests.length, 0);
+
+export const guestsLabel = (people: number): string => (people > 1 ? 'invités' : 'invité');
+
 export function countByStatus(groups: GuestGroup[]): Record<GuestStatus, number> {
   const counts = { ATTENDING: 0, PENDING: 0, DECLINED: 0 };
   for (const { status } of groups.flatMap(({ guests }) => guests)) counts[status] += 1;
