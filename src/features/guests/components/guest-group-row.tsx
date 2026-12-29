@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import type { Guest, GuestGroup, GuestStatus } from '@/lib/api/types';
+import { cn } from '@/lib/utils';
 import { guestGroupButtonId } from '../lib/focus';
 import { describeNames, describeSize, sharedStatus } from '../lib/guests';
 import { GuestStatusMenu } from './guest-status-menu';
@@ -15,7 +16,9 @@ interface GuestGroupRowProps {
 
 export function GuestGroupRow({ group, filter, onEdit, onAnswer }: GuestGroupRowProps) {
   const [separate, setSeparate] = useState(false);
-  const { guests } = group;
+  const { name, guests } = group;
+  const guestNames = describeNames(guests);
+  const isNamedAfterGuests = name === guestNames;
   const status = sharedStatus(group);
   const grouped = status !== null && (!separate || guests.length === 1);
   const shown = filter === null ? guests : guests.filter((guest) => guest.status === filter);
@@ -28,13 +31,22 @@ export function GuestGroupRow({ group, filter, onEdit, onAnswer }: GuestGroupRow
             id={guestGroupButtonId(group.id)}
             type="button"
             onClick={() => onEdit(group)}
-            className="cursor-pointer text-left font-names leading-[1.8] wrap-anywhere outline-none after:absolute after:inset-0 after:rounded-box after:-outline-offset-2 after:outline-primary focus-visible:after:outline-2"
+            className={cn(
+              'cursor-pointer text-left wrap-anywhere outline-none after:absolute after:inset-0 after:rounded-box after:-outline-offset-2 after:outline-primary focus-visible:after:outline-2',
+              isNamedAfterGuests ? 'font-names leading-[1.8]' : 'font-semibold',
+            )}
           >
             <span className="sr-only">Modifier </span>
-            {describeNames(guests)}
+            {name}
           </button>
-          {guests.length > 1 && (
-            <span className="text-sm text-secondary">{describeSize(guests.length)}</span>
+          {grouped && !isNamedAfterGuests ? (
+            <span className="font-names text-sm leading-[1.8] wrap-anywhere text-secondary">
+              {guestNames}
+            </span>
+          ) : (
+            guests.length > 1 && (
+              <span className="text-sm text-secondary">{describeSize(guests.length)}</span>
+            )
           )}
         </div>
         {grouped && (

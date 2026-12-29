@@ -9,11 +9,13 @@ import {
   filterByStatus,
   guestsLabel,
   sharedStatus,
+  toFormValues,
   toGroupChanges,
 } from '../guests';
 
 const aGroup = (id: string, guests: Record<string, GuestStatus>): GuestGroup => ({
   id,
+  name: `Groupe ${id}`,
   guests: Object.entries(guests).map(([name, status]) => ({ id: `${id}-${name}`, name, status })),
 });
 
@@ -115,11 +117,14 @@ describe('describeSize', () => {
 
 describe('toGroupChanges', () => {
   it('should mention only what changed, given a rename, an addition and a removal', () => {
-    const changes = toGroupChanges(family, [
-      { guestId: 'family-Inès', name: 'Inès' },
-      { guestId: 'family-Agathe', name: 'Agate' },
-      { name: 'Lucien' },
-    ]);
+    const changes = toGroupChanges(family, {
+      name: family.name,
+      guests: [
+        { guestId: 'family-Inès', name: 'Inès' },
+        { guestId: 'family-Agathe', name: 'Agate' },
+        { name: 'Lucien' },
+      ],
+    });
 
     expect(changes).toEqual({
       guests: [{ id: 'family-Agathe', name: 'Agate' }, { name: 'Lucien' }],
@@ -127,9 +132,13 @@ describe('toGroupChanges', () => {
     });
   });
 
-  it('should give nothing to send, given the same names', () => {
-    const rows = couple.guests.map(({ id, name }) => ({ guestId: id, name }));
+  it('should mention the group name only, given the same guests', () => {
+    const changes = toGroupChanges(couple, { ...toFormValues(couple), name: 'Les voisins' });
 
-    expect(toGroupChanges(couple, rows)).toBeNull();
+    expect(changes).toEqual({ name: 'Les voisins', guests: [], removedGuestIds: [] });
+  });
+
+  it('should give nothing to send, given the same names', () => {
+    expect(toGroupChanges(couple, toFormValues(couple))).toBeNull();
   });
 });

@@ -169,7 +169,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List the guest groups by the name of their first guest */
+    /** List the guest groups by name */
     get: operations['listGuestGroups'];
     put?: never;
     /** Create a group of guests invited together */
@@ -194,7 +194,7 @@ export interface paths {
     delete: operations['deleteGuestGroup'];
     options?: never;
     head?: never;
-    /** Rename, add or remove guests of a group */
+    /** Rename a group, or rename, add or remove its guests */
     patch: operations['updateGuestGroup'];
     trace?: never;
   };
@@ -357,6 +357,8 @@ export interface components {
     GuestGroupResponse: {
       /** Format: uuid */
       id: string;
+      /** @example Famille Martin */
+      name: string;
       /** @description Never empty */
       guests: components['schemas']['GuestResponse'][];
     };
@@ -364,6 +366,8 @@ export interface components {
       name: string;
     };
     CreateGuestGroupRequest: {
+      /** @example Famille Martin */
+      name: string;
       guests: components['schemas']['NewGuestRequest'][];
     };
     ChangedGuestRequest: {
@@ -375,6 +379,7 @@ export interface components {
       id?: string;
     };
     UpdateGuestGroupRequest: {
+      name?: string;
       /** @description Guests to rename or add. The others are kept as they are. */
       guests?: components['schemas']['ChangedGuestRequest'][];
       removedGuestIds?: string[];

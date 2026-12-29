@@ -4,10 +4,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Plus, X } from 'lucide-react';
 import { useId, type ReactNode } from 'react';
 import { useFieldArray, useForm } from 'react-hook-form';
-import { fieldControlProps } from '@/components/form-field';
+import { fieldControlProps, FormField } from '@/components/form-field';
 import { UNKNOWN_ERROR } from '@/lib/api/error-messages';
 import { ApiError } from '@/lib/api/unwrap';
-import type { GuestRow } from '../lib/guests';
 import {
   GUEST_GROUP_MAX_SIZE,
   guestGroupFormSchema,
@@ -15,15 +14,15 @@ import {
 } from '../schemas/guest-group-form.schema';
 
 interface GuestNamesFormProps {
-  readonly rows: GuestRow[];
+  readonly initialValues: GuestGroupFormValues;
   readonly submitLabel: string;
   readonly autoFocus?: boolean;
-  readonly onSubmit: (rows: GuestRow[]) => Promise<void>;
+  readonly onSubmit: (values: GuestGroupFormValues) => Promise<void>;
   readonly children: ReactNode;
 }
 
 export function GuestNamesForm({
-  rows,
+  initialValues,
   submitLabel,
   autoFocus,
   onSubmit,
@@ -33,14 +32,14 @@ export function GuestNamesForm({
   const { control, register, handleSubmit, setError, setFocus, formState } =
     useForm<GuestGroupFormValues>({
       resolver: zodResolver(guestGroupFormSchema),
-      defaultValues: { guests: rows },
+      defaultValues: initialValues,
     });
   const { fields, append, remove } = useFieldArray({ control, name: 'guests' });
   const { errors, isSubmitting } = formState;
 
-  const submit = handleSubmit(async ({ guests }) => {
+  const submit = handleSubmit(async (submittedValues) => {
     try {
-      await onSubmit(guests);
+      await onSubmit(submittedValues);
     } catch (cause) {
       setError('root', { message: cause instanceof ApiError ? cause.message : UNKNOWN_ERROR });
     }
@@ -53,6 +52,17 @@ export function GuestNamesForm({
 
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-6">
+      <FormField id={`${id}-name`} label="Nom du groupe" error={errors.name?.message}>
+        <input
+          {...fieldControlProps(`${id}-name`, errors.name?.message)}
+          className="input w-full"
+          autoComplete="off"
+          autoFocus={autoFocus}
+          placeholder="Famille Martin"
+          {...register('name')}
+        />
+      </FormField>
+
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 text-sm font-semibold">
           {fields.length > 1 ? 'Prénoms ou surnoms' : 'Prénom ou surnom'}
@@ -68,7 +78,6 @@ export function GuestNamesForm({
                   aria-label={`Personne ${index + 1}`}
                   className="input min-w-0 flex-1"
                   autoComplete="off"
-                  autoFocus={autoFocus && index === 0}
                   placeholder={index === 0 ? 'Mamie Jo' : undefined}
                   {...register(`guests.${index}.name`)}
                 />

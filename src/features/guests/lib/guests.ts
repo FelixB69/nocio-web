@@ -5,14 +5,10 @@ import type {
   GuestStatus,
   UpdateGuestGroupInput,
 } from '@/lib/api/types';
+import type { GuestGroupFormValues } from '../schemas/guest-group-form.schema';
 
 export interface GroupAnswers extends AnswerForGuestsInput {
   readonly groupId: string;
-}
-
-export interface GuestRow {
-  readonly guestId?: string;
-  readonly name: string;
 }
 
 const list = new Intl.ListFormat('fr');
@@ -62,9 +58,14 @@ export function applyAnswers(
   );
 }
 
+export const toFormValues = ({ name, guests }: GuestGroup): GuestGroupFormValues => ({
+  name,
+  guests: guests.map(({ id, name }) => ({ guestId: id, name })),
+});
+
 export function toGroupChanges(
-  { guests }: GuestGroup,
-  rows: readonly GuestRow[],
+  { name, guests }: GuestGroup,
+  { name: newGroupName, guests: rows }: GuestGroupFormValues,
 ): UpdateGuestGroupInput | null {
   const names = new Map(guests.map(({ id, name }) => [id, name]));
   const kept = new Set(rows.map(({ guestId }) => guestId));
@@ -73,6 +74,8 @@ export function toGroupChanges(
     .map(({ guestId, name }) => (guestId === undefined ? { name } : { id: guestId, name }));
   const removedGuestIds = guests.map(({ id }) => id).filter((id) => !kept.has(id));
 
-  if (changed.length + removedGuestIds.length === 0) return null;
-  return { guests: changed, removedGuestIds };
+  const isGroupRenamed = newGroupName !== name;
+
+  if (!isGroupRenamed && changed.length + removedGuestIds.length === 0) return null;
+  return { ...(isGroupRenamed && { name: newGroupName }), guests: changed, removedGuestIds };
 }

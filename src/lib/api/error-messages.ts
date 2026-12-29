@@ -20,6 +20,8 @@ const MESSAGES: Partial<Record<string, string>> = {
   'CATEGORY.INVALID_COLOR': "Cette couleur n'existe pas. Choisissez-en une autre.",
 
   'GUEST_GROUP.NOT_FOUND': 'Ces invités ne sont plus sur la liste.',
+  'GUEST_GROUP.NAME_REQUIRED': 'Donnez un nom à ce groupe.',
+  'GUEST_GROUP.NAME_TOO_LONG': 'Ce nom est trop long. Raccourcissez-le, puis réessayez.',
   'GUEST_GROUP.EMPTY': 'Gardez au moins une personne, ou supprimez ces invités.',
   'GUEST_GROUP.TOO_LARGE': 'Vingt personnes maximum par groupe. Faites-en plusieurs.',
   'GUEST.NOT_FOUND': "Cette personne n'est plus dans ce groupe.",

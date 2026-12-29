@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Dialog } from '@/components/ui/dialog';
 import type { CreateGuestGroupInput, GuestGroup, UpdateGuestGroupInput } from '@/lib/api/types';
-import { describeNames, toGroupChanges } from '../lib/guests';
+import { toFormValues, toGroupChanges } from '../lib/guests';
 import { GuestNamesForm } from './guest-names-form';
 
 interface GuestGroupDialogProps {
@@ -26,7 +26,7 @@ export function GuestGroupDialog({
   return (
     <Dialog
       open={open}
-      title={group ? 'Modifier les invités' : 'Ajouter des invités'}
+      title={group ? 'Modifier le groupe' : 'Ajouter des invités'}
       description="Réunissez les personnes que vous invitez ensemble : un couple, une famille…"
       onClose={onClose}
     >
@@ -50,12 +50,12 @@ function NewGroups({ onClose, onCreate }: Pick<GuestGroupDialogProps, 'onClose' 
       </p>
       <GuestNamesForm
         key={added.length}
-        rows={[{ name: '' }]}
+        initialValues={{ name: '', guests: [{ name: '' }] }}
         submitLabel="Mettre sur la liste"
         autoFocus={added.length > 0}
-        onSubmit={async (rows) => {
-          await onCreate({ guests: rows.map(({ name }) => ({ name })) });
-          setAdded([...added, describeNames(rows)]);
+        onSubmit={async ({ name, guests }) => {
+          await onCreate({ name, guests: guests.map(({ name }) => ({ name })) });
+          setAdded([...added, name]);
         }}
       >
         <button type="button" className="btn btn-ghost" onClick={onClose}>
@@ -76,10 +76,10 @@ function EditedGroup({
 }) {
   return (
     <GuestNamesForm
-      rows={group.guests.map(({ id, name }) => ({ guestId: id, name }))}
+      initialValues={toFormValues(group)}
       submitLabel="Enregistrer"
-      onSubmit={async (rows) => {
-        const changes = toGroupChanges(group, rows);
+      onSubmit={async (submittedValues) => {
+        const changes = toGroupChanges(group, submittedValues);
         if (changes) await onUpdate({ id: group.id, changes });
         onClose();
       }}

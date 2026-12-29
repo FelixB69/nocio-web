@@ -6,7 +6,7 @@ import { unwrap } from '@/lib/api/unwrap';
 import { deleteWithUndo } from '@/lib/delete-with-undo';
 import { writeScope } from '@/lib/write-scope';
 import { guestDeletions, sendGuestGroupDeletion } from '../lib/guest-deletions';
-import { applyAnswers, describeNames, type GroupAnswers } from '../lib/guests';
+import { applyAnswers, type GroupAnswers } from '../lib/guests';
 import { guestKeys } from './guest-keys';
 
 export function useGuestActions() {
@@ -61,12 +61,12 @@ export function useGuestActions() {
     },
   });
 
-  const remove = ({ id, guests }: GuestGroup) =>
+  const remove = ({ id, name, guests }: GuestGroup) =>
     deleteWithUndo({
       deletions: guestDeletions,
       id,
       message: guests.length > 1 ? 'Invités supprimés' : 'Invité supprimé',
-      description: describeNames(guests),
+      description: name,
       send: () => deletion.mutate(id),
     });
 

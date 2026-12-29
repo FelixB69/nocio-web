@@ -95,6 +95,7 @@ Choix d'application, quand la direction artistique ne dit rien :
 
 ## Invités
 
+- **Nom du groupe en Gabarito, prénoms en Playwrite** : la direction artistique réserve Playwrite aux personnes. Quand le groupe porte exactement les prénoms de ses invités, comme « Mamie Jo », il s'écrit en Playwrite et les prénoms ne sont pas répétés.
 - **Une ligne par groupe** quand tout le monde a la même réponse, sinon une réponse par personne en dessous. Une fois les réponses séparées, elles le restent jusqu'à ce qu'on quitte la page : la ligne ne se referme pas pendant la saisie.
 - **« Ne vient pas » plutôt qu'« Absent »** pour une personne : l'application ne connaît pas son genre. La tuile garde « absents », comme la maquette.
 - **Tuiles** : elles comptent des personnes, pas des groupes, et servent de filtre.
