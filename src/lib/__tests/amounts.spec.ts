@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatAmount, parseAmount, toAmountInput } from '../amounts';
+import { formatAmount, formatDifference, parseAmount, toAmountInput } from '../amounts';
 
 const withPlainSpaces = (text: string) => text.replace(/\s/g, ' ');
 
@@ -11,6 +11,15 @@ describe('formatAmount', () => {
     [-120_000, '-1 200 €'],
   ])('should read as euros, given %i cents', (cents, text) => {
     expect(withPlainSpaces(formatAmount(cents))).toBe(text);
+  });
+});
+
+describe('formatDifference', () => {
+  it.each([
+    [610_000, '+6 100 €'],
+    [-15_050, '-150,50 €'],
+  ])('should show the sign, given %i cents', (cents, text) => {
+    expect(withPlainSpaces(formatDifference(cents))).toBe(text);
   });
 });
 

@@ -49,6 +49,17 @@ export function totalForecast(items: BudgetItem[], people: number) {
   };
 }
 
+export const formatForecast = (cents: number | null): string =>
+  cents === null ? 'À estimer' : formatAmount(cents);
+
+export const describeMissingAmounts = (count: number): string =>
+  count === 1
+    ? 'Une dépense n’a pas encore de montant : elle manque au total.'
+    : `${count} dépenses n’ont pas encore de montant : elles manquent au total.`;
+
+export const hasQuotes = (items: BudgetItem[]): boolean =>
+  items.some(({ quotes }) => quotes.length > 0);
+
 export const dependsOnPeople = (items: BudgetItem[]): boolean =>
   items.some(({ quotes }) => quotes.some(({ pricePerPersonInCents }) => pricePerPersonInCents > 0));
 

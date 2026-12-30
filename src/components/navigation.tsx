@@ -24,7 +24,7 @@ export function Navigation() {
         <Link
           key={href}
           href={href}
-          aria-current={pathname === href ? 'page' : undefined}
+          aria-current={pathname === href || pathname.startsWith(`${href}/`) ? 'page' : undefined}
           className="flex min-h-13 flex-1 flex-col items-center justify-center gap-1 rounded-box text-xs font-[500] text-inactive transition-colors hover:text-primary aria-[current=page]:font-bold aria-[current=page]:text-primary lg:min-h-12 lg:rounded-full lg:px-4 lg:text-base lg:aria-[current=page]:bg-neutral"
         >
           <Icon className="size-6.5 lg:hidden" />

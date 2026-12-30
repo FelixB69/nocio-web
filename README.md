@@ -30,7 +30,7 @@ Le site est exporté en fichiers statiques, servis par Caddy dans une image Dock
 
 ## Organisation
 
-- `src/features/` : `home` (accueil), `auth` (connexion, compte), `wedding` (créer, rejoindre, inviter, compte à rebours), `board` (tableau, tickets), `categories`, `guests` (invités), `tables` (plan de table) et `budget` (dépenses et devis), avec leurs composants, hooks, schémas de formulaire et logique pure (`lib/`).
+- `src/features/` : `home` (accueil), `auth` (connexion, compte), `wedding` (créer, rejoindre, inviter, compte à rebours), `board` (tableau, tickets), `categories`, `guests` (invités), `tables` (plan de table) et `budget` (dépenses, devis et simulation), avec leurs composants, hooks, schémas de formulaire et logique pure (`lib/`).
 - `src/lib/api/` : client typé et types générés. Les composants n'y accèdent que par les hooks des features (vérifié par ESLint).
 - `src/components/ui/` : fenêtre, menu, liste déroulante et notifications, habillés avec daisyUI. Pour le reste (boutons, champs), utiliser directement les classes daisyUI.
 - `src/app/globals.css` : thème et jetons de la direction artistique, expliqués dans [DECISIONS.md](DECISIONS.md).

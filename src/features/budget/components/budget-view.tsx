@@ -10,7 +10,7 @@ import { focusIfLost } from '@/lib/focus-if-lost';
 import { useBudget } from '../hooks/use-budget';
 import { useBudgetActions } from '../hooks/use-budget-actions';
 import { BUDGET_HEADING_ID, budgetItemButtonId } from '../lib/focus';
-import { dependsOnPeople } from '../lib/forecast';
+import { dependsOnPeople, describeMissingAmounts, hasQuotes } from '../lib/forecast';
 import type { BudgetItemFormValues, QuoteFormValues } from '../schemas/budget-forms.schema';
 import { BudgetItemDialog } from './budget-item-dialog';
 import { BudgetItemRow } from './budget-item-row';
@@ -120,11 +120,12 @@ export function BudgetView() {
               </p>
             )}
             {missingCount > 0 && (
-              <p className="text-sm text-secondary">
-                {missingCount === 1
-                  ? 'Une dépense n’a pas encore de montant : elle manque au total.'
-                  : `${missingCount} dépenses n’ont pas encore de montant : elles manquent au total.`}
-              </p>
+              <p className="text-sm text-secondary">{describeMissingAmounts(missingCount)}</p>
+            )}
+            {hasQuotes(items) && (
+              <Link href="/budget/simulation" className="btn self-start btn-neutral">
+                Simuler d&apos;autres choix
+              </Link>
             )}
             <ul aria-label="Dépenses du mariage" className="-mt-3 flex flex-col">
               {items.map((item) => (

@@ -138,6 +138,9 @@ Choix d'application, quand la direction artistique ne dit rien :
 - **Budget dépassé** : tuile lilas et « de trop ». Le rouge d'alerte reste réservé aux erreurs.
 - **Seul le choix d'un devis est optimiste**, par rejeu comme les réponses des invités : le total suit le clic. Les ajouts et modifications attendent l'API.
 - **Supprimer une dépense ou un devis** s'annule pendant 5 s. `createDeletions` ne connaît qu'un identifiant : celui d'un devis est `dépense/devis`.
+- **Simulation sur une page à part**, et non un mode de l'écran Budget : on ne confond pas un essai avec un vrai choix. Elle ne garde que les changements (`Simulation`) et les applique au budget à jour. Quitter la page les efface.
+- **« Garder ces devis » n'enregistre pas le nombre de personnes** : la liste d'invités fait foi. L'écran annonce donc le total réel, différent du total simulé.
+- **Devis gardés un par un**, avec la route existante. Si l'envoi s'arrête en route, ceux déjà gardés le restent et un second clic n'envoie que les autres. Du tout ou rien demanderait une route de plus.
 - **Saisie des montants en texte** : « 1 500 », « 85,50 » et « 85.50 » sont acceptés, « 1.500 » est refusé car il peut vouloir dire 1,5 ou 1500. Tout est ensuite en centimes entiers, seul `formatAmount` repasse en euros.
 
 ## Déploiement

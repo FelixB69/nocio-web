@@ -84,6 +84,16 @@ export function useBudgetActions() {
     },
   });
 
+  const keepQuotes = useMutation({
+    scope: writeScope,
+    mutationFn: async (selections: readonly QuoteSelection[]) => {
+      for (const { itemId, quoteId } of selections) {
+        await patchBudgetItem({ itemId, changes: { selectedQuoteId: quoteId } });
+      }
+    },
+    onSettled: refresh,
+  });
+
   const itemDeletion = useMutation({
     scope: writeScope,
     mutationFn: sendBudgetItemDeletion,
@@ -134,6 +144,7 @@ export function useBudgetActions() {
     createItem: createItem.mutateAsync,
     updateItem: updateItem.mutateAsync,
     selectQuote: selectQuote.mutate,
+    keepQuotes,
     addQuote: (quoteInItem: NewQuoteInItem) => {
       sendQuoteDeletionsNow(quoteInItem.itemId);
       return addQuote.mutateAsync(quoteInItem);
