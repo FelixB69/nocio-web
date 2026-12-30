@@ -38,3 +38,14 @@ export function TablesIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+export function BudgetIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path
+        fillRule="evenodd"
+        d="M5.5 6H18.5A3 3 0 0 1 21.5 9V17A3 3 0 0 1 18.5 20H5.5A3 3 0 0 1 2.5 17V9A3 3 0 0 1 5.5 6ZM16.5 11.2A1.8 1.8 0 1 0 16.5 14.8A1.8 1.8 0 1 0 16.5 11.2Z"
+      />
+    </svg>
+  );
+}

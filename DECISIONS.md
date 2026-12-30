@@ -99,7 +99,7 @@ Choix d'application, quand la direction artistique ne dit rien :
 
 ## Navigation
 
-- **Une seule barre** : en bas de l'écran, puis dans l'en-tête à partir de 1024 px : avec quatre liens, l'en-tête d'une tablette n'a plus la place pour le bouton de l'écran. Elle ne montre que les écrans qui existent.
+- **Une seule barre** : en bas de l'écran, puis dans l'en-tête à partir de 1024 px : avec cinq liens, l'en-tête d'une tablette n'a plus la place pour le bouton de l'écran. Elle ne montre que les écrans qui existent.
 - **Icône du tableau** : la direction artistique n'en a pas. Trois barres pleines et arrondies, pour les trois colonnes.
 - **Notifications** : elles s'affichent au-dessus de la barre du bas (`--toast-offset`).
 
@@ -127,6 +127,18 @@ Choix d'application, quand la direction artistique ne dit rien :
 - **Rien n'est optimiste, sauf la suppression d'une table**, qui s'annule pendant 5 s. Ses invités redeviennent « à placer ».
 - **La modification n'envoie que les différences**, comme pour les invités.
 - **Table des mariés supprimée puis recréée** : la suppression en attente part tout de suite, sinon l'API refuserait la deuxième.
+
+## Budget
+
+- **Le total prévu en titre**, comme le nombre d'invités dans la maquette. Il additionne, pour chaque dépense, le devis retenu ou à défaut l'estimation. Une dépense sans aucun montant est signalée : le total est alors incomplet.
+- **Nombre de personnes** : les invités qui viennent, ceux qui n'ont pas répondu, et les mariés, que le traiteur compte aussi. Le calcul est toujours écrit (« 120 € × 10 personnes »), avec le détail des personnes comptées dès qu'un devis a un prix par personne. Pas de nombre à saisir à la main : la liste d'invités suffit.
+- **Une ligne par dépense, à déplier** : ses devis sont des boutons radio, avec « Pas encore décidé » pour revenir à l'estimation. Une dépense créée s'ouvre, prête à recevoir un devis.
+- **« Dépense » et non « poste »** : le mot « poste » n'était pas compris.
+- **Ajouter un devis envoie d'abord les suppressions en attente de la dépense** : l'API retient le premier devis, et compterait sinon celui qui vient d'être supprimé.
+- **Budget dépassé** : tuile lilas et « de trop ». Le rouge d'alerte reste réservé aux erreurs.
+- **Seul le choix d'un devis est optimiste**, par rejeu comme les réponses des invités : le total suit le clic. Les ajouts et modifications attendent l'API.
+- **Supprimer une dépense ou un devis** s'annule pendant 5 s. `createDeletions` ne connaît qu'un identifiant : celui d'un devis est `dépense/devis`.
+- **Saisie des montants en texte** : « 1 500 », « 85,50 » et « 85.50 » sont acceptés, « 1.500 » est refusé car il peut vouloir dire 1,5 ou 1500. Tout est ensuite en centimes entiers, seul `formatAmount` repasse en euros.
 
 ## Déploiement
 

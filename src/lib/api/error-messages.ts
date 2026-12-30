@@ -38,6 +38,15 @@ const MESSAGES: Partial<Record<string, string>> = {
   'TABLE.GUEST_DECLINED': 'Une de ces personnes ne vient pas. Choisissez-en une autre.',
   'TABLE.GUEST_NOT_FOUND': "Une de ces personnes n'est plus sur la liste.",
 
+  'AMOUNT.INVALID': 'Ce montant n’est pas possible. Un million d’euros maximum.',
+  'BUDGET_ITEM.NOT_FOUND': "Cette dépense n'existe plus.",
+  'BUDGET_ITEM.NAME_REQUIRED': 'Donnez un nom à la dépense.',
+  'BUDGET_ITEM.NAME_TOO_LONG': 'Ce nom est trop long. Raccourcissez-le, puis réessayez.',
+  'QUOTE.NOT_FOUND': "Ce devis n'existe plus.",
+  'QUOTE.PRICE_REQUIRED': 'Indiquez un prix fixe, un prix par personne, ou les deux.',
+  'QUOTE.VENDOR_NAME_REQUIRED': 'Donnez le nom du prestataire.',
+  'QUOTE.VENDOR_NAME_TOO_LONG': 'Ce nom est trop long. Raccourcissez-le, puis réessayez.',
+
   'WEDDING.NOT_FOUND': "Vous n'avez pas encore de mariage.",
   'WEDDING.INVITATION_NOT_FOUND': 'Ce code ne correspond à aucun mariage. Vérifiez-le.',
   'WEDDING.ALREADY_JOINED': 'Vous avez déjà un mariage.',

@@ -36,7 +36,7 @@ export interface paths {
     delete?: never;
     options?: never;
     head?: never;
-    /** Change the date of the wedding */
+    /** Change the date or the maximum budget */
     patch: operations['updateWedding'];
     trace?: never;
   };
@@ -285,6 +285,77 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/budget-items': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List the budget items with their quotes, oldest first */
+    get: operations['listBudgetItems'];
+    put?: never;
+    /** Create a budget item */
+    post: operations['createBudgetItem'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/budget-items/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Delete a budget item and its quotes */
+    delete: operations['deleteBudgetItem'];
+    options?: never;
+    head?: never;
+    /** Change the name, the estimate or the selected quote of a budget item */
+    patch: operations['updateBudgetItem'];
+    trace?: never;
+  };
+  '/budget-items/{id}/quotes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Add a quote to a budget item */
+    post: operations['addQuote'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/budget-items/{id}/quotes/{quoteId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Remove a quote, the estimate counts again if it was selected */
+    delete: operations['removeQuote'];
+    options?: never;
+    head?: never;
+    /** Change the vendor or the prices of a quote */
+    patch: operations['updateQuote'];
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -324,6 +395,11 @@ export interface components {
        */
       date: string | null;
       /**
+       * @description What the couple does not want to exceed, taxes included
+       * @example 2000000
+       */
+      maxBudgetInCents: number | null;
+      /**
        * @description Oldest account first
        * @example [
        *       "Camille",
@@ -342,6 +418,8 @@ export interface components {
        * @example 2027-06-19
        */
       date?: string | null;
+      /** @example 2000000 */
+      maxBudgetInCents?: number | null;
     };
     JoinWeddingRequest: {
       /** Format: uuid */
@@ -499,6 +577,79 @@ export interface components {
     };
     SeatGuestsRequest: {
       guestIds: string[];
+    };
+    QuoteResponse: {
+      /** Format: uuid */
+      id: string;
+      /** @example Maison Perrin */
+      vendorName: string;
+      /** @example 50000 */
+      fixedPriceInCents: number;
+      /** @example 8500 */
+      pricePerPersonInCents: number;
+    };
+    BudgetItemResponse: {
+      /** Format: uuid */
+      id: string;
+      /** @example Traiteur */
+      name: string;
+      /** @example 800000 */
+      estimateInCents: number | null;
+      /** @description Oldest first */
+      quotes: components['schemas']['QuoteResponse'][];
+      /** Format: uuid */
+      selectedQuoteId: string | null;
+    };
+    CreateBudgetItemRequest: {
+      /** @example Traiteur */
+      name: string;
+      /**
+       * @description Taxes included. Counts as long as no quote is selected.
+       * @example 800000
+       */
+      estimateInCents?: number | null;
+    };
+    UpdateBudgetItemRequest: {
+      /** @example Traiteur */
+      name?: string;
+      /**
+       * @description Taxes included. Counts as long as no quote is selected.
+       * @example 800000
+       */
+      estimateInCents?: number | null;
+      /**
+       * Format: uuid
+       * @description A quote of this item. Without one, the estimate counts.
+       */
+      selectedQuoteId?: string | null;
+    };
+    AddQuoteRequest: {
+      /** @example Maison Perrin */
+      vendorName: string;
+      /**
+       * @description Taxes included. One of the two prices must be above 0.
+       * @example 50000
+       */
+      fixedPriceInCents: number;
+      /**
+       * @description Taxes included, added to the fixed price for each person, couple included
+       * @example 8500
+       */
+      pricePerPersonInCents: number;
+    };
+    UpdateQuoteRequest: {
+      /** @example Maison Perrin */
+      vendorName?: string;
+      /**
+       * @description Taxes included. One of the two prices must be above 0.
+       * @example 50000
+       */
+      fixedPriceInCents?: number;
+      /**
+       * @description Taxes included, added to the fixed price for each person, couple included
+       * @example 8500
+       */
+      pricePerPersonInCents?: number;
     };
   };
   responses: never;
@@ -1537,6 +1688,303 @@ export interface operations {
       cookie?: never;
     };
     requestBody?: never;
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+    };
+  };
+  listBudgetItems: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['BudgetItemResponse'][];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+    };
+  };
+  createBudgetItem: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateBudgetItemRequest'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CreatedResponse'];
+        };
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+    };
+  };
+  deleteBudgetItem: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+    };
+  };
+  updateBudgetItem: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateBudgetItemRequest'];
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+    };
+  };
+  addQuote: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AddQuoteRequest'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CreatedResponse'];
+        };
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+    };
+  };
+  removeQuote: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        quoteId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+    };
+  };
+  updateQuote: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        quoteId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateQuoteRequest'];
+      };
+    };
     responses: {
       204: {
         headers: {

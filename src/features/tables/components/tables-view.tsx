@@ -4,11 +4,11 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { LoadError, StaleNotice } from '@/components/load-error';
 import { countGuests, guestsLabel } from '@/features/guests/lib/guests';
+import { focusIfLost } from '@/lib/focus-if-lost';
 import { cn } from '@/lib/utils';
 import { useSeatingPlan } from '../hooks/use-seating-plan';
 import { useTableActions } from '../hooks/use-table-actions';
 import {
-  focusIfLost,
   focusNextGuestIfLost,
   PANEL_HEADING_ID,
   tableButtonId,

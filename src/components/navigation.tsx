@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BoardIcon, GuestsIcon, HomeIcon, TablesIcon } from './navigation-icons';
+import { BoardIcon, BudgetIcon, GuestsIcon, HomeIcon, TablesIcon } from './navigation-icons';
 
 const LINKS = [
   { href: '/', label: 'Accueil', Icon: HomeIcon },
   { href: '/tableau', label: 'Tableau', Icon: BoardIcon },
   { href: '/invites', label: 'Invités', Icon: GuestsIcon },
   { href: '/tables', label: 'Tables', Icon: TablesIcon },
+  { href: '/budget', label: 'Budget', Icon: BudgetIcon },
 ];
 
 export function Navigation() {
